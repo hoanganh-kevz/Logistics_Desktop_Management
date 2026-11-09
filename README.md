@@ -1,6 +1,6 @@
 # Logistics Desktop
 
-Khung đồ án cuối kỳ môn **Lập trình Desktop – Hệ thống quản lý Logistics**, dùng C#/.NET 8 Windows Forms theo kiến trúc GUI – BLL – DAL – DTO.
+Khung đồ án cuối kỳ môn **Lập trình Desktop - Hệ thống quản lý Logistics**, dùng C#/.NET 8 Windows Forms theo kiến trúc GUI - BLL - DAL - DTO.
 
 ## Mở Solution
 
