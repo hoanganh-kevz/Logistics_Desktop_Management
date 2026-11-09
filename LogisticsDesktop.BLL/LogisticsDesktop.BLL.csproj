@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LogisticsDesktop.BLL</RootNamespace>
+    <AssemblyName>LogisticsDesktop.BLL</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LogisticsDesktop.DAL\LogisticsDesktop.DAL.csproj" />
+    <ProjectReference Include="..\LogisticsDesktop.DTO\LogisticsDesktop.DTO.csproj" />
+  </ItemGroup>
+</Project>
