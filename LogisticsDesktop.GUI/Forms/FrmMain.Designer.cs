@@ -28,6 +28,7 @@ partial class FrmMain
         // 
         // panel1
         // 
+        panel1.BackColor = Color.MidnightBlue;
         panel1.Dock = DockStyle.Top;
         panel1.Location = new Point(0, 0);
         panel1.Name = "panel1";
@@ -36,6 +37,7 @@ partial class FrmMain
         // 
         // panel2
         // 
+        panel2.BackColor = SystemColors.ControlDarkDark;
         panel2.Controls.Add(btnExit);
         panel2.Controls.Add(btnOrder);
         panel2.Controls.Add(btnCustomer);
