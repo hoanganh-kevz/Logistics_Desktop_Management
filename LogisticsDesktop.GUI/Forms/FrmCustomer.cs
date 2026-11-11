@@ -1,293 +1,211 @@
-﻿using System;
-using System.Windows.Forms;
+using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.BLL.Services;
+using LogisticsDesktop.DTO.Models;
+using System.ComponentModel;
 
-namespace LogisticsDesktop.GUI.Forms
+namespace LogisticsDesktop.GUI.Forms;
+
+public partial class FrmCustomer : Form
 {
-    /// <summary>
-    /// TASK 03 - Giao diện quản lý khách hàng (GUI Layer).
-    /// Form chỉ xử lý sự kiện giao diện cơ bản, CHƯA kết nối CSDL và KHÔNG viết SQL.
-    /// Khi có tầng BLL (CustomerBLL), thay các đoạn thao tác trực tiếp trên
-    /// dgvCustomers bằng lời gọi BLL (đã đánh dấu bằng TODO).
-    /// </summary>
-    public partial class FrmCustomer : Form
+    private readonly ICustomerService _customerService;
+
+    public FrmCustomer()
+        : this(ServiceFactory.CreateServices().CustomerService)
     {
-        // Chỉ số cột trong dgvCustomers (khớp thứ tự cột trong Designer)
-        private const int COL_ID = 0;
-        private const int COL_NAME = 1;
-        private const int COL_PHONE = 2;
-        private const int COL_EMAIL = 3;
-        private const int COL_ADDRESS = 4;
+    }
 
-        public FrmCustomer()
+    public FrmCustomer(ICustomerService customerService)
+    {
+        InitializeComponent();
+        _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
+        ConfigureGrid();
+    }
+
+    private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+
+    private void FrmCustomer_Load(object? sender, EventArgs e)
+    {
+        if (IsDesignTime)
         {
-            InitializeComponent();
+            return;
         }
 
-        // ===================== LOAD FORM =====================
-        private void FrmCustomer_Load(object sender, EventArgs e)
+        RunSafely(() =>
         {
-            // TODO: thay bằng dgvCustomers.DataSource = customerBLL.GetAll();
-            // Dữ liệu mẫu để xem giao diện (không phải dữ liệu thật)
-            dgvCustomers.Rows.Clear();
-            dgvCustomers.Rows.Add("KH001", "Nguyễn Văn An", "0901234567", "an.nguyen@gmail.com", "12 Lê Lợi, Q.1, TP.HCM");
-            dgvCustomers.Rows.Add("KH002", "Trần Thị Bình", "0912345678", "binh.tran@gmail.com", "45 Hai Bà Trưng, Q.3, TP.HCM");
-            dgvCustomers.Rows.Add("KH003", "Lê Hoàng Cường", "0987654321", "cuong.le@gmail.com", "78 Nguyễn Huệ, Q.1, TP.HCM");
-
+            LoadCustomers();
             ClearInputs();
+        });
+    }
+
+    private void btnAdd_Click(object? sender, EventArgs e)
+    {
+        var customer = BuildCustomer();
+        if (ShowValidationErrors(_customerService.Validate(customer)))
+        {
+            return;
         }
 
-        // ===================== THÊM =====================
-        private void btnAdd_Click(object sender, EventArgs e)
+        RunSafely(() =>
         {
-            if (!ValidateInputs())
-            {
-                return;
-            }
-
-            if (FindRowIndexById(txtCustomerId.Text.Trim()) >= 0)
-            {
-                MessageBox.Show("Mã khách hàng đã tồn tại!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtCustomerId.Focus();
-                return;
-            }
-
-            // TODO: gọi customerBLL.Add(...) rồi nạp lại lưới
-            dgvCustomers.Rows.Add(
-                txtCustomerId.Text.Trim(),
-                txtFullName.Text.Trim(),
-                txtPhone.Text.Trim(),
-                txtEmail.Text.Trim(),
-                txtAddress.Text.Trim());
-
-            MessageBox.Show("Thêm khách hàng thành công!", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var customerId = _customerService.Add(customer);
+            LoadCustomers();
             ClearInputs();
-        }
-
-        // ===================== SỬA =====================
-        private void btnEdit_Click(object sender, EventArgs e)
-        {
-            if (dgvCustomers.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn khách hàng cần sửa!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!ValidateInputs())
-            {
-                return;
-            }
-
-            DataGridViewRow row = dgvCustomers.CurrentRow;
-
-            // Không cho đổi mã khách hàng khi sửa
-            if (GetCellText(row, COL_ID) != txtCustomerId.Text.Trim())
-            {
-                MessageBox.Show("Không được thay đổi mã khách hàng khi sửa!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtCustomerId.Text = GetCellText(row, COL_ID);
-                return;
-            }
-
-            // TODO: gọi customerBLL.Update(...) rồi nạp lại lưới
-            row.Cells[COL_NAME].Value = txtFullName.Text.Trim();
-            row.Cells[COL_PHONE].Value = txtPhone.Text.Trim();
-            row.Cells[COL_EMAIL].Value = txtEmail.Text.Trim();
-            row.Cells[COL_ADDRESS].Value = txtAddress.Text.Trim();
-
-            MessageBox.Show("Cập nhật khách hàng thành công!", "Thông báo",
+            MessageBox.Show($"Đã thêm khách hàng mã {customerId}.", "Thành công",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
+        });
+    }
 
-        // ===================== XÓA =====================
-        private void btnDelete_Click(object sender, EventArgs e)
+    private void btnEdit_Click(object? sender, EventArgs e)
+    {
+        if (!int.TryParse(txtCustomerId.Text, out var customerId) || customerId <= 0)
         {
-            if (dgvCustomers.CurrentRow == null)
-            {
-                MessageBox.Show("Vui lòng chọn khách hàng cần xóa!", "Thông báo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                "Bạn có chắc chắn muốn xóa khách hàng này?", "Xác nhận xóa",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (confirm == DialogResult.Yes)
-            {
-                // TODO: gọi customerBLL.Delete(id) rồi nạp lại lưới
-                dgvCustomers.Rows.RemoveAt(dgvCustomers.CurrentRow.Index);
-                ClearInputs();
-            }
+            ShowInputMessage("Chọn khách hàng cần sửa trong danh sách.");
+            return;
         }
 
-        // ===================== TÌM KIẾM =====================
-        private void btnSearch_Click(object sender, EventArgs e)
+        var customer = BuildCustomer();
+        customer.Id = customerId;
+        if (ShowValidationErrors(_customerService.Validate(customer)))
         {
-            string keyword = txtSearch.Text.Trim().ToLower();
-
-            // Bỏ dòng hiện hành để có thể ẩn dòng (DataGridView không cho ẩn dòng đang chọn)
-            dgvCustomers.CurrentCell = null;
-
-            // TODO: thay bằng customerBLL.Search(keyword)
-            for (int i = 0; i < dgvCustomers.Rows.Count; i++)
-            {
-                DataGridViewRow row = dgvCustomers.Rows[i];
-                bool isMatch = keyword.Length == 0;
-
-                if (!isMatch)
-                {
-                    for (int c = 0; c < dgvCustomers.Columns.Count; c++)
-                    {
-                        string cellText = GetCellText(row, c).ToLower();
-                        if (cellText.Contains(keyword))
-                        {
-                            isMatch = true;
-                            break;
-                        }
-                    }
-                }
-
-                row.Visible = isMatch;
-            }
+            return;
         }
 
-        // ===================== LÀM MỚI =====================
-        private void btnRefresh_Click(object sender, EventArgs e)
+        RunSafely(() =>
+        {
+            _customerService.Update(customer);
+            LoadCustomers();
+            ClearInputs();
+            MessageBox.Show("Đã cập nhật khách hàng.", "Thành công",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        });
+    }
+
+    private void btnDelete_Click(object? sender, EventArgs e)
+    {
+        if (!int.TryParse(txtCustomerId.Text, out var customerId) || customerId <= 0)
+        {
+            ShowInputMessage("Chọn khách hàng cần xóa trong danh sách.");
+            return;
+        }
+
+        var result = MessageBox.Show(
+            "Bạn có chắc muốn xóa khách hàng này? Đơn hàng liên quan sẽ ngăn thao tác xóa.",
+            "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+        if (result != DialogResult.Yes)
+        {
+            return;
+        }
+
+        RunSafely(() =>
+        {
+            _customerService.Delete(customerId);
+            LoadCustomers();
+            ClearInputs();
+        });
+    }
+
+    private void btnSearch_Click(object? sender, EventArgs e)
+    {
+        RunSafely(() => BindCustomers(_customerService.Search(txtSearch.Text.Trim())));
+    }
+
+    private void btnRefresh_Click(object? sender, EventArgs e)
+    {
+        RunSafely(() =>
         {
             txtSearch.Clear();
-
-            // Hiện lại tất cả các dòng đã bị ẩn khi tìm kiếm
-            for (int i = 0; i < dgvCustomers.Rows.Count; i++)
-            {
-                dgvCustomers.Rows[i].Visible = true;
-            }
-
+            LoadCustomers();
             dgvCustomers.ClearSelection();
             ClearInputs();
-        }
+        });
+    }
 
-        // ===================== CHỌN DÒNG TRÊN LƯỚI =====================
-        private void dgvCustomers_CellClick(object sender, DataGridViewCellEventArgs e)
+    private void dgvCustomers_CellClick(object? sender, DataGridViewCellEventArgs e)
+    {
+        if (e.RowIndex < 0 || dgvCustomers.Rows[e.RowIndex].DataBoundItem is not Customer customer)
         {
-            if (e.RowIndex < 0)
-            {
-                return;
-            }
-
-            DataGridViewRow row = dgvCustomers.Rows[e.RowIndex];
-            txtCustomerId.Text = GetCellText(row, COL_ID);
-            txtFullName.Text = GetCellText(row, COL_NAME);
-            txtPhone.Text = GetCellText(row, COL_PHONE);
-            txtEmail.Text = GetCellText(row, COL_EMAIL);
-            txtAddress.Text = GetCellText(row, COL_ADDRESS);
-
-            // Đang sửa: khóa ô Mã KH
-            txtCustomerId.ReadOnly = true;
+            return;
         }
 
-        // ===================== HÀM HỖ TRỢ =====================
-        private void ClearInputs()
+        txtCustomerId.Text = customer.Id.ToString();
+        txtFullName.Text = customer.FullName;
+        txtPhone.Text = customer.PhoneNumber;
+        txtEmail.Text = customer.Email ?? string.Empty;
+        txtAddress.Text = customer.Address;
+    }
+
+    private Customer BuildCustomer()
+    {
+        return new Customer
         {
-            txtCustomerId.Clear();
-            txtFullName.Clear();
-            txtPhone.Clear();
-            txtEmail.Clear();
-            txtAddress.Clear();
-            txtCustomerId.ReadOnly = false;
-            txtCustomerId.Focus();
-        }
+            FullName = txtFullName.Text.Trim(),
+            PhoneNumber = txtPhone.Text.Trim(),
+            Email = string.IsNullOrWhiteSpace(txtEmail.Text) ? null : txtEmail.Text.Trim(),
+            Address = txtAddress.Text.Trim()
+        };
+    }
 
-        private string GetCellText(DataGridViewRow row, int columnIndex)
+    private void ConfigureGrid()
+    {
+        txtCustomerId.ReadOnly = true;
+        dgvCustomers.AutoGenerateColumns = false;
+        dgvCustomers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgvCustomers.MultiSelect = false;
+        dgvCustomers.ReadOnly = true;
+        dgvCustomers.AllowUserToAddRows = false;
+        dgvCustomers.AllowUserToDeleteRows = false;
+        colCustomerId.DataPropertyName = nameof(Customer.Id);
+        colFullName.DataPropertyName = nameof(Customer.FullName);
+        colPhone.DataPropertyName = nameof(Customer.PhoneNumber);
+        colEmail.DataPropertyName = nameof(Customer.Email);
+        colAddress.DataPropertyName = nameof(Customer.Address);
+    }
+
+    private void LoadCustomers() => BindCustomers(_customerService.GetAll());
+
+    private void BindCustomers(IReadOnlyList<Customer> customers)
+    {
+        dgvCustomers.DataSource = null;
+        dgvCustomers.DataSource = customers.ToList();
+    }
+
+    private void ClearInputs()
+    {
+        txtCustomerId.Clear();
+        txtFullName.Clear();
+        txtPhone.Clear();
+        txtEmail.Clear();
+        txtAddress.Clear();
+        txtCustomerId.ReadOnly = true;
+    }
+
+    private bool ShowValidationErrors(IReadOnlyList<string> errors)
+    {
+        if (errors.Count == 0)
         {
-            object? value = row.Cells[columnIndex].Value;
-            if (value == null)
-            {
-                return string.Empty;
-            }
-            return value.ToString() ?? string.Empty;
+            return false;
         }
 
-        private int FindRowIndexById(string customerId)
+        MessageBox.Show(string.Join(Environment.NewLine, errors), "Dữ liệu chưa hợp lệ",
+            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        return true;
+    }
+
+    private void RunSafely(Action action)
+    {
+        try
         {
-            for (int i = 0; i < dgvCustomers.Rows.Count; i++)
-            {
-                if (string.Equals(GetCellText(dgvCustomers.Rows[i], COL_ID), customerId,
-                    StringComparison.OrdinalIgnoreCase))
-                {
-                    return i;
-                }
-            }
-            return -1;
+            action();
         }
-
-        /// <summary>
-        /// Kiểm tra dữ liệu nhập cơ bản ở tầng giao diện.
-        /// (Kiểm tra nghiệp vụ sâu hơn sẽ nằm ở tầng BLL.)
-        /// </summary>
-        private bool ValidateInputs()
+        catch (Exception exception)
         {
-            if (string.IsNullOrWhiteSpace(txtCustomerId.Text))
-            {
-                ShowInputError("Vui lòng nhập mã khách hàng!", txtCustomerId);
-                return false;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtFullName.Text))
-            {
-                ShowInputError("Vui lòng nhập họ tên!", txtFullName);
-                return false;
-            }
-
-            string phone = txtPhone.Text.Trim();
-            if (phone.Length < 9 || phone.Length > 11 || !IsAllDigits(phone))
-            {
-                ShowInputError("Số điện thoại phải gồm 9-11 chữ số!", txtPhone);
-                return false;
-            }
-
-            string email = txtEmail.Text.Trim();
-            if (email.Length > 0 && !IsValidEmail(email))
-            {
-                ShowInputError("Email không hợp lệ!", txtEmail);
-                return false;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtAddress.Text))
-            {
-                ShowInputError("Vui lòng nhập địa chỉ!", txtAddress);
-                return false;
-            }
-
-            return true;
+            MessageBox.Show(exception.Message, "Không thể hoàn tất thao tác",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+    }
 
-        private void ShowInputError(string message, Control control)
-        {
-            MessageBox.Show(message, "Dữ liệu không hợp lệ",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            control.Focus();
-        }
-
-        private bool IsAllDigits(string text)
-        {
-            for (int i = 0; i < text.Length; i++)
-            {
-                if (!char.IsDigit(text[i]))
-                {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        private bool IsValidEmail(string email)
-        {
-            int at = email.IndexOf('@');
-            int dot = email.LastIndexOf('.');
-            return at > 0 && dot > at + 1 && dot < email.Length - 1 && email.IndexOf(' ') < 0;
-        }
+    private void ShowInputMessage(string message)
+    {
+        MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 }

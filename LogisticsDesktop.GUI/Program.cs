@@ -1,3 +1,5 @@
+using LogisticsDesktop.BLL.Services;
+
 namespace LogisticsDesktop.GUI;
 
 internal static class Program
@@ -6,6 +8,7 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new Forms.FrmMain());
+        var services = ServiceFactory.CreateServices();
+        Application.Run(new Forms.FrmMain(services.CustomerService, services.OrderService));
     }
 }

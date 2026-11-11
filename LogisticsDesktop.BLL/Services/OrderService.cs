@@ -1,5 +1,8 @@
 using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
 
 namespace LogisticsDesktop.BLL.Services;
 
@@ -7,6 +10,49 @@ public sealed class OrderService : IOrderService
 {
     private const int MaxOrderCodeLength = 50;
     private const int MaxAddressLength = 250;
+    private readonly IOrderRepository _orderRepository;
+
+    public OrderService(IOrderRepository orderRepository)
+    {
+        _orderRepository = orderRepository ?? throw new ArgumentNullException(nameof(orderRepository));
+    }
+
+    public IReadOnlyList<Order> GetAll() => _orderRepository.GetAll();
+
+    public IReadOnlyList<Order> Search(string keyword) => _orderRepository.Search(keyword ?? string.Empty);
+
+    public int Add(Order order)
+    {
+        ArgumentNullException.ThrowIfNull(order);
+        if (string.IsNullOrWhiteSpace(order.OrderCode))
+        {
+            order.OrderCode = $"ORD-{Guid.NewGuid():N}"[..16].ToUpperInvariant();
+        }
+
+        EnsureValid(order);
+        return _orderRepository.Add(order);
+    }
+
+    public void Update(Order order)
+    {
+        EnsureValid(order);
+        if (order.Id <= 0)
+        {
+            throw new ValidationException("Mã đơn hàng phải lớn hơn 0 khi cập nhật.");
+        }
+
+        _orderRepository.Update(order);
+    }
+
+    public void Delete(int orderId)
+    {
+        if (orderId <= 0)
+        {
+            throw new ValidationException("Mã đơn hàng phải lớn hơn 0 khi xóa.");
+        }
+
+        _orderRepository.Delete(orderId);
+    }
 
     public IReadOnlyList<string> Validate(Order? order)
     {
@@ -31,6 +77,26 @@ public sealed class OrderService : IOrderService
         if (order.CustomerId <= 0)
         {
             errors.Add("Khách hàng của đơn hàng phải có mã lớn hơn 0.");
+        }
+
+        if (string.IsNullOrWhiteSpace(order.RecipientName))
+        {
+            errors.Add("Tên người nhận là bắt buộc.");
+        }
+        else if (order.RecipientName.Trim().Length > 100)
+        {
+            errors.Add("Tên người nhận không được vượt quá 100 ký tự.");
+        }
+
+        var recipientPhone = order.RecipientPhone?.Trim();
+        if (string.IsNullOrWhiteSpace(recipientPhone))
+        {
+            errors.Add("Số điện thoại người nhận là bắt buộc.");
+        }
+        else if (!Regex.IsMatch(recipientPhone, @"^\+?[\d\s().-]+$", RegexOptions.CultureInvariant)
+                 || recipientPhone.Count(char.IsDigit) is < 8 or > 15)
+        {
+            errors.Add("Số điện thoại người nhận phải có từ 8 đến 15 chữ số.");
         }
 
         if (order.OrderDate == default)
@@ -64,6 +130,15 @@ public sealed class OrderService : IOrderService
         else if (trimmedAddress.Length > MaxAddressLength)
         {
             errors.Add($"{fieldName} không được vượt quá {MaxAddressLength} ký tự.");
+        }
+    }
+
+    private void EnsureValid(Order order)
+    {
+        var errors = Validate(order);
+        if (errors.Count > 0)
+        {
+            throw new ValidationException(string.Join(Environment.NewLine, errors));
         }
     }
 }

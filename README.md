@@ -1,40 +1,43 @@
 # Logistics Desktop
 
-Khung đồ án cuối kỳ môn **Lập trình Desktop - Hệ thống quản lý Logistics**, dùng C#/.NET 10 LTS Windows Forms theo kiến trúc GUI - BLL - DAL - DTO.
+Ứng dụng Windows Forms quản lý khách hàng và đơn hàng vận chuyển, viết bằng C#/.NET 10 LTS theo kiến trúc GUI – BLL – DAL – DTO.
 
 ## Yêu cầu môi trường
 
 - .NET 10 SDK.
 - Visual Studio 2026 (18.0+) để được hỗ trợ chính thức khi build target `net10.0` và dùng Windows Forms Designer.
-- .NET 10 là bản LTS ổn định; Microsoft dự kiến hỗ trợ đến **14/11/2028**. Xem [chính sách hỗ trợ .NET](https://dotnet.microsoft.com/en-us/platform/support/policy).
+- SQL Server hoặc SQL Server LocalDB.
 
-## Mở Solution
+## Chạy ứng dụng
 
-Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+) có hỗ trợ `.slnx`. Chọn `LogisticsDesktop.GUI` làm startup project để chạy ứng dụng. Có thể mở các Form trong `LogisticsDesktop.GUI/Forms` bằng **View Designer** trong Solution Explorer.
+1. Mở `Database/CreateDatabase.sql` trong SQL Server Management Studio và chạy script để tạo/cập nhật `LogisticsDesktopDB`.
+2. Chạy `Database/SeedData.sql` để thêm dữ liệu demo. Script có thể chạy lại mà không nhân đôi các bản ghi demo.
+3. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
 
-GUI target `net10.0-windows`; BLL, DAL và DTO target `net10.0`.
+   ```text
+   Server=localhost\SQLEXPRESS;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;
+   ```
 
-## Trách nhiệm các Project
+4. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
 
-- **LogisticsDesktop.GUI**: ứng dụng Windows Forms, các Form giao diện và helper phía giao diện.
-- **LogisticsDesktop.BLL**: interface và dịch vụ xử lý nghiệp vụ; hiện chỉ có khung class/interface.
-- **LogisticsDesktop.DAL**: repository và thành phần truy cập dữ liệu; hiện chưa kết nối SQL Server.
-- **LogisticsDesktop.DTO**: các đối tượng truyền dữ liệu `Customer` và `Order`.
-- **Database**: vị trí dành cho script khởi tạo cơ sở dữ liệu và dữ liệu mẫu.
+Có thể build solution bằng lệnh `dotnet build LogisticsDesktop.slnx` sau khi cài .NET 10 SDK.
+
+## Các project
+
+- **LogisticsDesktop.GUI**: các Windows Form và điều hướng; gọi BLL, không chứa câu lệnh SQL.
+- **LogisticsDesktop.BLL**: kiểm tra dữ liệu đầu vào và điều phối các thao tác nghiệp vụ qua repository.
+- **LogisticsDesktop.DAL**: kết nối SQL Server bằng ADO.NET `Microsoft.Data.SqlClient`; tất cả truy vấn đều dùng tham số.
+- **LogisticsDesktop.DTO**: mô hình `Customer`, `Order` và trạng thái đơn hàng.
+- **Database**: script tạo/cập nhật database, bảng, khóa và dữ liệu demo.
+
+Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
 
 ## Phân công nhóm
 
-- **Nhóm trưởng**: quản lý Solution, BLL và tích hợp hệ thống.
+- **Nhóm trưởng**: BLL, DTO và tích hợp hệ thống.
 - **Thành viên 2**: DAL và SQL Server.
 - **Thành viên 3**: `FrmCustomer`.
 - **Thành viên 4**: `FrmOrder`.
 - **Thành viên 5**: `FrmMain`.
 
-## Quy ước làm việc
-
-- Tạo nhánh và commit theo quy ước nhóm thống nhất; không sửa trực tiếp file của thành viên khác khi đang làm song song.
-- Giữ đúng chiều tham chiếu project: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
-- Form được chỉnh bằng Windows Forms Designer; để phần sinh tự động trong các file `.Designer.cs`.
-- Không thêm connection string, mật khẩu hoặc thông tin bí mật vào Git.
-
-Các project hiện là bộ khung ban đầu: chưa có CRUD, nghiệp vụ, kết nối cơ sở dữ liệu hay dữ liệu mẫu.
+Không commit connection string chứa mật khẩu hoặc thông tin bí mật. Dùng biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING` khi cần cấu hình riêng.

@@ -1,4 +1,5 @@
 using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
@@ -9,6 +10,43 @@ public sealed class CustomerService : ICustomerService
 {
     private const int MaxNameLength = 100;
     private const int MaxAddressLength = 250;
+    private readonly ICustomerRepository _customerRepository;
+
+    public CustomerService(ICustomerRepository customerRepository)
+    {
+        _customerRepository = customerRepository ?? throw new ArgumentNullException(nameof(customerRepository));
+    }
+
+    public IReadOnlyList<Customer> GetAll() => _customerRepository.GetAll();
+
+    public IReadOnlyList<Customer> Search(string keyword) => _customerRepository.Search(keyword ?? string.Empty);
+
+    public int Add(Customer customer)
+    {
+        EnsureValid(customer);
+        return _customerRepository.Add(customer);
+    }
+
+    public void Update(Customer customer)
+    {
+        EnsureValid(customer);
+        if (customer.Id <= 0)
+        {
+            throw new ValidationException("Mã khách hàng phải lớn hơn 0 khi cập nhật.");
+        }
+
+        _customerRepository.Update(customer);
+    }
+
+    public void Delete(int customerId)
+    {
+        if (customerId <= 0)
+        {
+            throw new ValidationException("Mã khách hàng phải lớn hơn 0 khi xóa.");
+        }
+
+        _customerRepository.Delete(customerId);
+    }
 
     public IReadOnlyList<string> Validate(Customer? customer)
     {
@@ -62,5 +100,14 @@ public sealed class CustomerService : ICustomerService
         }
 
         return errors.AsReadOnly();
+    }
+
+    private void EnsureValid(Customer customer)
+    {
+        var errors = Validate(customer);
+        if (errors.Count > 0)
+        {
+            throw new ValidationException(string.Join(Environment.NewLine, errors));
+        }
     }
 }

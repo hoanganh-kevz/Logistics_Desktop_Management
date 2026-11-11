@@ -17,11 +17,17 @@ public class Order
 
     public int CustomerId { get; set; }
 
+    public string CustomerName { get; set; } = string.Empty;
+
     public DateTime OrderDate { get; set; }
 
     public string PickupAddress { get; set; } = string.Empty;
 
     public string DeliveryAddress { get; set; } = string.Empty;
+
+    public string RecipientName { get; set; } = string.Empty;
+
+    public string RecipientPhone { get; set; } = string.Empty;
 
     public decimal? WeightKg { get; set; }
 

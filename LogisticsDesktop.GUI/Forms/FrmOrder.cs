@@ -1,185 +1,289 @@
-using System.Data;
+using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.BLL.Services;
+using LogisticsDesktop.DTO.Models;
+using System.ComponentModel;
 
 namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmOrder : Form
 {
-    // Dữ liệu tạm (chưa kết nối CSDL)
-    private DataTable dtOrders = new DataTable();
-    private int nextId = 1;
+    private readonly ICustomerService _customerService;
+    private readonly IOrderService _orderService;
 
     public FrmOrder()
+        : this(ServiceFactory.CreateServices())
+    {
+    }
+
+    private FrmOrder((ICustomerService CustomerService, IOrderService OrderService) services)
+        : this(services.CustomerService, services.OrderService)
+    {
+    }
+
+    public FrmOrder(ICustomerService customerService, IOrderService orderService)
     {
         InitializeComponent();
+        _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
+        _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
+        if (!IsDesignTime)
+        {
+            ConfigureGrid();
+        }
+
         Load += FrmOrder_Load;
     }
 
+    private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
+
     private void FrmOrder_Load(object? sender, EventArgs e)
     {
-        InitData();
-        LoadCombos();
-        dgvDonHang.DataSource = dtOrders;
-        ClearInput();
+        if (IsDesignTime)
+        {
+            return;
+        }
+
+        RunSafely(() =>
+        {
+            LoadCustomers();
+            LoadOrders();
+            ClearInput();
+        });
     }
 
-    // ---------- Khởi tạo ----------
-    private void InitData()
+    private void btnThem_Click(object? sender, EventArgs e)
     {
-        dtOrders = new DataTable();
-        dtOrders.Columns.Add("Mã đơn", typeof(int));
-        dtOrders.Columns.Add("Khách hàng", typeof(string));
-        dtOrders.Columns.Add("Người nhận", typeof(string));
-        dtOrders.Columns.Add("SĐT", typeof(string));
-        dtOrders.Columns.Add("Địa chỉ giao", typeof(string));
-        dtOrders.Columns.Add("Trọng lượng (kg)", typeof(decimal));
-        dtOrders.Columns.Add("Trạng thái", typeof(string));
+        if (cboKhachHang.SelectedItem is not Customer customer)
+        {
+            ShowInputMessage("Vui lòng chọn khách hàng.");
+            cboKhachHang.Focus();
+            return;
+        }
+
+        var order = BuildOrder(customer);
+        if (ShowValidationErrors(_orderService.Validate(order)))
+        {
+            return;
+        }
+
+        RunSafely(() =>
+        {
+            var orderId = _orderService.Add(order);
+            LoadOrders();
+            ClearInput();
+            MessageBox.Show($"Đã thêm đơn hàng mã {orderId}.", "Thành công",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        });
     }
 
-    private void LoadCombos()
+    private void btnSua_Click(object? sender, EventArgs e)
     {
-        if (cboKhachHang.Items.Count == 0)
-            cboKhachHang.Items.AddRange(new object[] { "Công ty ABC", "Công ty XYZ", "Nguyễn Văn A" });
+        if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
+        {
+            ShowInputMessage("Chọn đơn hàng cần sửa trong danh sách.");
+            return;
+        }
 
-        if (cboTrangThai.Items.Count == 0)
-            cboTrangThai.Items.AddRange(new object[] { "Chờ xử lý", "Đang giao", "Đã giao", "Đã hủy" });
+        if (cboKhachHang.SelectedItem is not Customer customer)
+        {
+            ShowInputMessage("Vui lòng chọn khách hàng.");
+            cboKhachHang.Focus();
+            return;
+        }
+
+        var order = BuildOrder(customer);
+        order.Id = selectedOrder.Id;
+        order.OrderCode = selectedOrder.OrderCode;
+        order.OrderDate = selectedOrder.OrderDate;
+        if (ShowValidationErrors(_orderService.Validate(order)))
+        {
+            return;
+        }
+
+        RunSafely(() =>
+        {
+            _orderService.Update(order);
+            LoadOrders();
+            ClearInput();
+            MessageBox.Show("Đã cập nhật đơn hàng.", "Thành công",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        });
+    }
+
+    private void btnXoa_Click(object? sender, EventArgs e)
+    {
+        if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
+        {
+            ShowInputMessage("Chọn đơn hàng cần xóa trong danh sách.");
+            return;
+        }
+
+        var result = MessageBox.Show("Bạn có chắc muốn xóa đơn hàng này?", "Xác nhận xóa",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+        if (result != DialogResult.Yes)
+        {
+            return;
+        }
+
+        RunSafely(() =>
+        {
+            _orderService.Delete(selectedOrder.Id);
+            LoadOrders();
+            ClearInput();
+        });
+    }
+
+    private void btnTimKiem_Click(object? sender, EventArgs e)
+    {
+        RunSafely(() => BindOrders(_orderService.Search(txtTimKiem.Text.Trim())));
+    }
+
+    private void btnLamMoi_Click(object? sender, EventArgs e)
+    {
+        RunSafely(() =>
+        {
+            LoadCustomers();
+            LoadOrders();
+            ClearInput();
+            dgvDonHang.ClearSelection();
+        });
+    }
+
+    private void dgvDonHang_CellClick(object? sender, DataGridViewCellEventArgs e)
+    {
+        if (e.RowIndex < 0 || dgvDonHang.Rows[e.RowIndex].DataBoundItem is not Order order)
+        {
+            return;
+        }
+
+        cboKhachHang.SelectedValue = order.CustomerId;
+        txtNguoiNhan.Text = order.RecipientName;
+        txtSDT.Text = order.RecipientPhone;
+        txtDiaChiGiao.Text = order.DeliveryAddress;
+        nudTrongLuong.Value = order.WeightKg.HasValue
+            ? Math.Clamp(order.WeightKg.Value, nudTrongLuong.Minimum, nudTrongLuong.Maximum)
+            : nudTrongLuong.Minimum;
+        cboTrangThai.SelectedValue = order.Status;
+    }
+
+    private Order BuildOrder(Customer customer)
+    {
+        return new Order
+        {
+            CustomerId = customer.Id,
+            CustomerName = customer.FullName,
+            OrderDate = DateTime.Now,
+            PickupAddress = customer.Address,
+            DeliveryAddress = txtDiaChiGiao.Text.Trim(),
+            RecipientName = txtNguoiNhan.Text.Trim(),
+            RecipientPhone = txtSDT.Text.Trim(),
+            WeightKg = nudTrongLuong.Value,
+            Status = cboTrangThai.SelectedValue is OrderStatus selectedStatus
+                ? selectedStatus
+                : OrderStatus.Pending
+        };
+    }
+
+    private void ConfigureGrid()
+    {
+        dgvDonHang.AutoGenerateColumns = false;
+        dgvDonHang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgvDonHang.MultiSelect = false;
+        dgvDonHang.ReadOnly = true;
+        dgvDonHang.AllowUserToAddRows = false;
+        dgvDonHang.AllowUserToDeleteRows = false;
+        dgvDonHang.Columns.Clear();
+        AddGridColumn(nameof(Order.Id), "Mã đơn");
+        AddGridColumn(nameof(Order.OrderCode), "Mã tham chiếu");
+        AddGridColumn(nameof(Order.CustomerName), "Khách hàng");
+        AddGridColumn(nameof(Order.RecipientName), "Người nhận");
+        AddGridColumn(nameof(Order.RecipientPhone), "SĐT");
+        AddGridColumn(nameof(Order.DeliveryAddress), "Địa chỉ giao");
+        AddGridColumn(nameof(Order.WeightKg), "Khối lượng (kg)");
+        AddGridColumn(nameof(Order.Status), "Trạng thái");
+    }
+
+    private void AddGridColumn(string propertyName, string headerText)
+    {
+        dgvDonHang.Columns.Add(new DataGridViewTextBoxColumn
+        {
+            DataPropertyName = propertyName,
+            HeaderText = headerText,
+            Name = propertyName,
+            ReadOnly = true,
+            SortMode = DataGridViewColumnSortMode.Automatic
+        });
+    }
+
+    private void LoadCustomers()
+    {
+        var customers = _customerService.GetAll().ToList();
+        cboKhachHang.DataSource = null;
+        cboKhachHang.DisplayMember = nameof(Customer.FullName);
+        cboKhachHang.ValueMember = nameof(Customer.Id);
+        cboKhachHang.DataSource = customers;
+
+        cboTrangThai.DataSource = null;
+        cboTrangThai.DisplayMember = nameof(StatusChoice.Label);
+        cboTrangThai.ValueMember = nameof(StatusChoice.Value);
+        cboTrangThai.DataSource = new[]
+        {
+            new StatusChoice(OrderStatus.Pending, "Chờ xử lý"),
+            new StatusChoice(OrderStatus.Confirmed, "Đã xác nhận"),
+            new StatusChoice(OrderStatus.InTransit, "Đang giao"),
+            new StatusChoice(OrderStatus.Delivered, "Đã giao"),
+            new StatusChoice(OrderStatus.Cancelled, "Đã hủy")
+        };
+        cboTrangThai.SelectedValue = OrderStatus.Pending;
+    }
+
+    private void LoadOrders() => BindOrders(_orderService.GetAll());
+
+    private void BindOrders(IReadOnlyList<Order> orders)
+    {
+        dgvDonHang.DataSource = null;
+        dgvDonHang.DataSource = orders.ToList();
     }
 
     private void ClearInput()
     {
         cboKhachHang.SelectedIndex = -1;
-        cboTrangThai.SelectedIndex = 0;
         txtNguoiNhan.Clear();
         txtSDT.Clear();
         txtDiaChiGiao.Clear();
-        nudTrongLuong.Value = 0;
+        nudTrongLuong.Value = nudTrongLuong.Minimum;
+        cboTrangThai.SelectedValue = OrderStatus.Pending;
         txtTimKiem.Clear();
-        cboKhachHang.Focus();
     }
 
-    private bool ValidateInput()
+    private bool ShowValidationErrors(IReadOnlyList<string> errors)
     {
-        if (cboKhachHang.SelectedIndex < 0)
+        if (errors.Count == 0)
         {
-            MessageBox.Show("Vui lòng chọn khách hàng.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            cboKhachHang.Focus();
             return false;
         }
-        if (string.IsNullOrWhiteSpace(txtNguoiNhan.Text))
-        {
-            MessageBox.Show("Vui lòng nhập tên người nhận.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtNguoiNhan.Focus();
-            return false;
-        }
-        if (string.IsNullOrWhiteSpace(txtSDT.Text))
-        {
-            MessageBox.Show("Vui lòng nhập số điện thoại.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtSDT.Focus();
-            return false;
-        }
-        if (string.IsNullOrWhiteSpace(txtDiaChiGiao.Text))
-        {
-            MessageBox.Show("Vui lòng nhập địa chỉ giao hàng.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtDiaChiGiao.Focus();
-            return false;
-        }
-        if (nudTrongLuong.Value <= 0)
-        {
-            MessageBox.Show("Trọng lượng phải lớn hơn 0.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            nudTrongLuong.Focus();
-            return false;
-        }
+
+        MessageBox.Show(string.Join(Environment.NewLine, errors), "Dữ liệu chưa hợp lệ",
+            MessageBoxButtons.OK, MessageBoxIcon.Warning);
         return true;
     }
 
-    // ---------- Các nút ----------
-    private void btnThem_Click(object? sender, EventArgs e)
+    private void RunSafely(Action action)
     {
-        if (!ValidateInput()) return;
-
-        dtOrders.Rows.Add(nextId++, cboKhachHang.Text, txtNguoiNhan.Text.Trim(),
-            txtSDT.Text.Trim(), txtDiaChiGiao.Text.Trim(),
-            nudTrongLuong.Value, cboTrangThai.Text);
-
-        ClearInput();
-    }
-
-    private void btnSua_Click(object? sender, EventArgs e)
-    {
-        if (dgvDonHang.CurrentRow?.DataBoundItem is not DataRowView row)
+        try
         {
-            MessageBox.Show("Vui lòng chọn đơn cần sửa.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
+            action();
         }
-        if (!ValidateInput()) return;
-
-        row["Khách hàng"] = cboKhachHang.Text;
-        row["Người nhận"] = txtNguoiNhan.Text.Trim();
-        row["SĐT"] = txtSDT.Text.Trim();
-        row["Địa chỉ giao"] = txtDiaChiGiao.Text.Trim();
-        row["Trọng lượng (kg)"] = nudTrongLuong.Value;
-        row["Trạng thái"] = cboTrangThai.Text;
-
-        ClearInput();
-    }
-
-    private void btnXoa_Click(object? sender, EventArgs e)
-    {
-        if (dgvDonHang.CurrentRow?.DataBoundItem is not DataRowView row)
+        catch (Exception exception)
         {
-            MessageBox.Show("Vui lòng chọn đơn cần xóa.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
-
-        var confirm = MessageBox.Show("Bạn có chắc muốn xóa đơn này?", "Xác nhận",
-            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-        if (confirm == DialogResult.Yes)
-        {
-            row.Delete();
-            ClearInput();
+            MessageBox.Show(exception.Message, "Không thể hoàn tất thao tác",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
-    private void btnTimKiem_Click(object? sender, EventArgs e)
+    private void ShowInputMessage(string message)
     {
-        string keyword = txtTimKiem.Text.Trim().Replace("'", "''");
-
-        if (string.IsNullOrEmpty(keyword))
-        {
-            dtOrders.DefaultView.RowFilter = "";
-            return;
-        }
-
-        dtOrders.DefaultView.RowFilter =
-            $"[Người nhận] LIKE '%{keyword}%' OR [Khách hàng] LIKE '%{keyword}%' " +
-            $"OR [SĐT] LIKE '%{keyword}%' OR [Địa chỉ giao] LIKE '%{keyword}%'";
+        MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    private void btnLamMoi_Click(object? sender, EventArgs e)
-    {
-        dtOrders.DefaultView.RowFilter = "";
-        ClearInput();
-        dgvDonHang.ClearSelection();
-    }
-
-    // Click vào dòng → đổ dữ liệu lên các ô nhập
-    private void dgvDonHang_CellClick(object? sender, DataGridViewCellEventArgs e)
-    {
-        if (e.RowIndex < 0) return;
-
-        DataGridViewRow r = dgvDonHang.Rows[e.RowIndex];
-        cboKhachHang.Text = r.Cells["Khách hàng"].Value?.ToString();
-        txtNguoiNhan.Text = r.Cells["Người nhận"].Value?.ToString();
-        txtSDT.Text = r.Cells["SĐT"].Value?.ToString();
-        txtDiaChiGiao.Text = r.Cells["Địa chỉ giao"].Value?.ToString();
-        nudTrongLuong.Value = Convert.ToDecimal(r.Cells["Trọng lượng (kg)"].Value);
-        cboTrangThai.Text = r.Cells["Trạng thái"].Value?.ToString();
-    }
+    private sealed record StatusChoice(OrderStatus Value, string Label);
 }
