@@ -1,6 +1,29 @@
 namespace LogisticsDesktop.DTO.Models;
 
+public enum OrderStatus
+{
+    Pending,
+    Confirmed,
+    InTransit,
+    Delivered,
+    Cancelled
+}
+
 public class Order
 {
-    // TODO: Add order properties.
+    public int Id { get; set; }
+
+    public string OrderCode { get; set; } = string.Empty;
+
+    public int CustomerId { get; set; }
+
+    public DateTime OrderDate { get; set; }
+
+    public string PickupAddress { get; set; } = string.Empty;
+
+    public string DeliveryAddress { get; set; } = string.Empty;
+
+    public decimal? WeightKg { get; set; }
+
+    public OrderStatus Status { get; set; } = OrderStatus.Pending;
 }
