@@ -58,7 +58,7 @@ GO
 
 UPDATE customer
 SET Phone = COALESCE(NULLIF(Phone, N''), N'00000000'),
-    Address = COALESCE(NULLIF(Address, N''), N'Chưa cập nhật')
+    Address = COALESCE(NULLIF(Address, N''), N'Ch' + NCHAR(432) + N'a c' + NCHAR(7853) + N'p nh' + NCHAR(7853) + N't')
 FROM dbo.Customers AS customer
 WHERE Phone IS NULL OR Phone = N'' OR Address IS NULL OR Address = N'';
 
@@ -66,16 +66,16 @@ UPDATE orders
 SET OrderCode = COALESCE(NULLIF(orders.OrderCode, N''),
         N'ORD-' + RIGHT(REPLICATE(N'0', 10) + CONVERT(NVARCHAR(20), orders.OrderID), 10)),
     OrderDate = COALESCE(orders.OrderDate, SYSUTCDATETIME()),
-    PickupAddress = COALESCE(NULLIF(orders.PickupAddress, N''), NULLIF(customer.Address, N''), N'Chưa cập nhật'),
-    DeliveryAddress = COALESCE(NULLIF(orders.DeliveryAddress, N''), N'Chưa cập nhật'),
+    PickupAddress = COALESCE(NULLIF(orders.PickupAddress, N''), NULLIF(customer.Address, N''), N'Ch' + NCHAR(432) + N'a c' + NCHAR(7853) + N'p nh' + NCHAR(7853) + N't'),
+    DeliveryAddress = COALESCE(NULLIF(orders.DeliveryAddress, N''), N'Ch' + NCHAR(432) + N'a c' + NCHAR(7853) + N'p nh' + NCHAR(7853) + N't'),
     RecipientName = COALESCE(NULLIF(orders.RecipientName, N''), customer.CustomerName),
     RecipientPhone = COALESCE(NULLIF(orders.RecipientPhone, N''), NULLIF(customer.Phone, N''), N'00000000'),
     Status = CASE
         WHEN orders.Status IN (N'Pending', N'Confirmed', N'InTransit', N'Delivered', N'Cancelled')
             THEN orders.Status
-        WHEN orders.Status = N'Đang giao' THEN N'InTransit'
-        WHEN orders.Status = N'Đã giao' THEN N'Delivered'
-        WHEN orders.Status = N'Đã hủy' THEN N'Cancelled'
+        WHEN orders.Status = NCHAR(272) + N'ang giao' THEN N'InTransit'
+        WHEN orders.Status = NCHAR(272) + NCHAR(227) + N' giao' THEN N'Delivered'
+        WHEN orders.Status = NCHAR(272) + NCHAR(227) + N' h' + NCHAR(7911) + N'y' THEN N'Cancelled'
         ELSE N'Pending'
     END
 FROM dbo.Orders AS orders

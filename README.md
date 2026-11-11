@@ -22,6 +22,10 @@
 
 Có thể build solution bằng lệnh `dotnet build LogisticsDesktop.slnx` sau khi cài .NET 10 SDK.
 
+## Hiển thị tiếng Việt
+
+WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm package mã hóa. Giao diện dùng font Segoe UI, còn dữ liệu tên/địa chỉ được lưu bằng cột SQL Server `NVARCHAR` và tham số ADO.NET `NVarChar`. Script seed dựng ký tự có dấu bằng `NCHAR` để tránh lỗi khi chạy bằng công cụ có code page đầu vào khác UTF-8. Nếu dữ liệu demo cũ bị lỗi dấu, chạy lại `Database/SeedData.sql` để cập nhật các bản ghi demo.
+
 ## Các project
 
 - **LogisticsDesktop.GUI**: các Windows Form và điều hướng; gọi BLL, không chứa câu lệnh SQL.
