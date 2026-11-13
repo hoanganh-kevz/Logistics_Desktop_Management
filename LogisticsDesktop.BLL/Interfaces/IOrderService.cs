@@ -2,6 +2,7 @@ using LogisticsDesktop.DTO.Models;
 
 namespace LogisticsDesktop.BLL.Interfaces;
 
+// Khai báo các thao tác quản lý đơn hàng mà lớp dịch vụ cung cấp.
 public interface IOrderService
 {
     IReadOnlyList<string> Validate(Order? order);
