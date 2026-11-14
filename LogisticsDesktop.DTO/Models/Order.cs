@@ -19,6 +19,10 @@ public class Order
 
     public string CustomerName { get; set; } = string.Empty;
 
+    public int? DriverId { get; set; }
+
+    public string DriverName { get; set; } = string.Empty;
+
     public DateTime OrderDate { get; set; }
 
     public string PickupAddress { get; set; } = string.Empty;
@@ -30,6 +34,8 @@ public class Order
     public string RecipientPhone { get; set; } = string.Empty;
 
     public decimal? WeightKg { get; set; }
+
+    public decimal ShippingFee { get; set; }
 
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
 }

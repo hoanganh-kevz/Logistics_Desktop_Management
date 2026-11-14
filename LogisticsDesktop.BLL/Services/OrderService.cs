@@ -8,19 +8,26 @@ namespace LogisticsDesktop.BLL.Services;
 
 public sealed class OrderService : IOrderService
 {
+    // Định nghĩa các hằng số để giới hạn độ dài của các trường thông tin đơn hàng.
     private const int MaxOrderCodeLength = 50;
     private const int MaxAddressLength = 250;
+
+    // Repository cung cấp các thao tác truy cập dữ liệu đơn hàng.
     private readonly IOrderRepository _orderRepository;
 
+    // Khởi tạo một đối tượng OrderService với một đối tượng IOrderRepository được cung cấp. Nếu đối tượng repository là null, sẽ ném ra ArgumentNullException.
     public OrderService(IOrderRepository orderRepository)
     {
         _orderRepository = orderRepository ?? throw new ArgumentNullException(nameof(orderRepository));
     }
 
+    // Lấy danh sách tất cả đơn hàng từ cơ sở dữ liệu thông qua repository.
     public IReadOnlyList<Order> GetAll() => _orderRepository.GetAll();
 
+    // Tìm kiếm đơn hàng dựa trên từ khóa. Nếu từ khóa là null, sẽ được thay thế bằng chuỗi rỗng để tránh lỗi.
     public IReadOnlyList<Order> Search(string keyword) => _orderRepository.Search(keyword ?? string.Empty);
 
+    // Thêm đơn hàng sau khi kiểm tra dữ liệu đầu vào.
     public int Add(Order order)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -33,6 +40,7 @@ public sealed class OrderService : IOrderService
         return _orderRepository.Add(order);
     }
 
+    // Cập nhật đơn hàng sau khi kiểm tra dữ liệu đầu vào.
     public void Update(Order order)
     {
         EnsureValid(order);
@@ -44,6 +52,7 @@ public sealed class OrderService : IOrderService
         _orderRepository.Update(order);
     }
 
+    // Xóa đơn hàng theo mã.
     public void Delete(int orderId)
     {
         if (orderId <= 0)
@@ -54,6 +63,7 @@ public sealed class OrderService : IOrderService
         _orderRepository.Delete(orderId);
     }
 
+    // Kiểm tra dữ liệu đơn hàng và trả về danh sách lỗi nếu dữ liệu chưa hợp lệ.
     public IReadOnlyList<string> Validate(Order? order)
     {
         var errors = new List<string>();
@@ -120,6 +130,7 @@ public sealed class OrderService : IOrderService
         return errors.AsReadOnly();
     }
 
+    // Phương thức riêng để kiểm tra tính hợp lệ của địa chỉ. Nếu địa chỉ không hợp lệ, sẽ thêm thông báo lỗi vào danh sách lỗi.
     private static void ValidateAddress(string? address, string fieldName, ICollection<string> errors)
     {
         var trimmedAddress = address?.Trim();
@@ -133,6 +144,7 @@ public sealed class OrderService : IOrderService
         }
     }
 
+    // Đảm bảo rằng thông tin đơn hàng hợp lệ. Nếu không hợp lệ, sẽ ném ra ValidationException với danh sách lỗi.
     private void EnsureValid(Order order)
     {
         var errors = Validate(order);
