@@ -9,11 +9,13 @@ public static class ServiceFactory
     public static (ICustomerService CustomerService, IOrderService OrderService) CreateServices()
     {
         var connectionFactory = new DbConnectionFactory();
+
         var customerRepository = new CustomerRepository(connectionFactory);
         var orderRepository = new OrderRepository(connectionFactory);
 
         return (
             new CustomerService(customerRepository),
-            new OrderService(orderRepository));
+            new OrderService(orderRepository)
+        );
     }
 }
