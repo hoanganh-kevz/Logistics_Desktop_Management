@@ -155,6 +155,7 @@ public partial class FrmOrder : Form
             return;
         }
 
+        txtMaVanDon.Text = order.OrderCode;
         cboKhachHang.SelectedValue = order.CustomerId;
         txtNguoiNhan.Text = order.RecipientName;
         txtSDT.Text = order.RecipientPhone;
