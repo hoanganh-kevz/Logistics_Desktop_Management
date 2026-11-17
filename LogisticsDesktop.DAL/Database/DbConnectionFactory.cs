@@ -7,7 +7,7 @@ public sealed class DbConnectionFactory
     public const string ConnectionStringEnvironmentVariable = "LOGISTICS_SQLSERVER_CONNECTION_STRING";
 
     private const string DefaultConnectionString =
-        @"Server=DESKTOP-L4339V4\SQLEXPRESS;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;";
+        @"Server=(localdb)\MSSQLLocalDB;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;";
 
     public SqlConnection CreateConnection()
     {

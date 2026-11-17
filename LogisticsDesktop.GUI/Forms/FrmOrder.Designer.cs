@@ -500,17 +500,17 @@ partial class FrmOrder
         ResumeLayout(false);
     }
 
-    private Label lblMaVanDon;
-    private Label label1;
-    private Label lblPhiVanChuyen;
-    private TextBox txtMaVanDon;
-    private NumericUpDown nudPhiVanChuyen;
-    private DataGridViewTextBoxColumn colMaVanDon;
-    private DataGridViewTextBoxColumn colKhachHang;
-    private DataGridViewTextBoxColumn colNguoiNhan;
-    private DataGridViewTextBoxColumn colSDT;
-    private DataGridViewTextBoxColumn colDiaChi;
-    private DataGridViewTextBoxColumn colKhoiLuong;
-    private DataGridViewTextBoxColumn colPhiVanChuyen;
-    private DataGridViewTextBoxColumn colTrangThai;
+    private Label lblMaVanDon = null!;
+    private Label label1 = null!;
+    private Label lblPhiVanChuyen = null!;
+    private TextBox txtMaVanDon = null!;
+    private NumericUpDown nudPhiVanChuyen = null!;
+    private DataGridViewTextBoxColumn colMaVanDon = null!;
+    private DataGridViewTextBoxColumn colKhachHang = null!;
+    private DataGridViewTextBoxColumn colNguoiNhan = null!;
+    private DataGridViewTextBoxColumn colSDT = null!;
+    private DataGridViewTextBoxColumn colDiaChi = null!;
+    private DataGridViewTextBoxColumn colKhoiLuong = null!;
+    private DataGridViewTextBoxColumn colPhiVanChuyen = null!;
+    private DataGridViewTextBoxColumn colTrangThai = null!;
 }

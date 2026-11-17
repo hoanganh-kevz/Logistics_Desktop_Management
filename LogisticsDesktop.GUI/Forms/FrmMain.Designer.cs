@@ -245,6 +245,6 @@ partial class FrmMain
         panelContent.PerformLayout();
         ResumeLayout(false);
     }
-    private Button btnDriver;
-    private Button btnHome;
+    private Button btnDriver = null!;
+    private Button btnHome = null!;
 }
