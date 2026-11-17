@@ -18,4 +18,11 @@ public sealed class DbConnectionFactory
 
         return new SqlConnection(connectionString);
     }
+
+    public bool TestConnection()
+    {
+        using var connection = CreateConnection();
+        connection.Open();
+        return connection.State == System.Data.ConnectionState.Open;
+    }
 }
