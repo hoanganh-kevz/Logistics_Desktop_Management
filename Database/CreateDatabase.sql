@@ -20,6 +20,19 @@ BEGIN
 END;
 GO
 
+IF OBJECT_ID(N'dbo.Drivers', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Drivers
+    (
+        DriverID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Drivers PRIMARY KEY,
+        FullName NVARCHAR(100) NOT NULL,
+        PhoneNumber NVARCHAR(20) NOT NULL,
+        LicenseNumber NVARCHAR(50) NOT NULL,
+        IsActive BIT NOT NULL CONSTRAINT DF_Drivers_IsActive DEFAULT (1)
+    );
+END;
+GO
+
 IF OBJECT_ID(N'dbo.Orders', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.Orders
@@ -27,6 +40,7 @@ BEGIN
         OrderID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY,
         OrderCode NVARCHAR(50) NULL,
         CustomerID INT NOT NULL,
+        DriverID INT NULL,
         OrderDate DATETIME2 NULL CONSTRAINT DF_Orders_OrderDate DEFAULT SYSUTCDATETIME(),
         PickupAddress NVARCHAR(255) NULL,
         DeliveryAddress NVARCHAR(255) NULL,
@@ -34,9 +48,26 @@ BEGIN
         RecipientPhone NVARCHAR(20) NULL,
         WeightKg DECIMAL(12,3) NULL,
         Status NVARCHAR(50) NULL,
+        ShippingFee DECIMAL(18,2) NOT NULL CONSTRAINT DF_Orders_ShippingFee DEFAULT (0),
         TotalAmount DECIMAL(18,2) NULL,
-        CONSTRAINT FK_Orders_Customers FOREIGN KEY (CustomerID)
-            REFERENCES dbo.Customers(CustomerID)
+        CONSTRAINT FK_Orders_Customers FOREIGN KEY (CustomerID) REFERENCES dbo.Customers(CustomerID),
+        CONSTRAINT FK_Orders_Drivers FOREIGN KEY (DriverID) REFERENCES dbo.Drivers(DriverID)
+    );
+END;
+GO
+
+IF OBJECT_ID(N'dbo.OrderStatusHistory', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.OrderStatusHistory
+    (
+        HistoryID INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_OrderStatusHistory PRIMARY KEY,
+        OrderID INT NOT NULL,
+        PreviousStatus NVARCHAR(20) NULL,
+        NewStatus NVARCHAR(20) NOT NULL,
+        ChangedAt DATETIME2 NOT NULL CONSTRAINT DF_OrderStatusHistory_ChangedAt DEFAULT SYSUTCDATETIME(),
+        Note NVARCHAR(500) NULL,
+        CONSTRAINT FK_OrderStatusHistory_Orders FOREIGN KEY (OrderID)
+            REFERENCES dbo.Orders(OrderID)
     );
 END;
 GO
@@ -44,6 +75,8 @@ GO
 -- Add fields required by the demo if the earlier scaffold schema already exists.
 IF COL_LENGTH(N'dbo.Orders', N'OrderCode') IS NULL
     ALTER TABLE dbo.Orders ADD OrderCode NVARCHAR(50) NULL;
+IF COL_LENGTH(N'dbo.Orders', N'DriverID') IS NULL
+    ALTER TABLE dbo.Orders ADD DriverID INT NULL;
 IF COL_LENGTH(N'dbo.Orders', N'PickupAddress') IS NULL
     ALTER TABLE dbo.Orders ADD PickupAddress NVARCHAR(255) NULL;
 IF COL_LENGTH(N'dbo.Orders', N'DeliveryAddress') IS NULL
@@ -54,6 +87,9 @@ IF COL_LENGTH(N'dbo.Orders', N'RecipientPhone') IS NULL
     ALTER TABLE dbo.Orders ADD RecipientPhone NVARCHAR(20) NULL;
 IF COL_LENGTH(N'dbo.Orders', N'WeightKg') IS NULL
     ALTER TABLE dbo.Orders ADD WeightKg DECIMAL(12,3) NULL;
+IF COL_LENGTH(N'dbo.Orders', N'ShippingFee') IS NULL
+    ALTER TABLE dbo.Orders ADD ShippingFee DECIMAL(18,2) NOT NULL
+        CONSTRAINT DF_Orders_ShippingFee DEFAULT (0) WITH VALUES;
 GO
 
 UPDATE customer
@@ -101,6 +137,15 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_Orders_OrderCode' AND
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Orders_CustomerID' AND object_id = OBJECT_ID(N'dbo.Orders'))
     CREATE INDEX IX_Orders_CustomerID ON dbo.Orders(CustomerID);
 
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_Drivers_LicenseNumber' AND object_id = OBJECT_ID(N'dbo.Drivers'))
+    CREATE UNIQUE INDEX UX_Drivers_LicenseNumber ON dbo.Drivers(LicenseNumber);
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Orders_DriverID' AND object_id = OBJECT_ID(N'dbo.Orders'))
+    CREATE INDEX IX_Orders_DriverID ON dbo.Orders(DriverID);
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_OrderStatusHistory_OrderID_ChangedAt' AND object_id = OBJECT_ID(N'dbo.OrderStatusHistory'))
+    CREATE INDEX IX_OrderStatusHistory_OrderID_ChangedAt ON dbo.OrderStatusHistory(OrderID, ChangedAt DESC);
+
 IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = N'CK_Orders_Status' AND parent_object_id = OBJECT_ID(N'dbo.Orders'))
 BEGIN
     ALTER TABLE dbo.Orders WITH CHECK ADD CONSTRAINT CK_Orders_Status
@@ -111,5 +156,23 @@ IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = N'FK_Orders_Customers
 BEGIN
     ALTER TABLE dbo.Orders WITH CHECK ADD CONSTRAINT FK_Orders_Customers
         FOREIGN KEY (CustomerID) REFERENCES dbo.Customers(CustomerID);
+END;
+
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = N'FK_Orders_Drivers' AND parent_object_id = OBJECT_ID(N'dbo.Orders'))
+BEGIN
+    ALTER TABLE dbo.Orders WITH CHECK ADD CONSTRAINT FK_Orders_Drivers
+        FOREIGN KEY (DriverID) REFERENCES dbo.Drivers(DriverID);
+END;
+
+IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = N'CK_OrderStatusHistory_NewStatus' AND parent_object_id = OBJECT_ID(N'dbo.OrderStatusHistory'))
+BEGIN
+    ALTER TABLE dbo.OrderStatusHistory WITH CHECK ADD CONSTRAINT CK_OrderStatusHistory_NewStatus
+        CHECK (NewStatus IN (N'Pending', N'Confirmed', N'InTransit', N'Delivered', N'Cancelled'));
+END;
+
+IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = N'CK_OrderStatusHistory_PreviousStatus' AND parent_object_id = OBJECT_ID(N'dbo.OrderStatusHistory'))
+BEGIN
+    ALTER TABLE dbo.OrderStatusHistory WITH CHECK ADD CONSTRAINT CK_OrderStatusHistory_PreviousStatus
+        CHECK (PreviousStatus IS NULL OR PreviousStatus IN (N'Pending', N'Confirmed', N'InTransit', N'Delivered', N'Cancelled'));
 END;
 GO
