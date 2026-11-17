@@ -285,5 +285,15 @@ public partial class FrmOrder : Form
         MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
+    private void label1_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void label2_Click(object sender, EventArgs e)
+    {
+
+    }
+
     private sealed record StatusChoice(OrderStatus Value, string Label);
 }
