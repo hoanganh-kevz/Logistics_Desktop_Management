@@ -162,10 +162,10 @@ partial class FrmOrder
         // txtMaVanDon
         // 
         txtMaVanDon.BackColor = SystemColors.HighlightText;
-        txtMaVanDon.Location = new Point(815, 192);
+        txtMaVanDon.Location = new System.Drawing.Point(777, 195);
         txtMaVanDon.Name = "txtMaVanDon";
         txtMaVanDon.ReadOnly = true;
-        txtMaVanDon.Size = new Size(355, 28);
+        txtMaVanDon.Size = new System.Drawing.Size(282, 23);
         txtMaVanDon.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtMaVanDon.TabIndex = 19;
         txtMaVanDon.TabStop = false;
@@ -210,7 +210,7 @@ partial class FrmOrder
         txtNguoiNhan.Margin = new Padding(6);
         txtNguoiNhan.MaxLength = 100;
         txtNguoiNhan.Name = "txtNguoiNhan";
-        txtNguoiNhan.Size = new Size(520, 28);
+        txtNguoiNhan.Size = new System.Drawing.Size(409, 23);
         txtNguoiNhan.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtNguoiNhan.TabIndex = 3;
         // 
@@ -252,7 +252,7 @@ partial class FrmOrder
         cboTrangThai.Location = new Point(650, 79);
         cboTrangThai.Margin = new Padding(6);
         cboTrangThai.Name = "cboTrangThai";
-        cboTrangThai.Size = new Size(520, 28);
+        cboTrangThai.Size = new System.Drawing.Size(409, 23);
         cboTrangThai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         cboTrangThai.TabIndex = 7;
         // 
@@ -275,7 +275,7 @@ partial class FrmOrder
         txtDiaChiGiao.Multiline = true;
         txtDiaChiGiao.Name = "txtDiaChiGiao";
         txtDiaChiGiao.ScrollBars = ScrollBars.Vertical;
-        txtDiaChiGiao.Size = new Size(1030, 58);
+        txtDiaChiGiao.Size = new System.Drawing.Size(919, 58);
         txtDiaChiGiao.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtDiaChiGiao.TabIndex = 9;
         // 
@@ -349,19 +349,19 @@ partial class FrmOrder
         // txtTimKiem
         // 
         txtTimKiem.Font = new Font("Segoe UI", 9F);
-        txtTimKiem.Location = new Point(540, 252);
+        txtTimKiem.Location = new System.Drawing.Point(470, 252);
         txtTimKiem.Margin = new Padding(6);
         txtTimKiem.MaxLength = 100;
         txtTimKiem.Name = "txtTimKiem";
         txtTimKiem.PlaceholderText = "Mã đơn, khách hàng, người nhận...";
-        txtTimKiem.Size = new Size(490, 28);
+        txtTimKiem.Size = new System.Drawing.Size(425, 23);
         txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtTimKiem.TabIndex = 15;
         // 
         // btnTimKiem
         // 
         btnTimKiem.Font = new Font("Segoe UI", 9F);
-        btnTimKiem.Location = new Point(1045, 248);
+        btnTimKiem.Location = new System.Drawing.Point(934, 244);
         btnTimKiem.Margin = new Padding(6);
         btnTimKiem.Name = "btnTimKiem";
         btnTimKiem.Size = new Size(125, 36);
