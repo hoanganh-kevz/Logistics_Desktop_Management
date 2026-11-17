@@ -121,8 +121,10 @@
             this.txtCustomerId.Location = new System.Drawing.Point(110, 36);
             this.txtCustomerId.MaxLength = 20;
             this.txtCustomerId.Name = "txtCustomerId";
+            this.txtCustomerId.ReadOnly = true;
             this.txtCustomerId.Size = new System.Drawing.Size(300, 25);
             this.txtCustomerId.TabIndex = 1;
+            this.txtCustomerId.TabStop = false;
             // 
             // lblFullName
             // 
@@ -159,7 +161,7 @@
             // 
             this.txtPhone.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.txtPhone.Location = new System.Drawing.Point(110, 76);
-            this.txtPhone.MaxLength = 11;
+            this.txtPhone.MaxLength = 20;
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(300, 25);
             this.txtPhone.TabIndex = 5;
@@ -180,7 +182,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.txtEmail.Location = new System.Drawing.Point(540, 76);
-            this.txtEmail.MaxLength = 100;
+            this.txtEmail.MaxLength = 254;
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(400, 25);
             this.txtEmail.TabIndex = 7;
@@ -201,7 +203,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtAddress.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.txtAddress.Location = new System.Drawing.Point(110, 116);
-            this.txtAddress.MaxLength = 200;
+            this.txtAddress.MaxLength = 250;
             this.txtAddress.Name = "txtAddress";
             this.txtAddress.Size = new System.Drawing.Size(830, 25);
             this.txtAddress.TabIndex = 9;
@@ -305,6 +307,7 @@
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new System.Drawing.Size(235, 25);
             this.txtSearch.TabIndex = 5;
+            this.txtSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtSearch_KeyDown);
             // 
             // btnSearch
             // 

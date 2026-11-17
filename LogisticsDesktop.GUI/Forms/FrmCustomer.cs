@@ -109,6 +109,17 @@ public partial class FrmCustomer : Form
         RunSafely(() => BindCustomers(_customerService.Search(txtSearch.Text.Trim())));
     }
 
+    private void txtSearch_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.KeyCode != Keys.Enter)
+        {
+            return;
+        }
+
+        e.SuppressKeyPress = true;
+        btnSearch.PerformClick();
+    }
+
     private void btnRefresh_Click(object? sender, EventArgs e)
     {
         RunSafely(() =>
