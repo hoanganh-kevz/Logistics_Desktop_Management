@@ -11,7 +11,7 @@ public sealed class OrderRepository : IOrderRepository
     private const string SelectColumns = """
         SELECT o.OrderID, o.OrderCode, o.CustomerID, c.CustomerName, o.OrderDate,
                o.PickupAddress, o.DeliveryAddress, o.RecipientName, o.RecipientPhone,
-               o.WeightKg, o.Status
+               o.WeightKg, o.ShippingFee, o.Status
         FROM dbo.Orders AS o
         INNER JOIN dbo.Customers AS c ON c.CustomerID = o.CustomerID
         """;
@@ -71,11 +71,11 @@ public sealed class OrderRepository : IOrderRepository
         const string sql = """
             INSERT INTO dbo.Orders
                 (OrderCode, CustomerID, OrderDate, PickupAddress, DeliveryAddress,
-                 RecipientName, RecipientPhone, WeightKg, Status)
+                 RecipientName, RecipientPhone, WeightKg, ShippingFee, Status)
             OUTPUT INSERTED.OrderID
             VALUES
                 (@OrderCode, @CustomerID, @OrderDate, @PickupAddress, @DeliveryAddress,
-                 @RecipientName, @RecipientPhone, @WeightKg, @Status);
+                 @RecipientName, @RecipientPhone, @WeightKg, @ShippingFee, @Status);
             """;
 
         using var connection = _connectionFactory.CreateConnection();
@@ -92,7 +92,8 @@ public sealed class OrderRepository : IOrderRepository
             UPDATE dbo.Orders
             SET CustomerID = @CustomerID, OrderDate = @OrderDate, PickupAddress = @PickupAddress,
                 DeliveryAddress = @DeliveryAddress, RecipientName = @RecipientName,
-                RecipientPhone = @RecipientPhone, WeightKg = @WeightKg, Status = @Status
+                RecipientPhone = @RecipientPhone, WeightKg = @WeightKg,
+                ShippingFee = @ShippingFee, Status = @Status
             WHERE OrderID = @OrderID;
             """;
 
@@ -135,6 +136,10 @@ public sealed class OrderRepository : IOrderRepository
         weightParameter.Precision = 12;
         weightParameter.Scale = 3;
         weightParameter.Value = order.WeightKg.HasValue ? order.WeightKg.Value : DBNull.Value;
+        var shippingFeeParameter = command.Parameters.Add("@ShippingFee", SqlDbType.Decimal);
+        shippingFeeParameter.Precision = 18;
+        shippingFeeParameter.Scale = 2;
+        shippingFeeParameter.Value = order.ShippingFee;
         command.Parameters.Add("@Status", SqlDbType.NVarChar, 20).Value = order.Status.ToString();
     }
 
@@ -158,6 +163,7 @@ public sealed class OrderRepository : IOrderRepository
             RecipientName = reader.GetString(reader.GetOrdinal("RecipientName")),
             RecipientPhone = reader.GetString(reader.GetOrdinal("RecipientPhone")),
             WeightKg = reader.IsDBNull(weightOrdinal) ? null : reader.GetDecimal(weightOrdinal),
+            ShippingFee = reader.GetDecimal(reader.GetOrdinal("ShippingFee")),
             Status = status
         };
     }

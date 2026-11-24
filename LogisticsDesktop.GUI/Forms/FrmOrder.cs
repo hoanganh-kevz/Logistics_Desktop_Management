@@ -155,6 +155,7 @@ public partial class FrmOrder : Form
             return;
         }
 
+        txtMaVanDon.Text = order.OrderCode;
         cboKhachHang.SelectedValue = order.CustomerId;
         txtNguoiNhan.Text = order.RecipientName;
         txtSDT.Text = order.RecipientPhone;
@@ -162,6 +163,7 @@ public partial class FrmOrder : Form
         nudTrongLuong.Value = order.WeightKg.HasValue
             ? Math.Clamp(order.WeightKg.Value, nudTrongLuong.Minimum, nudTrongLuong.Maximum)
             : nudTrongLuong.Minimum;
+        nudPhiVanChuyen.Value = Math.Clamp(order.ShippingFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
         cboTrangThai.SelectedValue = order.Status;
     }
 
@@ -177,6 +179,7 @@ public partial class FrmOrder : Form
             RecipientName = txtNguoiNhan.Text.Trim(),
             RecipientPhone = txtSDT.Text.Trim(),
             WeightKg = nudTrongLuong.Value,
+            ShippingFee = nudPhiVanChuyen.Value,
             Status = cboTrangThai.SelectedValue is OrderStatus selectedStatus
                 ? selectedStatus
                 : OrderStatus.Pending
@@ -191,27 +194,6 @@ public partial class FrmOrder : Form
         dgvDonHang.ReadOnly = true;
         dgvDonHang.AllowUserToAddRows = false;
         dgvDonHang.AllowUserToDeleteRows = false;
-        dgvDonHang.Columns.Clear();
-        AddGridColumn(nameof(Order.Id), "Mã đơn");
-        AddGridColumn(nameof(Order.OrderCode), "Mã tham chiếu");
-        AddGridColumn(nameof(Order.CustomerName), "Khách hàng");
-        AddGridColumn(nameof(Order.RecipientName), "Người nhận");
-        AddGridColumn(nameof(Order.RecipientPhone), "SĐT");
-        AddGridColumn(nameof(Order.DeliveryAddress), "Địa chỉ giao");
-        AddGridColumn(nameof(Order.WeightKg), "Khối lượng (kg)");
-        AddGridColumn(nameof(Order.Status), "Trạng thái");
-    }
-
-    private void AddGridColumn(string propertyName, string headerText)
-    {
-        dgvDonHang.Columns.Add(new DataGridViewTextBoxColumn
-        {
-            DataPropertyName = propertyName,
-            HeaderText = headerText,
-            Name = propertyName,
-            ReadOnly = true,
-            SortMode = DataGridViewColumnSortMode.Automatic
-        });
     }
 
     private void LoadCustomers()
@@ -251,6 +233,7 @@ public partial class FrmOrder : Form
         txtSDT.Clear();
         txtDiaChiGiao.Clear();
         nudTrongLuong.Value = nudTrongLuong.Minimum;
+        nudPhiVanChuyen.Value = nudPhiVanChuyen.Minimum;
         cboTrangThai.SelectedValue = OrderStatus.Pending;
         txtTimKiem.Clear();
     }
@@ -283,6 +266,16 @@ public partial class FrmOrder : Form
     private void ShowInputMessage(string message)
     {
         MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void label1_Click(object? sender, EventArgs e)
+    {
+
+    }
+
+    private void label2_Click(object? sender, EventArgs e)
+    {
+
     }
 
     private sealed record StatusChoice(OrderStatus Value, string Label);

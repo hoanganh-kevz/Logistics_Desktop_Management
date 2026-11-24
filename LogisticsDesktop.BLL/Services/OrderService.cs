@@ -122,6 +122,11 @@ public sealed class OrderService : IOrderService
             errors.Add("Khối lượng đơn hàng phải lớn hơn 0 kg nếu được cung cấp.");
         }
 
+        if (order.ShippingFee < 0)
+        {
+            errors.Add("Phí vận chuyển không được nhỏ hơn 0.");
+        }
+
         if (!Enum.IsDefined(order.Status))
         {
             errors.Add("Trạng thái đơn hàng không hợp lệ.");

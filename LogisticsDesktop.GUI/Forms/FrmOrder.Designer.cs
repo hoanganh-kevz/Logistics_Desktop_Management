@@ -39,297 +39,474 @@ partial class FrmOrder
 
     private void InitializeComponent()
     {
-        this.lblTitle = new Label();
-        this.grpThongTin = new GroupBox();
-        this.lblKhachHang = new Label();
-        this.cboKhachHang = new ComboBox();
-        this.lblNguoiNhan = new Label();
-        this.txtNguoiNhan = new TextBox();
-        this.lblSDT = new Label();
-        this.txtSDT = new TextBox();
-        this.lblTrangThai = new Label();
-        this.cboTrangThai = new ComboBox();
-        this.lblDiaChiGiao = new Label();
-        this.txtDiaChiGiao = new TextBox();
-        this.lblTrongLuong = new Label();
-        this.nudTrongLuong = new NumericUpDown();
-        this.btnThem = new Button();
-        this.btnSua = new Button();
-        this.btnXoa = new Button();
-        this.txtTimKiem = new TextBox();
-        this.btnTimKiem = new Button();
-        this.btnLamMoi = new Button();
-        this.dgvDonHang = new DataGridView();
-        this.grpThongTin.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)this.nudTrongLuong).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)this.dgvDonHang).BeginInit();
-        this.SuspendLayout();
-        //
+        lblTitle = new Label();
+        grpThongTin = new GroupBox();
+        nudPhiVanChuyen = new NumericUpDown();
+        lblPhiVanChuyen = new Label();
+        lblMaVanDon = new Label();
+        txtMaVanDon = new TextBox();
+        lblKhachHang = new Label();
+        cboKhachHang = new ComboBox();
+        lblNguoiNhan = new Label();
+        txtNguoiNhan = new TextBox();
+        lblSDT = new Label();
+        txtSDT = new TextBox();
+        lblTrangThai = new Label();
+        cboTrangThai = new ComboBox();
+        lblDiaChiGiao = new Label();
+        txtDiaChiGiao = new TextBox();
+        lblTrongLuong = new Label();
+        nudTrongLuong = new NumericUpDown();
+        btnThem = new Button();
+        btnSua = new Button();
+        btnXoa = new Button();
+        txtTimKiem = new TextBox();
+        btnTimKiem = new Button();
+        btnLamMoi = new Button();
+        dgvDonHang = new DataGridView();
+        colMaVanDon = new DataGridViewTextBoxColumn();
+        colKhachHang = new DataGridViewTextBoxColumn();
+        colNguoiNhan = new DataGridViewTextBoxColumn();
+        colSDT = new DataGridViewTextBoxColumn();
+        colDiaChi = new DataGridViewTextBoxColumn();
+        colKhoiLuong = new DataGridViewTextBoxColumn();
+        colPhiVanChuyen = new DataGridViewTextBoxColumn();
+        colTrangThai = new DataGridViewTextBoxColumn();
+        grpThongTin.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)nudPhiVanChuyen).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudTrongLuong).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dgvDonHang).BeginInit();
+        SuspendLayout();
+        // 
         // lblTitle
-        //
-        this.lblTitle.BackColor = Color.FromArgb(31, 58, 95);
-        this.lblTitle.Dock = DockStyle.Top;
-        this.lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblTitle.ForeColor = Color.White;
-        this.lblTitle.Location = new Point(0, 0);
-        this.lblTitle.Name = "lblTitle";
-        this.lblTitle.Padding = new Padding(20, 0, 0, 0);
-        this.lblTitle.Size = new Size(1120, 58);
-        this.lblTitle.TabIndex = 0;
-        this.lblTitle.Text = "QUẢN LÝ ĐƠN HÀNG";
-        this.lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-        //
+        // 
+        lblTitle.BackColor = Color.FromArgb(31, 58, 95);
+        lblTitle.Dock = DockStyle.Top;
+        lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.White;
+        lblTitle.Location = new Point(0, 0);
+        lblTitle.Margin = new Padding(6, 0, 6, 0);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Padding = new Padding(37, 0, 0, 0);
+        lblTitle.Size = new Size(1120, 60);
+        lblTitle.TabIndex = 0;
+        lblTitle.Text = "QUẢN LÝ ĐƠN HÀNG";
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+        // 
         // grpThongTin
-        //
-        this.grpThongTin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        this.grpThongTin.Controls.Add(this.lblKhachHang);
-        this.grpThongTin.Controls.Add(this.cboKhachHang);
-        this.grpThongTin.Controls.Add(this.lblNguoiNhan);
-        this.grpThongTin.Controls.Add(this.txtNguoiNhan);
-        this.grpThongTin.Controls.Add(this.lblSDT);
-        this.grpThongTin.Controls.Add(this.txtSDT);
-        this.grpThongTin.Controls.Add(this.lblTrangThai);
-        this.grpThongTin.Controls.Add(this.cboTrangThai);
-        this.grpThongTin.Controls.Add(this.lblDiaChiGiao);
-        this.grpThongTin.Controls.Add(this.txtDiaChiGiao);
-        this.grpThongTin.Controls.Add(this.lblTrongLuong);
-        this.grpThongTin.Controls.Add(this.nudTrongLuong);
-        this.grpThongTin.Controls.Add(this.btnThem);
-        this.grpThongTin.Controls.Add(this.btnSua);
-        this.grpThongTin.Controls.Add(this.btnXoa);
-        this.grpThongTin.Controls.Add(this.txtTimKiem);
-        this.grpThongTin.Controls.Add(this.btnTimKiem);
-        this.grpThongTin.Controls.Add(this.btnLamMoi);
-        this.grpThongTin.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-        this.grpThongTin.Location = new Point(20, 72);
-        this.grpThongTin.Name = "grpThongTin";
-        this.grpThongTin.Size = new Size(1080, 280);
-        this.grpThongTin.TabIndex = 1;
-        this.grpThongTin.TabStop = false;
-        this.grpThongTin.Text = "Thông tin đơn hàng";
-        //
+        // 
+        grpThongTin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        grpThongTin.Controls.Add(nudPhiVanChuyen);
+        grpThongTin.Controls.Add(lblPhiVanChuyen);
+        grpThongTin.Controls.Add(lblMaVanDon);
+        grpThongTin.Controls.Add(txtMaVanDon);
+        grpThongTin.Controls.Add(lblKhachHang);
+        grpThongTin.Controls.Add(cboKhachHang);
+        grpThongTin.Controls.Add(lblNguoiNhan);
+        grpThongTin.Controls.Add(txtNguoiNhan);
+        grpThongTin.Controls.Add(lblSDT);
+        grpThongTin.Controls.Add(txtSDT);
+        grpThongTin.Controls.Add(lblTrangThai);
+        grpThongTin.Controls.Add(cboTrangThai);
+        grpThongTin.Controls.Add(lblDiaChiGiao);
+        grpThongTin.Controls.Add(txtDiaChiGiao);
+        grpThongTin.Controls.Add(lblTrongLuong);
+        grpThongTin.Controls.Add(nudTrongLuong);
+        grpThongTin.Controls.Add(btnThem);
+        grpThongTin.Controls.Add(btnSua);
+        grpThongTin.Controls.Add(btnXoa);
+        grpThongTin.Controls.Add(txtTimKiem);
+        grpThongTin.Controls.Add(btnTimKiem);
+        grpThongTin.Controls.Add(btnLamMoi);
+        grpThongTin.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        grpThongTin.Location = new Point(20, 80);
+        grpThongTin.Margin = new Padding(6);
+        grpThongTin.Name = "grpThongTin";
+        grpThongTin.Padding = new Padding(6);
+        grpThongTin.Size = new Size(1080, 325);
+        grpThongTin.TabIndex = 1;
+        grpThongTin.TabStop = false;
+        grpThongTin.Text = "Thông tin đơn hàng";
+        // 
+        // nudPhiVanChuyen
+        // 
+        nudPhiVanChuyen.Location = new Point(470, 192);
+        nudPhiVanChuyen.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
+        nudPhiVanChuyen.Name = "nudPhiVanChuyen";
+        nudPhiVanChuyen.Size = new Size(150, 28);
+        nudPhiVanChuyen.TabIndex = 22;
+        nudPhiVanChuyen.ThousandsSeparator = true;
+        // 
+        // lblPhiVanChuyen
+        // 
+        lblPhiVanChuyen.AutoSize = true;
+        lblPhiVanChuyen.Font = new Font("Segoe UI", 9F);
+        lblPhiVanChuyen.Location = new Point(310, 198);
+        lblPhiVanChuyen.Margin = new Padding(6, 0, 6, 0);
+        lblPhiVanChuyen.Name = "lblPhiVanChuyen";
+        lblPhiVanChuyen.Size = new Size(150, 24);
+        lblPhiVanChuyen.TabIndex = 20;
+        lblPhiVanChuyen.Text = "Phí vận chuyển (VNĐ):";
+        // 
+        // lblMaVanDon
+        // 
+        lblMaVanDon.AutoSize = true;
+        lblMaVanDon.Font = new Font("Segoe UI", 9F);
+        lblMaVanDon.Location = new Point(650, 198);
+        lblMaVanDon.Margin = new Padding(6, 0, 6, 0);
+        lblMaVanDon.Name = "lblMaVanDon";
+        lblMaVanDon.Size = new Size(160, 24);
+        lblMaVanDon.TabIndex = 19;
+        lblMaVanDon.Text = "Mã vận đơn (tự tạo):";
+        // 
+        // txtMaVanDon
+        // 
+        txtMaVanDon.BackColor = SystemColors.HighlightText;
+        txtMaVanDon.Location = new System.Drawing.Point(777, 195);
+        txtMaVanDon.Name = "txtMaVanDon";
+        txtMaVanDon.ReadOnly = true;
+        txtMaVanDon.Size = new System.Drawing.Size(282, 23);
+        txtMaVanDon.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtMaVanDon.TabIndex = 19;
+        txtMaVanDon.TabStop = false;
+        txtMaVanDon.PlaceholderText = "Tự tạo khi thêm đơn hàng";
+        // 
+        // 
         // lblKhachHang
-        //
-        this.lblKhachHang.AutoSize = true;
-        this.lblKhachHang.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblKhachHang.Location = new Point(20, 39);
-        this.lblKhachHang.Name = "lblKhachHang";
-        this.lblKhachHang.Size = new Size(70, 15);
-        this.lblKhachHang.TabIndex = 0;
-        this.lblKhachHang.Text = "Khách hàng:";
-        //
+        // 
+        lblKhachHang.AutoSize = true;
+        lblKhachHang.Font = new Font("Segoe UI", 9F);
+        lblKhachHang.Location = new Point(24, 43);
+        lblKhachHang.Margin = new Padding(6, 0, 6, 0);
+        lblKhachHang.Name = "lblKhachHang";
+        lblKhachHang.Size = new Size(110, 24);
+        lblKhachHang.TabIndex = 0;
+        lblKhachHang.Text = "Khách hàng:";
+        // 
         // cboKhachHang
-        //
-        this.cboKhachHang.DropDownStyle = ComboBoxStyle.DropDownList;
-        this.cboKhachHang.FormattingEnabled = true;
-        this.cboKhachHang.Location = new Point(155, 34);
-        this.cboKhachHang.Name = "cboKhachHang";
-        this.cboKhachHang.Size = new Size(340, 23);
-        this.cboKhachHang.TabIndex = 1;
-        //
+        // 
+        cboKhachHang.DropDownStyle = ComboBoxStyle.DropDownList;
+        cboKhachHang.FormattingEnabled = true;
+        cboKhachHang.Location = new Point(140, 37);
+        cboKhachHang.Margin = new Padding(6);
+        cboKhachHang.Name = "cboKhachHang";
+        cboKhachHang.Size = new Size(360, 28);
+        cboKhachHang.TabIndex = 1;
+        // 
         // lblNguoiNhan
-        //
-        this.lblNguoiNhan.AutoSize = true;
-        this.lblNguoiNhan.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblNguoiNhan.Location = new Point(530, 39);
-        this.lblNguoiNhan.Name = "lblNguoiNhan";
-        this.lblNguoiNhan.Size = new Size(66, 15);
-        this.lblNguoiNhan.TabIndex = 2;
-        this.lblNguoiNhan.Text = "Người nhận:";
-        //
+        // 
+        lblNguoiNhan.AutoSize = true;
+        lblNguoiNhan.Font = new Font("Segoe UI", 9F);
+        lblNguoiNhan.Location = new Point(540, 43);
+        lblNguoiNhan.Margin = new Padding(6, 0, 6, 0);
+        lblNguoiNhan.Name = "lblNguoiNhan";
+        lblNguoiNhan.Size = new Size(100, 24);
+        lblNguoiNhan.TabIndex = 2;
+        lblNguoiNhan.Text = "Người nhận:";
+        // 
         // txtNguoiNhan
-        //
-        this.txtNguoiNhan.Location = new Point(650, 34);
-        this.txtNguoiNhan.MaxLength = 100;
-        this.txtNguoiNhan.Name = "txtNguoiNhan";
-        this.txtNguoiNhan.Size = new Size(390, 23);
-        this.txtNguoiNhan.TabIndex = 3;
-        //
+        // 
+        txtNguoiNhan.Location = new Point(650, 37);
+        txtNguoiNhan.Margin = new Padding(6);
+        txtNguoiNhan.MaxLength = 100;
+        txtNguoiNhan.Name = "txtNguoiNhan";
+        txtNguoiNhan.Size = new System.Drawing.Size(409, 23);
+        txtNguoiNhan.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtNguoiNhan.TabIndex = 3;
+        // 
         // lblSDT
-        //
-        this.lblSDT.AutoSize = true;
-        this.lblSDT.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblSDT.Location = new Point(20, 84);
-        this.lblSDT.Name = "lblSDT";
-        this.lblSDT.Size = new Size(32, 15);
-        this.lblSDT.TabIndex = 4;
-        this.lblSDT.Text = "SĐT:";
-        //
+        // 
+        lblSDT.AutoSize = true;
+        lblSDT.Font = new Font("Segoe UI", 9F);
+        lblSDT.Location = new Point(24, 85);
+        lblSDT.Margin = new Padding(6, 0, 6, 0);
+        lblSDT.Name = "lblSDT";
+        lblSDT.Size = new Size(70, 24);
+        lblSDT.TabIndex = 4;
+        lblSDT.Text = "SĐT:";
+        // 
         // txtSDT
-        //
-        this.txtSDT.Location = new Point(155, 79);
-        this.txtSDT.MaxLength = 20;
-        this.txtSDT.Name = "txtSDT";
-        this.txtSDT.Size = new Size(340, 23);
-        this.txtSDT.TabIndex = 5;
-        //
+        // 
+        txtSDT.Location = new Point(140, 79);
+        txtSDT.Margin = new Padding(6);
+        txtSDT.MaxLength = 20;
+        txtSDT.Name = "txtSDT";
+        txtSDT.Size = new Size(360, 28);
+        txtSDT.TabIndex = 5;
+        // 
         // lblTrangThai
-        //
-        this.lblTrangThai.AutoSize = true;
-        this.lblTrangThai.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblTrangThai.Location = new Point(530, 84);
-        this.lblTrangThai.Name = "lblTrangThai";
-        this.lblTrangThai.Size = new Size(60, 15);
-        this.lblTrangThai.TabIndex = 6;
-        this.lblTrangThai.Text = "Trạng thái:";
-        //
+        // 
+        lblTrangThai.AutoSize = true;
+        lblTrangThai.Font = new Font("Segoe UI", 9F);
+        lblTrangThai.Location = new Point(540, 85);
+        lblTrangThai.Margin = new Padding(6, 0, 6, 0);
+        lblTrangThai.Name = "lblTrangThai";
+        lblTrangThai.Size = new Size(100, 24);
+        lblTrangThai.TabIndex = 6;
+        lblTrangThai.Text = "Trạng thái:";
+        // 
         // cboTrangThai
-        //
-        this.cboTrangThai.DropDownStyle = ComboBoxStyle.DropDownList;
-        this.cboTrangThai.FormattingEnabled = true;
-        this.cboTrangThai.Location = new Point(650, 79);
-        this.cboTrangThai.Name = "cboTrangThai";
-        this.cboTrangThai.Size = new Size(390, 23);
-        this.cboTrangThai.TabIndex = 7;
-        //
+        // 
+        cboTrangThai.DropDownStyle = ComboBoxStyle.DropDownList;
+        cboTrangThai.FormattingEnabled = true;
+        cboTrangThai.Location = new Point(650, 79);
+        cboTrangThai.Margin = new Padding(6);
+        cboTrangThai.Name = "cboTrangThai";
+        cboTrangThai.Size = new System.Drawing.Size(409, 23);
+        cboTrangThai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        cboTrangThai.TabIndex = 7;
+        // 
         // lblDiaChiGiao
-        //
-        this.lblDiaChiGiao.AutoSize = true;
-        this.lblDiaChiGiao.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblDiaChiGiao.Location = new Point(20, 125);
-        this.lblDiaChiGiao.Name = "lblDiaChiGiao";
-        this.lblDiaChiGiao.Size = new Size(85, 15);
-        this.lblDiaChiGiao.TabIndex = 8;
-        this.lblDiaChiGiao.Text = "Địa chỉ giao hàng:";
-        //
+        // 
+        lblDiaChiGiao.AutoSize = true;
+        lblDiaChiGiao.Font = new Font("Segoe UI", 9F);
+        lblDiaChiGiao.Location = new Point(24, 137);
+        lblDiaChiGiao.Margin = new Padding(6, 0, 6, 0);
+        lblDiaChiGiao.Name = "lblDiaChiGiao";
+        lblDiaChiGiao.Size = new Size(110, 24);
+        lblDiaChiGiao.TabIndex = 8;
+        lblDiaChiGiao.Text = "Địa chỉ giao hàng:";
+        // 
         // txtDiaChiGiao
-        //
-        this.txtDiaChiGiao.Location = new Point(155, 120);
-        this.txtDiaChiGiao.MaxLength = 255;
-        this.txtDiaChiGiao.Multiline = true;
-        this.txtDiaChiGiao.Name = "txtDiaChiGiao";
-        this.txtDiaChiGiao.ScrollBars = ScrollBars.Vertical;
-        this.txtDiaChiGiao.Size = new Size(885, 70);
-        this.txtDiaChiGiao.TabIndex = 9;
-        //
+        // 
+        txtDiaChiGiao.Location = new Point(140, 128);
+        txtDiaChiGiao.Margin = new Padding(6);
+        txtDiaChiGiao.MaxLength = 255;
+        txtDiaChiGiao.Multiline = true;
+        txtDiaChiGiao.Name = "txtDiaChiGiao";
+        txtDiaChiGiao.ScrollBars = ScrollBars.Vertical;
+        txtDiaChiGiao.Size = new System.Drawing.Size(919, 58);
+        txtDiaChiGiao.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtDiaChiGiao.TabIndex = 9;
+        // 
         // lblTrongLuong
-        //
-        this.lblTrongLuong.AutoSize = true;
-        this.lblTrongLuong.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblTrongLuong.Location = new Point(20, 229);
-        this.lblTrongLuong.Name = "lblTrongLuong";
-        this.lblTrongLuong.Size = new Size(94, 15);
-        this.lblTrongLuong.TabIndex = 10;
-        this.lblTrongLuong.Text = "Trọng lượng (kg):";
-        //
+        // 
+        lblTrongLuong.AutoSize = true;
+        lblTrongLuong.Font = new Font("Segoe UI", 9F);
+        lblTrongLuong.Location = new Point(24, 198);
+        lblTrongLuong.Margin = new Padding(6, 0, 6, 0);
+        lblTrongLuong.Name = "lblTrongLuong";
+        lblTrongLuong.Size = new Size(110, 24);
+        lblTrongLuong.TabIndex = 10;
+        lblTrongLuong.Text = "Trọng lượng (kg):";
+        // 
         // nudTrongLuong
-        //
-        this.nudTrongLuong.DecimalPlaces = 3;
-        this.nudTrongLuong.Increment = 0.5M;
-        this.nudTrongLuong.Location = new Point(155, 224);
-        this.nudTrongLuong.Maximum = 1000000M;
-        this.nudTrongLuong.Name = "nudTrongLuong";
-        this.nudTrongLuong.Size = new Size(170, 23);
-        this.nudTrongLuong.TabIndex = 11;
-        //
+        // 
+        nudTrongLuong.DecimalPlaces = 3;
+        nudTrongLuong.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
+        nudTrongLuong.Location = new Point(140, 192);
+        nudTrongLuong.Margin = new Padding(6);
+        nudTrongLuong.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+        nudTrongLuong.Name = "nudTrongLuong";
+        nudTrongLuong.Size = new Size(150, 28);
+        nudTrongLuong.TabIndex = 11;
+        // 
         // btnThem
-        //
-        this.btnThem.BackColor = Color.FromArgb(31, 120, 80);
-        this.btnThem.FlatStyle = FlatStyle.Flat;
-        this.btnThem.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.btnThem.ForeColor = Color.White;
-        this.btnThem.Location = new Point(355, 218);
-        this.btnThem.Name = "btnThem";
-        this.btnThem.Size = new Size(80, 34);
-        this.btnThem.TabIndex = 12;
-        this.btnThem.Text = "Thêm";
-        this.btnThem.UseVisualStyleBackColor = false;
-        this.btnThem.Click += this.btnThem_Click;
-        //
+        // 
+        btnThem.BackColor = Color.FromArgb(31, 120, 80);
+        btnThem.FlatStyle = FlatStyle.Flat;
+        btnThem.Font = new Font("Segoe UI", 9F);
+        btnThem.ForeColor = Color.White;
+        btnThem.Location = new Point(24, 248);
+        btnThem.Margin = new Padding(6);
+        btnThem.Name = "btnThem";
+        btnThem.Size = new Size(94, 36);
+        btnThem.TabIndex = 12;
+        btnThem.Text = "Thêm";
+        btnThem.UseVisualStyleBackColor = false;
+        btnThem.Click += btnThem_Click;
+        // 
         // btnSua
-        //
-        this.btnSua.BackColor = Color.FromArgb(218, 151, 45);
-        this.btnSua.FlatStyle = FlatStyle.Flat;
-        this.btnSua.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.btnSua.ForeColor = Color.White;
-        this.btnSua.Location = new Point(443, 218);
-        this.btnSua.Name = "btnSua";
-        this.btnSua.Size = new Size(80, 34);
-        this.btnSua.TabIndex = 13;
-        this.btnSua.Text = "Sửa";
-        this.btnSua.UseVisualStyleBackColor = false;
-        this.btnSua.Click += this.btnSua_Click;
-        //
+        // 
+        btnSua.BackColor = Color.FromArgb(218, 151, 45);
+        btnSua.FlatStyle = FlatStyle.Flat;
+        btnSua.Font = new Font("Segoe UI", 9F);
+        btnSua.ForeColor = Color.White;
+        btnSua.Location = new Point(128, 248);
+        btnSua.Margin = new Padding(6);
+        btnSua.Name = "btnSua";
+        btnSua.Size = new Size(94, 36);
+        btnSua.TabIndex = 13;
+        btnSua.Text = "Sửa";
+        btnSua.UseVisualStyleBackColor = false;
+        btnSua.Click += btnSua_Click;
+        // 
         // btnXoa
-        //
-        this.btnXoa.BackColor = Color.FromArgb(185, 55, 55);
-        this.btnXoa.FlatStyle = FlatStyle.Flat;
-        this.btnXoa.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.btnXoa.ForeColor = Color.White;
-        this.btnXoa.Location = new Point(531, 218);
-        this.btnXoa.Name = "btnXoa";
-        this.btnXoa.Size = new Size(80, 34);
-        this.btnXoa.TabIndex = 14;
-        this.btnXoa.Text = "Xóa";
-        this.btnXoa.UseVisualStyleBackColor = false;
-        this.btnXoa.Click += this.btnXoa_Click;
-        //
+        // 
+        btnXoa.BackColor = Color.FromArgb(185, 55, 55);
+        btnXoa.FlatStyle = FlatStyle.Flat;
+        btnXoa.Font = new Font("Segoe UI", 9F);
+        btnXoa.ForeColor = Color.White;
+        btnXoa.Location = new Point(232, 248);
+        btnXoa.Margin = new Padding(6);
+        btnXoa.Name = "btnXoa";
+        btnXoa.Size = new Size(94, 36);
+        btnXoa.TabIndex = 14;
+        btnXoa.Text = "Xóa";
+        btnXoa.UseVisualStyleBackColor = false;
+        btnXoa.Click += btnXoa_Click;
+        // 
         // txtTimKiem
-        //
-        this.txtTimKiem.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.txtTimKiem.Location = new Point(630, 223);
-        this.txtTimKiem.MaxLength = 100;
-        this.txtTimKiem.Name = "txtTimKiem";
-        this.txtTimKiem.PlaceholderText = "Mã đơn, khách hàng, người nhận...";
-        this.txtTimKiem.Size = new Size(240, 23);
-        this.txtTimKiem.TabIndex = 15;
-        //
+        // 
+        txtTimKiem.Font = new Font("Segoe UI", 9F);
+        txtTimKiem.Location = new System.Drawing.Point(470, 252);
+        txtTimKiem.Margin = new Padding(6);
+        txtTimKiem.MaxLength = 100;
+        txtTimKiem.Name = "txtTimKiem";
+        txtTimKiem.PlaceholderText = "Mã đơn, khách hàng, người nhận...";
+        txtTimKiem.Size = new System.Drawing.Size(425, 23);
+        txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtTimKiem.TabIndex = 15;
+        // 
         // btnTimKiem
-        //
-        this.btnTimKiem.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.btnTimKiem.Location = new Point(878, 218);
-        this.btnTimKiem.Name = "btnTimKiem";
-        this.btnTimKiem.Size = new Size(78, 34);
-        this.btnTimKiem.TabIndex = 16;
-        this.btnTimKiem.Text = "Tìm";
-        this.btnTimKiem.UseVisualStyleBackColor = true;
-        this.btnTimKiem.Click += this.btnTimKiem_Click;
-        //
+        // 
+        btnTimKiem.Font = new Font("Segoe UI", 9F);
+        btnTimKiem.Location = new System.Drawing.Point(934, 244);
+        btnTimKiem.Margin = new Padding(6);
+        btnTimKiem.Name = "btnTimKiem";
+        btnTimKiem.Size = new Size(125, 36);
+        btnTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnTimKiem.TabIndex = 16;
+        btnTimKiem.Text = "Tìm";
+        btnTimKiem.UseVisualStyleBackColor = true;
+        btnTimKiem.Click += btnTimKiem_Click;
+        // 
         // btnLamMoi
-        //
-        this.btnLamMoi.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.btnLamMoi.Location = new Point(964, 218);
-        this.btnLamMoi.Name = "btnLamMoi";
-        this.btnLamMoi.Size = new Size(76, 34);
-        this.btnLamMoi.TabIndex = 17;
-        this.btnLamMoi.Text = "Làm mới";
-        this.btnLamMoi.UseVisualStyleBackColor = true;
-        this.btnLamMoi.Click += this.btnLamMoi_Click;
-        //
+        // 
+        btnLamMoi.Font = new Font("Segoe UI", 9F);
+        btnLamMoi.Location = new Point(336, 248);
+        btnLamMoi.Margin = new Padding(6);
+        btnLamMoi.Name = "btnLamMoi";
+        btnLamMoi.Size = new Size(94, 36);
+        btnLamMoi.TabIndex = 17;
+        btnLamMoi.Text = "Làm mới";
+        btnLamMoi.UseVisualStyleBackColor = true;
+        btnLamMoi.Click += btnLamMoi_Click;
+        // 
         // dgvDonHang
-        //
-        this.dgvDonHang.AllowUserToAddRows = false;
-        this.dgvDonHang.AllowUserToDeleteRows = false;
-        this.dgvDonHang.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-        this.dgvDonHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        this.dgvDonHang.BackgroundColor = Color.White;
-        this.dgvDonHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        this.dgvDonHang.Location = new Point(20, 365);
-        this.dgvDonHang.MultiSelect = false;
-        this.dgvDonHang.Name = "dgvDonHang";
-        this.dgvDonHang.ReadOnly = true;
-        this.dgvDonHang.RowHeadersVisible = false;
-        this.dgvDonHang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        this.dgvDonHang.Size = new Size(1080, 380);
-        this.dgvDonHang.TabIndex = 2;
-        this.dgvDonHang.CellClick += this.dgvDonHang_CellClick;
-        //
+        // 
+        dgvDonHang.AllowUserToAddRows = false;
+        dgvDonHang.AllowUserToDeleteRows = false;
+        dgvDonHang.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        dgvDonHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        dgvDonHang.BackgroundColor = Color.White;
+        dgvDonHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colPhiVanChuyen, colTrangThai });
+        dgvDonHang.Location = new Point(20, 425);
+        dgvDonHang.Margin = new Padding(6);
+        dgvDonHang.MultiSelect = false;
+        dgvDonHang.Name = "dgvDonHang";
+        dgvDonHang.ReadOnly = true;
+        dgvDonHang.RowHeadersVisible = false;
+        dgvDonHang.RowHeadersWidth = 82;
+        dgvDonHang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgvDonHang.Size = new Size(1080, 255);
+        dgvDonHang.TabIndex = 2;
+        dgvDonHang.CellClick += dgvDonHang_CellClick;
+        // 
+        // colMaVanDon
+        // 
+        colMaVanDon.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colMaVanDon.DataPropertyName = "OrderCode";
+        colMaVanDon.HeaderText = "Mã Vận Đơn";
+        colMaVanDon.MinimumWidth = 10;
+        colMaVanDon.Name = "colMaVanDon";
+        colMaVanDon.ReadOnly = true;
+        // 
+        // colKhachHang
+        // 
+        colKhachHang.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colKhachHang.DataPropertyName = "CustomerName";
+        colKhachHang.HeaderText = "Khách hàng";
+        colKhachHang.MinimumWidth = 10;
+        colKhachHang.Name = "colKhachHang";
+        colKhachHang.ReadOnly = true;
+        // 
+        // colNguoiNhan
+        // 
+        colNguoiNhan.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colNguoiNhan.DataPropertyName = "RecipientName";
+        colNguoiNhan.HeaderText = "Người nhận";
+        colNguoiNhan.MinimumWidth = 10;
+        colNguoiNhan.Name = "colNguoiNhan";
+        colNguoiNhan.ReadOnly = true;
+        // 
+        // colSDT
+        // 
+        colSDT.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colSDT.DataPropertyName = "RecipientPhone";
+        colSDT.HeaderText = "SĐT";
+        colSDT.MinimumWidth = 10;
+        colSDT.Name = "colSDT";
+        colSDT.ReadOnly = true;
+        // 
+        // colDiaChi
+        // 
+        colDiaChi.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colDiaChi.DataPropertyName = "DeliveryAddress";
+        colDiaChi.HeaderText = "Địa chỉ ";
+        colDiaChi.MinimumWidth = 10;
+        colDiaChi.Name = "colDiaChi";
+        colDiaChi.ReadOnly = true;
+        // 
+        // colKhoiLuong
+        // 
+        colKhoiLuong.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colKhoiLuong.DataPropertyName = "WeightKg";
+        colKhoiLuong.HeaderText = "Khối lượng (kg)";
+        colKhoiLuong.MinimumWidth = 10;
+        colKhoiLuong.Name = "colKhoiLuong";
+        colKhoiLuong.ReadOnly = true;
+        // 
+        // colPhiVanChuyen
+        // 
+        colPhiVanChuyen.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colPhiVanChuyen.DataPropertyName = "ShippingFee";
+        colPhiVanChuyen.HeaderText = "Phí vận chuyển";
+        colPhiVanChuyen.MinimumWidth = 10;
+        colPhiVanChuyen.Name = "colPhiVanChuyen";
+        colPhiVanChuyen.ReadOnly = true;
+        // 
+        // colTrangThai
+        // 
+        colTrangThai.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colTrangThai.DataPropertyName = "Status";
+        colTrangThai.HeaderText = "Trạng thái";
+        colTrangThai.MinimumWidth = 10;
+        colTrangThai.Name = "colTrangThai";
+        colTrangThai.ReadOnly = true;
+        // 
         // FrmOrder
-        //
-        this.AutoScaleDimensions = new SizeF(7F, 15F);
-        this.AutoScaleMode = AutoScaleMode.Font;
-        this.ClientSize = new Size(1120, 770);
-        this.Controls.Add(this.dgvDonHang);
-        this.Controls.Add(this.grpThongTin);
-        this.Controls.Add(this.lblTitle);
-        this.MinimumSize = new Size(1000, 700);
-        this.Name = "FrmOrder";
-        this.StartPosition = FormStartPosition.CenterParent;
-        this.Text = "Quản lý đơn hàng";
-        this.grpThongTin.ResumeLayout(false);
-        this.grpThongTin.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)this.nudTrongLuong).EndInit();
-        ((System.ComponentModel.ISupportInitialize)this.dgvDonHang).EndInit();
-        this.ResumeLayout(false);
+        // 
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(1120, 700);
+        Controls.Add(dgvDonHang);
+        Controls.Add(grpThongTin);
+        Controls.Add(lblTitle);
+        Margin = new Padding(6);
+        MinimumSize = new Size(980, 640);
+        Name = "FrmOrder";
+        StartPosition = FormStartPosition.CenterParent;
+        Text = "Quản lý đơn hàng";
+        grpThongTin.ResumeLayout(false);
+        grpThongTin.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)nudPhiVanChuyen).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudTrongLuong).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dgvDonHang).EndInit();
+        ResumeLayout(false);
     }
+
+    private Label lblMaVanDon = null!;
+    private Label lblPhiVanChuyen = null!;
+    private TextBox txtMaVanDon = null!;
+    private NumericUpDown nudPhiVanChuyen = null!;
+    private DataGridViewTextBoxColumn colMaVanDon = null!;
+    private DataGridViewTextBoxColumn colKhachHang = null!;
+    private DataGridViewTextBoxColumn colNguoiNhan = null!;
+    private DataGridViewTextBoxColumn colSDT = null!;
+    private DataGridViewTextBoxColumn colDiaChi = null!;
+    private DataGridViewTextBoxColumn colKhoiLuong = null!;
+    private DataGridViewTextBoxColumn colPhiVanChuyen = null!;
+    private DataGridViewTextBoxColumn colTrangThai = null!;
 }

@@ -7,7 +7,7 @@ public sealed class DbConnectionFactory
     public const string ConnectionStringEnvironmentVariable = "LOGISTICS_SQLSERVER_CONNECTION_STRING";
 
     private const string DefaultConnectionString =
-    @"Server=localhost;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;";
+        @"Server=(localdb)\MSSQLLocalDB;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;";
 
     public SqlConnection CreateConnection()
     {
@@ -18,17 +18,11 @@ public sealed class DbConnectionFactory
 
         return new SqlConnection(connectionString);
     }
+
     public bool TestConnection()
     {
-        try
-        {
-            using var connection = CreateConnection();
-            connection.Open();
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
+        using var connection = CreateConnection();
+        connection.Open();
+        return connection.State == System.Data.ConnectionState.Open;
     }
 }

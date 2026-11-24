@@ -31,7 +31,7 @@ WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm packag
 - **LogisticsDesktop.GUI**: các Windows Form và điều hướng; gọi BLL, không chứa câu lệnh SQL.
 - **LogisticsDesktop.BLL**: kiểm tra dữ liệu đầu vào và điều phối các thao tác nghiệp vụ qua repository.
 - **LogisticsDesktop.DAL**: kết nối SQL Server bằng ADO.NET `Microsoft.Data.SqlClient`; tất cả truy vấn đều dùng tham số.
-- **LogisticsDesktop.DTO**: mô hình `Customer`, `Order` và trạng thái đơn hàng.
+- **LogisticsDesktop.DTO**: mô hình `Customer`, `Order`, `Driver`, `OrderStatusHistory` và trạng thái đơn hàng.
 - **Database**: script tạo/cập nhật database, bảng, khóa và dữ liệu demo.
 
 Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
