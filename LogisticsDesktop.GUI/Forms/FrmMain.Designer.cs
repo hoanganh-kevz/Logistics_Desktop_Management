@@ -33,15 +33,15 @@ partial class FrmMain
         lblSubtitle = new Label();
         lblAppTitle = new Label();
         panelSidebar = new Panel();
+        btnDriver = new Button();
         btnExit = new Button();
         btnOrder = new Button();
         btnCustomer = new Button();
+        btnHome = new Button();
         lblMenuTitle = new Label();
         panelContent = new Panel();
         lblDescription = new Label();
         lblWelcome = new Label();
-        btnHome = new Button();
-        btnDriver = new Button();
         panelHeader.SuspendLayout();
         panelSidebar.SuspendLayout();
         panelContent.SuspendLayout();
@@ -98,6 +98,20 @@ partial class FrmMain
         panelSidebar.Size = new Size(286, 743);
         panelSidebar.TabIndex = 1;
         // 
+        // btnDriver
+        // 
+        btnDriver.Dock = DockStyle.Top;
+        btnDriver.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        btnDriver.Location = new Point(18, 267);
+        btnDriver.Name = "btnDriver";
+        btnDriver.Padding = new Padding(5, 0, 0, 0);
+        btnDriver.Size = new Size(250, 64);
+        btnDriver.TabIndex = 5;
+        btnDriver.Text = "Quản lý tài xế";
+        btnDriver.TextAlign = ContentAlignment.MiddleLeft;
+        btnDriver.UseVisualStyleBackColor = true;
+        btnDriver.Click += btnDriver_Click;
+        // 
         // btnExit
         // 
         btnExit.BackColor = Color.White;
@@ -151,6 +165,19 @@ partial class FrmMain
         btnCustomer.UseVisualStyleBackColor = false;
         btnCustomer.Click += btnCustomer_Click;
         // 
+        // btnHome
+        // 
+        btnHome.Dock = DockStyle.Top;
+        btnHome.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        btnHome.Location = new Point(18, 75);
+        btnHome.Name = "btnHome";
+        btnHome.Padding = new Padding(5, 0, 0, 0);
+        btnHome.Size = new Size(250, 64);
+        btnHome.TabIndex = 4;
+        btnHome.Text = "Trang chủ";
+        btnHome.TextAlign = ContentAlignment.MiddleLeft;
+        btnHome.UseVisualStyleBackColor = true;
+        // 
         // lblMenuTitle
         // 
         lblMenuTitle.Dock = DockStyle.Top;
@@ -197,33 +224,6 @@ partial class FrmMain
         lblWelcome.Size = new Size(665, 54);
         lblWelcome.TabIndex = 0;
         lblWelcome.Text = "Chào mừng đến Logistics Desktop";
-        // 
-        // btnHome
-        // 
-        btnHome.Dock = DockStyle.Top;
-        btnHome.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        btnHome.Location = new Point(18, 75);
-        btnHome.Name = "btnHome";
-        btnHome.Padding = new Padding(5, 0, 0, 0);
-        btnHome.Size = new Size(250, 64);
-        btnHome.TabIndex = 4;
-        btnHome.Text = "Trang chủ";
-        btnHome.TextAlign = ContentAlignment.MiddleLeft;
-        btnHome.UseVisualStyleBackColor = true;
-        // 
-        // btnDriver
-        // 
-        btnDriver.Dock = DockStyle.Top;
-        btnDriver.Enabled = false;
-        btnDriver.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        btnDriver.Location = new Point(18, 267);
-        btnDriver.Name = "btnDriver";
-        btnDriver.Padding = new Padding(5, 0, 0, 0);
-        btnDriver.Size = new Size(250, 64);
-        btnDriver.TabIndex = 5;
-        btnDriver.Text = "Quản lý tài xế";
-        btnDriver.TextAlign = ContentAlignment.MiddleLeft;
-        btnDriver.UseVisualStyleBackColor = true;
         // 
         // FrmMain
         // 
