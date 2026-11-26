@@ -101,7 +101,7 @@ public partial class FrmOrder : Form
 
         RunSafely(() =>
         {
-            _orderService.Update(order);
+            _orderService.Update(order, txtGhiChuTrangThai.Text);
             LoadOrders();
             ClearInput();
             MessageBox.Show("Đã cập nhật đơn hàng.", "Thành công",
@@ -148,6 +148,22 @@ public partial class FrmOrder : Form
         });
     }
 
+    private void btnXemLichSu_Click(object? sender, EventArgs e)
+    {
+        if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
+        {
+            ShowInputMessage("Chọn đơn hàng cần xem lịch sử.");
+            return;
+        }
+
+        RunSafely(() =>
+        {
+            var history = _orderService.GetStatusHistory(selectedOrder.Id);
+            using var dialog = new FrmOrderHistory(selectedOrder.OrderCode, history);
+            dialog.ShowDialog(this);
+        });
+    }
+
     private void dgvDonHang_CellClick(object? sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex < 0 || dgvDonHang.Rows[e.RowIndex].DataBoundItem is not Order order)
@@ -160,6 +176,7 @@ public partial class FrmOrder : Form
         txtNguoiNhan.Text = order.RecipientName;
         txtSDT.Text = order.RecipientPhone;
         txtDiaChiGiao.Text = order.DeliveryAddress;
+        txtGhiChuTrangThai.Clear();
         nudTrongLuong.Value = order.WeightKg.HasValue
             ? Math.Clamp(order.WeightKg.Value, nudTrongLuong.Minimum, nudTrongLuong.Maximum)
             : nudTrongLuong.Minimum;
@@ -236,6 +253,7 @@ public partial class FrmOrder : Form
         nudPhiVanChuyen.Value = nudPhiVanChuyen.Minimum;
         cboTrangThai.SelectedValue = OrderStatus.Pending;
         txtTimKiem.Clear();
+        txtGhiChuTrangThai.Clear();
     }
 
     private bool ShowValidationErrors(IReadOnlyList<string> errors)

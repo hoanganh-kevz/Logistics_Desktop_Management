@@ -66,6 +66,30 @@ public sealed class OrderRepository : IOrderRepository
         return orders.AsReadOnly();
     }
 
+    public IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId)
+    {
+        const string sql = """
+            SELECT HistoryID, OrderID, PreviousStatus, NewStatus, ChangedAt, Note
+            FROM dbo.OrderStatusHistory
+            WHERE OrderID = @OrderID
+            ORDER BY ChangedAt, HistoryID;
+            """;
+
+        var history = new List<OrderStatusHistory>();
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+        connection.Open();
+
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            history.Add(MapStatusHistory(reader));
+        }
+
+        return history.AsReadOnly();
+    }
+
     public int Add(Order order)
     {
         const string sql = """
@@ -79,14 +103,25 @@ public sealed class OrderRepository : IOrderRepository
             """;
 
         using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        AddOrderParameters(command, order);
         connection.Open();
+        using var transaction = connection.BeginTransaction();
+        using var command = new SqlCommand(sql, connection, transaction);
+        AddOrderParameters(command, order);
+        var orderId = Convert.ToInt32(command.ExecuteScalar());
 
-        return Convert.ToInt32(command.ExecuteScalar());
+        InsertStatusHistory(
+            connection,
+            transaction,
+            orderId,
+            previousStatus: null,
+            order.Status,
+            "Ghi nhận trạng thái khi tạo đơn hàng.");
+
+        transaction.Commit();
+        return orderId;
     }
 
-    public void Update(Order order)
+    public void Update(Order order, string? statusChangeNote = null)
     {
         const string sql = """
             UPDATE dbo.Orders
@@ -98,29 +133,120 @@ public sealed class OrderRepository : IOrderRepository
             """;
 
         using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
+        connection.Open();
+        using var transaction = connection.BeginTransaction();
+
+        const string previousStatusSql = """
+            SELECT Status
+            FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK)
+            WHERE OrderID = @OrderID;
+            """;
+        using var previousStatusCommand = new SqlCommand(previousStatusSql, connection, transaction);
+        previousStatusCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = order.Id;
+        var previousStatusValue = previousStatusCommand.ExecuteScalar();
+        if (previousStatusValue is not string previousStatusText)
+        {
+            throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {order.Id}.");
+        }
+
+        var previousStatus = ParseStatus(previousStatusText);
+
+        using var command = new SqlCommand(sql, connection, transaction);
         AddOrderParameters(command, order);
         command.Parameters.Add("@OrderID", SqlDbType.Int).Value = order.Id;
-        connection.Open();
 
         if (command.ExecuteNonQuery() == 0)
         {
             throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {order.Id}.");
         }
+
+        if (previousStatus != order.Status)
+        {
+            var note = string.IsNullOrWhiteSpace(statusChangeNote)
+                ? "Cập nhật trạng thái đơn hàng."
+                : statusChangeNote.Trim();
+            InsertStatusHistory(connection, transaction, order.Id, previousStatus, order.Status, note);
+        }
+
+        transaction.Commit();
     }
 
     public void Delete(int orderId)
     {
-        const string sql = "DELETE FROM dbo.Orders WHERE OrderID = @OrderID;";
+        const string deleteHistorySql = "DELETE FROM dbo.OrderStatusHistory WHERE OrderID = @OrderID;";
+        const string deleteOrderSql = "DELETE FROM dbo.Orders WHERE OrderID = @OrderID;";
         using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
         connection.Open();
+        using var transaction = connection.BeginTransaction();
 
-        if (command.ExecuteNonQuery() == 0)
+        using (var historyCommand = new SqlCommand(deleteHistorySql, connection, transaction))
+        {
+            historyCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+            historyCommand.ExecuteNonQuery();
+        }
+
+        using var orderCommand = new SqlCommand(deleteOrderSql, connection, transaction);
+        orderCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+
+        if (orderCommand.ExecuteNonQuery() == 0)
         {
             throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {orderId}.");
         }
+
+        transaction.Commit();
+    }
+
+    private static void InsertStatusHistory(
+        SqlConnection connection,
+        SqlTransaction transaction,
+        int orderId,
+        OrderStatus? previousStatus,
+        OrderStatus newStatus,
+        string note)
+    {
+        const string sql = """
+            INSERT INTO dbo.OrderStatusHistory
+                (OrderID, PreviousStatus, NewStatus, Note)
+            VALUES
+                (@OrderID, @PreviousStatus, @NewStatus, @Note);
+            """;
+
+        using var command = new SqlCommand(sql, connection, transaction);
+        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+        command.Parameters.Add("@PreviousStatus", SqlDbType.NVarChar, 20).Value =
+            (object?)previousStatus?.ToString() ?? DBNull.Value;
+        command.Parameters.Add("@NewStatus", SqlDbType.NVarChar, 20).Value = newStatus.ToString();
+        command.Parameters.Add("@Note", SqlDbType.NVarChar, 500).Value = note;
+        command.ExecuteNonQuery();
+    }
+
+    private static OrderStatus ParseStatus(string statusValue)
+    {
+        if (!Enum.TryParse<OrderStatus>(statusValue, ignoreCase: true, out var status)
+            || !Enum.IsDefined(status))
+        {
+            throw new InvalidOperationException($"Trạng thái đơn hàng '{statusValue}' không hợp lệ trong cơ sở dữ liệu.");
+        }
+
+        return status;
+    }
+
+    private static OrderStatusHistory MapStatusHistory(SqlDataReader reader)
+    {
+        var previousStatusOrdinal = reader.GetOrdinal("PreviousStatus");
+        var noteOrdinal = reader.GetOrdinal("Note");
+
+        return new OrderStatusHistory
+        {
+            Id = reader.GetInt32(reader.GetOrdinal("HistoryID")),
+            OrderId = reader.GetInt32(reader.GetOrdinal("OrderID")),
+            PreviousStatus = reader.IsDBNull(previousStatusOrdinal)
+                ? null
+                : ParseStatus(reader.GetString(previousStatusOrdinal)),
+            NewStatus = ParseStatus(reader.GetString(reader.GetOrdinal("NewStatus"))),
+            ChangedAt = reader.GetDateTime(reader.GetOrdinal("ChangedAt")),
+            Note = reader.IsDBNull(noteOrdinal) ? null : reader.GetString(noteOrdinal)
+        };
     }
 
     private static void AddOrderParameters(SqlCommand command, Order order)

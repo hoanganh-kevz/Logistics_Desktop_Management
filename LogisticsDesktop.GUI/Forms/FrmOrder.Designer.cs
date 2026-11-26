@@ -24,6 +24,9 @@ partial class FrmOrder
     private Button btnXoa = null!;
     private Button btnSua = null!;
     private Button btnThem = null!;
+    private Button btnXemLichSu = null!;
+    private Label lblGhiChuTrangThai = null!;
+    private TextBox txtGhiChuTrangThai = null!;
     private TextBox txtTimKiem = null!;
     private DataGridView dgvDonHang = null!;
 
@@ -63,6 +66,9 @@ partial class FrmOrder
         txtTimKiem = new TextBox();
         btnTimKiem = new Button();
         btnLamMoi = new Button();
+        btnXemLichSu = new Button();
+        lblGhiChuTrangThai = new Label();
+        txtGhiChuTrangThai = new TextBox();
         dgvDonHang = new DataGridView();
         colMaVanDon = new DataGridViewTextBoxColumn();
         colKhachHang = new DataGridViewTextBoxColumn();
@@ -118,6 +124,9 @@ partial class FrmOrder
         grpThongTin.Controls.Add(txtTimKiem);
         grpThongTin.Controls.Add(btnTimKiem);
         grpThongTin.Controls.Add(btnLamMoi);
+        grpThongTin.Controls.Add(btnXemLichSu);
+        grpThongTin.Controls.Add(lblGhiChuTrangThai);
+        grpThongTin.Controls.Add(txtGhiChuTrangThai);
         grpThongTin.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         grpThongTin.Location = new Point(20, 80);
         grpThongTin.Margin = new Padding(6);
@@ -382,7 +391,40 @@ partial class FrmOrder
         btnLamMoi.Text = "Làm mới";
         btnLamMoi.UseVisualStyleBackColor = true;
         btnLamMoi.Click += btnLamMoi_Click;
-        // 
+        //
+        // btnXemLichSu
+        //
+        btnXemLichSu.Font = new Font("Segoe UI", 9F);
+        btnXemLichSu.Location = new Point(24, 288);
+        btnXemLichSu.Margin = new Padding(6);
+        btnXemLichSu.Name = "btnXemLichSu";
+        btnXemLichSu.Size = new Size(160, 30);
+        btnXemLichSu.TabIndex = 18;
+        btnXemLichSu.Text = "Lịch sử trạng thái";
+        btnXemLichSu.UseVisualStyleBackColor = true;
+        btnXemLichSu.Click += btnXemLichSu_Click;
+        //
+        // lblGhiChuTrangThai
+        //
+        lblGhiChuTrangThai.AutoSize = true;
+        lblGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
+        lblGhiChuTrangThai.Location = new Point(210, 294);
+        lblGhiChuTrangThai.Name = "lblGhiChuTrangThai";
+        lblGhiChuTrangThai.Size = new Size(148, 15);
+        lblGhiChuTrangThai.TabIndex = 19;
+        lblGhiChuTrangThai.Text = "Ghi chú khi đổi trạng thái:";
+        //
+        // txtGhiChuTrangThai
+        //
+        txtGhiChuTrangThai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
+        txtGhiChuTrangThai.Location = new Point(370, 290);
+        txtGhiChuTrangThai.MaxLength = 500;
+        txtGhiChuTrangThai.Name = "txtGhiChuTrangThai";
+        txtGhiChuTrangThai.PlaceholderText = "Ghi chú lưu cùng lịch sử khi đổi trạng thái";
+        txtGhiChuTrangThai.Size = new Size(689, 23);
+        txtGhiChuTrangThai.TabIndex = 20;
+        //
         // dgvDonHang
         // 
         dgvDonHang.AllowUserToAddRows = false;
