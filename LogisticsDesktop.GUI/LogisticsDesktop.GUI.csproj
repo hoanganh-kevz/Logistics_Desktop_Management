@@ -44,5 +44,15 @@
     <EmbeddedResource Update="Forms\FrmOrder.resx">
       <DependentUpon>FrmOrder.cs</DependentUpon>
     </EmbeddedResource>
+
+    <Compile Update="Forms\FrmDriver.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmDriver.Designer.cs">
+      <DependentUpon>FrmDriver.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmDriver.resx">
+      <DependentUpon>FrmDriver.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 </Project>

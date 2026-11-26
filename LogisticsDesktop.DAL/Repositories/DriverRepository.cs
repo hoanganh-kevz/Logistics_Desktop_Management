@@ -17,13 +17,12 @@ public sealed class DriverRepository : IDriverRepository
             ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
-    // 1. GET ALL DRIVERS
     public IReadOnlyList<Driver> GetAll()
     {
         const string sql = """
-            SELECT DriverId, DriverName, Phone, LicenseNumber, IsActive
+            SELECT DriverID, FullName, PhoneNumber, LicenseNumber, IsActive
             FROM dbo.Drivers
-            ORDER BY DriverName;
+            ORDER BY FullName;
             """;
 
         var drivers = new List<Driver>();
@@ -43,19 +42,20 @@ public sealed class DriverRepository : IDriverRepository
         return drivers.AsReadOnly();
     }
 
-    // 2. SEARCH DRIVERS
     public IReadOnlyList<Driver> Search(string keyword)
     {
         if (string.IsNullOrWhiteSpace(keyword))
+        {
             return GetAll();
+        }
 
         const string sql = """
-            SELECT DriverId, DriverName, Phone, LicenseNumber, IsActive
+            SELECT DriverID, FullName, PhoneNumber, LicenseNumber, IsActive
             FROM dbo.Drivers
-            WHERE DriverName LIKE @Keyword
-               OR Phone LIKE @Keyword
+            WHERE FullName LIKE @Keyword
+               OR PhoneNumber LIKE @Keyword
                OR LicenseNumber LIKE @Keyword
-            ORDER BY DriverName;
+            ORDER BY FullName;
             """;
 
         var drivers = new List<Driver>();
@@ -78,7 +78,6 @@ public sealed class DriverRepository : IDriverRepository
         return drivers.AsReadOnly();
     }
 
-    // 3. ADD DRIVER
     public int Add(Driver driver)
     {
         ArgumentNullException.ThrowIfNull(driver);
@@ -87,8 +86,8 @@ public sealed class DriverRepository : IDriverRepository
 
         const string sql = """
             INSERT INTO dbo.Drivers
-                (DriverName, Phone, LicenseNumber, IsActive)
-            OUTPUT INSERTED.DriverId
+                (FullName, PhoneNumber, LicenseNumber, IsActive)
+            OUTPUT INSERTED.DriverID
             VALUES
                 (@DriverName, @Phone, @LicenseNumber, @IsActive);
             """;
@@ -103,7 +102,6 @@ public sealed class DriverRepository : IDriverRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
-    // 4. UPDATE DRIVER
     public void Update(Driver driver)
     {
         ArgumentNullException.ThrowIfNull(driver);
@@ -115,11 +113,11 @@ public sealed class DriverRepository : IDriverRepository
 
         const string sql = """
             UPDATE dbo.Drivers
-            SET DriverName = @DriverName,
-                Phone = @Phone,
+            SET FullName = @FullName,
+                PhoneNumber = @PhoneNumber,
                 LicenseNumber = @LicenseNumber,
                 IsActive = @IsActive
-            WHERE DriverId = @DriverId;
+            WHERE DriverID = @DriverID;
             """;
 
         using var connection = _connectionFactory.CreateConnection();
@@ -127,7 +125,7 @@ public sealed class DriverRepository : IDriverRepository
 
         AddDriverParameters(command, driver);
 
-        command.Parameters.Add("@DriverId", SqlDbType.Int)
+        command.Parameters.Add("@DriverID", SqlDbType.Int)
             .Value = driver.Id;
 
         connection.Open();
@@ -139,18 +137,17 @@ public sealed class DriverRepository : IDriverRepository
         }
     }
 
-    // 5. DELETE DRIVER
     public void Delete(int driverId)
     {
         const string sql = """
             DELETE FROM dbo.Drivers
-            WHERE DriverId = @DriverId;
+            WHERE DriverID = @DriverID;
             """;
 
         using var connection = _connectionFactory.CreateConnection();
         using var command = new SqlCommand(sql, connection);
 
-        command.Parameters.Add("@DriverId", SqlDbType.Int)
+        command.Parameters.Add("@DriverID", SqlDbType.Int)
             .Value = driverId;
 
         connection.Open();
@@ -162,7 +159,6 @@ public sealed class DriverRepository : IDriverRepository
         }
     }
 
-    // CHECK DUPLICATE LICENSE NUMBER
     private void EnsureLicenseNumberNotExists(
         string licenseNumber,
         int? excludeDriverId = null)
@@ -171,7 +167,7 @@ public sealed class DriverRepository : IDriverRepository
             SELECT COUNT(1)
             FROM dbo.Drivers
             WHERE LicenseNumber = @LicenseNumber
-              AND (@DriverId IS NULL OR DriverId <> @DriverId);
+              AND (@DriverID IS NULL OR DriverID <> @DriverID);
             """;
 
         using var connection = _connectionFactory.CreateConnection();
@@ -180,7 +176,7 @@ public sealed class DriverRepository : IDriverRepository
         command.Parameters.Add("@LicenseNumber", SqlDbType.NVarChar, 50)
             .Value = licenseNumber.Trim();
 
-        command.Parameters.Add("@DriverId", SqlDbType.Int)
+        command.Parameters.Add("@DriverID", SqlDbType.Int)
             .Value = excludeDriverId.HasValue
                 ? excludeDriverId.Value
                 : DBNull.Value;
@@ -196,7 +192,6 @@ public sealed class DriverRepository : IDriverRepository
         }
     }
 
-    // VALIDATE INPUT
     private static void ValidateDriver(Driver driver)
     {
         if (string.IsNullOrWhiteSpace(driver.FullName))
@@ -209,15 +204,14 @@ public sealed class DriverRepository : IDriverRepository
             throw new ArgumentException("Số bằng lái không được để trống.");
     }
 
-    // ADD SQL PARAMETERS
     private static void AddDriverParameters(
         SqlCommand command,
         Driver driver)
     {
-        command.Parameters.Add("@DriverName", SqlDbType.NVarChar, 100)
+        command.Parameters.Add("@FullName", SqlDbType.NVarChar, 100)
             .Value = driver.FullName.Trim();
 
-        command.Parameters.Add("@Phone", SqlDbType.NVarChar, 20)
+        command.Parameters.Add("@PhoneNumber", SqlDbType.NVarChar, 20)
             .Value = driver.PhoneNumber.Trim();
 
         command.Parameters.Add("@LicenseNumber", SqlDbType.NVarChar, 50)
@@ -227,14 +221,13 @@ public sealed class DriverRepository : IDriverRepository
             .Value = driver.IsActive;
     }
 
-    // MAP SQL DATA TO DRIVER MODEL
     private static Driver MapDriver(SqlDataReader reader)
     {
         return new Driver
         {
-            Id = reader.GetInt32(reader.GetOrdinal("DriverId")),
-            FullName = reader.GetString(reader.GetOrdinal("DriverName")),
-            PhoneNumber = reader.GetString(reader.GetOrdinal("Phone")),
+            Id = reader.GetInt32(reader.GetOrdinal("DriverID")),
+            FullName = reader.GetString(reader.GetOrdinal("FullName")),
+            PhoneNumber = reader.GetString(reader.GetOrdinal("PhoneNumber")),
             LicenseNumber = reader.GetString(reader.GetOrdinal("LicenseNumber")),
             IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive"))
         };
