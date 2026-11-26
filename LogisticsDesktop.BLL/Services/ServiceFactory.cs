@@ -16,4 +16,11 @@ public static class ServiceFactory
             new CustomerService(customerRepository),
             new OrderService(orderRepository));
     }
+
+    public static IDriverService CreateDriverService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var driverRepository = new DriverRepository(connectionFactory);
+        return new DriverService(driverRepository);
+    }
 }

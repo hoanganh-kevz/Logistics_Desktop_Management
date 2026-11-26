@@ -33,22 +33,22 @@ partial class FrmMain
         lblSubtitle = new Label();
         lblAppTitle = new Label();
         panelSidebar = new Panel();
+        btnDriver = new Button();
         btnExit = new Button();
         btnOrder = new Button();
         btnCustomer = new Button();
+        btnHome = new Button();
         lblMenuTitle = new Label();
         panelContent = new Panel();
         lblDescription = new Label();
         lblWelcome = new Label();
-        btnHome = new Button();
-        btnDriver = new Button();
         panelHeader.SuspendLayout();
         panelSidebar.SuspendLayout();
         panelContent.SuspendLayout();
         SuspendLayout();
-        // 
+        //
         // panelHeader
-        // 
+        //
         panelHeader.BackColor = Color.FromArgb(31, 58, 95);
         panelHeader.Controls.Add(lblSubtitle);
         panelHeader.Controls.Add(lblAppTitle);
@@ -58,9 +58,9 @@ partial class FrmMain
         panelHeader.Name = "panelHeader";
         panelHeader.Size = new Size(1429, 128);
         panelHeader.TabIndex = 0;
-        // 
+        //
         // lblSubtitle
-        // 
+        //
         lblSubtitle.AutoSize = true;
         lblSubtitle.Font = new Font("Segoe UI", 10F);
         lblSubtitle.ForeColor = Color.FromArgb(220, 230, 242);
@@ -69,9 +69,9 @@ partial class FrmMain
         lblSubtitle.Size = new Size(336, 23);
         lblSubtitle.TabIndex = 1;
         lblSubtitle.Text = "Hệ thống quản lý vận chuyển và đơn hàng";
-        // 
+        //
         // lblAppTitle
-        // 
+        //
         lblAppTitle.AutoSize = true;
         lblAppTitle.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
         lblAppTitle.ForeColor = Color.White;
@@ -80,9 +80,9 @@ partial class FrmMain
         lblAppTitle.Size = new Size(346, 46);
         lblAppTitle.TabIndex = 0;
         lblAppTitle.Text = "LOGISTICS DESKTOP";
-        // 
+        //
         // panelSidebar
-        // 
+        //
         panelSidebar.BackColor = Color.FromArgb(239, 243, 248);
         panelSidebar.Controls.Add(btnDriver);
         panelSidebar.Controls.Add(btnExit);
@@ -97,9 +97,23 @@ partial class FrmMain
         panelSidebar.Padding = new Padding(18, 24, 18, 21);
         panelSidebar.Size = new Size(286, 743);
         panelSidebar.TabIndex = 1;
-        // 
+        //
+        // btnDriver
+        //
+        btnDriver.Dock = DockStyle.Top;
+        btnDriver.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        btnDriver.Location = new Point(18, 267);
+        btnDriver.Name = "btnDriver";
+        btnDriver.Padding = new Padding(5, 0, 0, 0);
+        btnDriver.Size = new Size(250, 64);
+        btnDriver.TabIndex = 5;
+        btnDriver.Text = "Quản lý tài xế";
+        btnDriver.TextAlign = ContentAlignment.MiddleLeft;
+        btnDriver.UseVisualStyleBackColor = true;
+        btnDriver.Click += btnDriver_Click;
+        //
         // btnExit
-        // 
+        //
         btnExit.BackColor = Color.White;
         btnExit.Dock = DockStyle.Bottom;
         btnExit.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
@@ -114,9 +128,9 @@ partial class FrmMain
         btnExit.TextAlign = ContentAlignment.MiddleLeft;
         btnExit.UseVisualStyleBackColor = false;
         btnExit.Click += btnExit_Click;
-        // 
+        //
         // btnOrder
-        // 
+        //
         btnOrder.BackColor = Color.White;
         btnOrder.Dock = DockStyle.Top;
         btnOrder.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
@@ -132,9 +146,9 @@ partial class FrmMain
         btnOrder.TextAlign = ContentAlignment.MiddleLeft;
         btnOrder.UseVisualStyleBackColor = false;
         btnOrder.Click += btnOrder_Click;
-        // 
+        //
         // btnCustomer
-        // 
+        //
         btnCustomer.BackColor = Color.White;
         btnCustomer.Dock = DockStyle.Top;
         btnCustomer.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
@@ -150,56 +164,9 @@ partial class FrmMain
         btnCustomer.TextAlign = ContentAlignment.MiddleLeft;
         btnCustomer.UseVisualStyleBackColor = false;
         btnCustomer.Click += btnCustomer_Click;
-        // 
-        // lblMenuTitle
-        // 
-        lblMenuTitle.Dock = DockStyle.Top;
-        lblMenuTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-        lblMenuTitle.ForeColor = Color.FromArgb(91, 105, 122);
-        lblMenuTitle.Location = new Point(18, 24);
-        lblMenuTitle.Name = "lblMenuTitle";
-        lblMenuTitle.Size = new Size(250, 51);
-        lblMenuTitle.TabIndex = 0;
-        lblMenuTitle.Text = "DANH MỤC";
-        lblMenuTitle.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // panelContent
-        // 
-        panelContent.BackColor = Color.FromArgb(248, 250, 252);
-        panelContent.Controls.Add(lblDescription);
-        panelContent.Controls.Add(lblWelcome);
-        panelContent.Dock = DockStyle.Fill;
-        panelContent.Location = new Point(286, 128);
-        panelContent.Margin = new Padding(3, 4, 3, 4);
-        panelContent.Name = "panelContent";
-        panelContent.Padding = new Padding(55, 64, 55, 64);
-        panelContent.Size = new Size(1143, 743);
-        panelContent.TabIndex = 2;
-        // 
-        // lblDescription
-        // 
-        lblDescription.AutoSize = true;
-        lblDescription.Font = new Font("Segoe UI", 12F);
-        lblDescription.ForeColor = Color.FromArgb(91, 105, 122);
-        lblDescription.Location = new Point(69, 213);
-        lblDescription.Name = "lblDescription";
-        lblDescription.Size = new Size(680, 28);
-        lblDescription.TabIndex = 1;
-        lblDescription.Text = "Chọn một chức năng trong danh mục để quản lý khách hàng hoặc đơn hàng.";
-        // 
-        // lblWelcome
-        // 
-        lblWelcome.AutoSize = true;
-        lblWelcome.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-        lblWelcome.ForeColor = Color.FromArgb(31, 58, 95);
-        lblWelcome.Location = new Point(64, 131);
-        lblWelcome.Name = "lblWelcome";
-        lblWelcome.Size = new Size(665, 54);
-        lblWelcome.TabIndex = 0;
-        lblWelcome.Text = "Chào mừng đến Logistics Desktop";
-        // 
+        //
         // btnHome
-        // 
+        //
         btnHome.Dock = DockStyle.Top;
         btnHome.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
         btnHome.Location = new Point(18, 75);
@@ -210,23 +177,56 @@ partial class FrmMain
         btnHome.Text = "Trang chủ";
         btnHome.TextAlign = ContentAlignment.MiddleLeft;
         btnHome.UseVisualStyleBackColor = true;
-        // 
-        // btnDriver
-        // 
-        btnDriver.Dock = DockStyle.Top;
-        btnDriver.Enabled = false;
-        btnDriver.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        btnDriver.Location = new Point(18, 267);
-        btnDriver.Name = "btnDriver";
-        btnDriver.Padding = new Padding(5, 0, 0, 0);
-        btnDriver.Size = new Size(250, 64);
-        btnDriver.TabIndex = 5;
-        btnDriver.Text = "Quản lý tài xế";
-        btnDriver.TextAlign = ContentAlignment.MiddleLeft;
-        btnDriver.UseVisualStyleBackColor = true;
-        // 
+        //
+        // lblMenuTitle
+        //
+        lblMenuTitle.Dock = DockStyle.Top;
+        lblMenuTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblMenuTitle.ForeColor = Color.FromArgb(91, 105, 122);
+        lblMenuTitle.Location = new Point(18, 24);
+        lblMenuTitle.Name = "lblMenuTitle";
+        lblMenuTitle.Size = new Size(250, 51);
+        lblMenuTitle.TabIndex = 0;
+        lblMenuTitle.Text = "DANH MỤC";
+        lblMenuTitle.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // panelContent
+        //
+        panelContent.BackColor = Color.FromArgb(248, 250, 252);
+        panelContent.Controls.Add(lblDescription);
+        panelContent.Controls.Add(lblWelcome);
+        panelContent.Dock = DockStyle.Fill;
+        panelContent.Location = new Point(286, 128);
+        panelContent.Margin = new Padding(3, 4, 3, 4);
+        panelContent.Name = "panelContent";
+        panelContent.Padding = new Padding(55, 64, 55, 64);
+        panelContent.Size = new Size(1143, 743);
+        panelContent.TabIndex = 2;
+        //
+        // lblDescription
+        //
+        lblDescription.AutoSize = true;
+        lblDescription.Font = new Font("Segoe UI", 12F);
+        lblDescription.ForeColor = Color.FromArgb(91, 105, 122);
+        lblDescription.Location = new Point(69, 213);
+        lblDescription.Name = "lblDescription";
+        lblDescription.Size = new Size(680, 28);
+        lblDescription.TabIndex = 1;
+        lblDescription.Text = "Chọn một chức năng trong danh mục để quản lý khách hàng hoặc đơn hàng.";
+        //
+        // lblWelcome
+        //
+        lblWelcome.AutoSize = true;
+        lblWelcome.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
+        lblWelcome.ForeColor = Color.FromArgb(31, 58, 95);
+        lblWelcome.Location = new Point(64, 131);
+        lblWelcome.Name = "lblWelcome";
+        lblWelcome.Size = new Size(665, 54);
+        lblWelcome.TabIndex = 0;
+        lblWelcome.Text = "Chào mừng đến Logistics Desktop";
+        //
         // FrmMain
-        // 
+        //
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1429, 871);

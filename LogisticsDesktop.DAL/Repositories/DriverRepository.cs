@@ -89,7 +89,7 @@ public sealed class DriverRepository : IDriverRepository
                 (FullName, PhoneNumber, LicenseNumber, IsActive)
             OUTPUT INSERTED.DriverID
             VALUES
-                (@DriverName, @Phone, @LicenseNumber, @IsActive);
+                (@FullName, @PhoneNumber, @LicenseNumber, @IsActive);
             """;
 
         using var connection = _connectionFactory.CreateConnection();

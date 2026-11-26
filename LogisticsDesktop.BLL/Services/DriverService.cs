@@ -1,0 +1,120 @@
+using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.DAL.Interfaces;
+using LogisticsDesktop.DTO.Models;
+using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
+
+namespace LogisticsDesktop.BLL.Services;
+
+public sealed class DriverService : IDriverService
+{
+    private const int MaxNameLength = 100;
+    private const int MaxPhoneLength = 20;
+    private const int MaxLicenseLength = 50;
+
+    private readonly IDriverRepository _driverRepository;
+
+    public DriverService(IDriverRepository driverRepository)
+    {
+        _driverRepository = driverRepository
+            ?? throw new ArgumentNullException(nameof(driverRepository));
+    }
+
+    public IReadOnlyList<Driver> GetAll() => _driverRepository.GetAll();
+
+    public IReadOnlyList<Driver> Search(string keyword) =>
+        _driverRepository.Search(keyword ?? string.Empty);
+
+    public int Add(Driver driver)
+    {
+        EnsureValid(driver);
+        return _driverRepository.Add(driver);
+    }
+
+    public void Update(Driver driver)
+    {
+        EnsureValid(driver);
+        if (driver.Id <= 0)
+        {
+            throw new ValidationException("Mã tài xế phải lớn hơn 0 khi cập nhật.");
+        }
+
+        _driverRepository.Update(driver);
+    }
+
+    public void Delete(int driverId)
+    {
+        if (driverId <= 0)
+        {
+            throw new ValidationException("Mã tài xế phải lớn hơn 0 khi xóa.");
+        }
+
+        _driverRepository.Delete(driverId);
+    }
+
+    public IReadOnlyList<string> Validate(Driver? driver)
+    {
+        var errors = new List<string>();
+
+        if (driver is null)
+        {
+            errors.Add("Thông tin tài xế không được để trống.");
+            return errors.AsReadOnly();
+        }
+
+        var fullName = driver.FullName?.Trim();
+        if (string.IsNullOrWhiteSpace(fullName))
+        {
+            errors.Add("Tên tài xế là bắt buộc.");
+        }
+        else if (fullName.Length > MaxNameLength)
+        {
+            errors.Add($"Tên tài xế không được vượt quá {MaxNameLength} ký tự.");
+        }
+
+        var phoneNumber = driver.PhoneNumber?.Trim();
+        if (string.IsNullOrWhiteSpace(phoneNumber))
+        {
+            errors.Add("Số điện thoại là bắt buộc.");
+        }
+        else
+        {
+            var digitCount = phoneNumber.Count(char.IsDigit);
+            var validFormat = Regex.IsMatch(
+                phoneNumber,
+                @"^\+?[\d\s().-]+$",
+                RegexOptions.CultureInvariant);
+
+            if (!validFormat || digitCount is < 8 or > 15)
+            {
+                errors.Add("Số điện thoại phải có từ 8 đến 15 chữ số và chỉ chứa các dấu phân cách hợp lệ.");
+            }
+
+            if (phoneNumber.Length > MaxPhoneLength)
+            {
+                errors.Add($"Số điện thoại không được vượt quá {MaxPhoneLength} ký tự.");
+            }
+        }
+
+        var licenseNumber = driver.LicenseNumber?.Trim();
+        if (string.IsNullOrWhiteSpace(licenseNumber))
+        {
+            errors.Add("Số bằng lái là bắt buộc.");
+        }
+        else if (licenseNumber.Length > MaxLicenseLength)
+        {
+            errors.Add($"Số bằng lái không được vượt quá {MaxLicenseLength} ký tự.");
+        }
+
+        return errors.AsReadOnly();
+    }
+
+    private void EnsureValid(Driver driver)
+    {
+        var errors = Validate(driver);
+        if (errors.Count > 0)
+        {
+            throw new ValidationException(string.Join(Environment.NewLine, errors));
+        }
+    }
+}

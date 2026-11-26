@@ -10,7 +10,20 @@ internal static class Program
         Application.SetHighDpiMode(HighDpiMode.SystemAware);
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        var services = ServiceFactory.CreateServices();
-        Application.Run(new Forms.FrmMain(services.CustomerService, services.OrderService));
+
+        try
+        {
+            var services = ServiceFactory.CreateServices();
+            var driverService = ServiceFactory.CreateDriverService();
+            Application.Run(new Forms.FrmMain(services.CustomerService, services.OrderService, driverService));
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                $"Không thể khởi động ứng dụng hoặc kết nối cơ sở dữ liệu.\nChi tiết: {ex.Message}",
+                "Lỗi hệ thống",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
     }
 }
