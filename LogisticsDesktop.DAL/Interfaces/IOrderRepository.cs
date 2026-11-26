@@ -8,9 +8,11 @@ public interface IOrderRepository
 
     IReadOnlyList<Order> Search(string keyword);
 
+    IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId);
+
     int Add(Order order);
 
-    void Update(Order order);
+    void Update(Order order, string? statusChangeNote = null);
 
     void Delete(int orderId);
 }

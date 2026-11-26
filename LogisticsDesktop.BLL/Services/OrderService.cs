@@ -41,7 +41,7 @@ public sealed class OrderService : IOrderService
     }
 
     // Cập nhật đơn hàng sau khi kiểm tra dữ liệu đầu vào.
-    public void Update(Order order)
+    public void Update(Order order, string? statusChangeNote = null)
     {
         EnsureValid(order);
         if (order.Id <= 0)
@@ -49,7 +49,22 @@ public sealed class OrderService : IOrderService
             throw new ValidationException("Mã đơn hàng phải lớn hơn 0 khi cập nhật.");
         }
 
-        _orderRepository.Update(order);
+        if (statusChangeNote?.Length > 500)
+        {
+            throw new ValidationException("Ghi chú trạng thái không được vượt quá 500 ký tự.");
+        }
+
+        _orderRepository.Update(order, statusChangeNote);
+    }
+
+    public IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId)
+    {
+        if (orderId <= 0)
+        {
+            throw new ValidationException("Mã đơn hàng phải lớn hơn 0 khi xem lịch sử.");
+        }
+
+        return _orderRepository.GetStatusHistory(orderId);
     }
 
     // Xóa đơn hàng theo mã.
