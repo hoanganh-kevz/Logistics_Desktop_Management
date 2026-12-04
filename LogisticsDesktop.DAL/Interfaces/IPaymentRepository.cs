@@ -7,10 +7,12 @@ public interface IPaymentRepository
 {
     Payment? GetLatestForOrder(int orderId);
 
-    /// <summary>Tạo hoặc trả lại lần thanh toán Pending duy nhất của đơn hàng.</summary>
-    Payment GetOrCreatePending(Payment payment);
+    /// <summary>Tạo yêu cầu mới hoặc trả lại giao dịch đang chờ hay đã thanh toán.</summary>
+    Payment GetOrCreateActive(Payment payment);
 
     void SaveCheckoutDetails(int paymentId, string qrPayload, string? payUrl, int resultCode);
 
     void UpdateStatus(int paymentId, PaymentStatus status, string? transactionId, int? resultCode);
+
+    IReadOnlyList<PaymentReportRow> GetPaidPayments(DateTime fromUtc, DateTime untilUtc, string? orderCode);
 }

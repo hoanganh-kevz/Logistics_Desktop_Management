@@ -188,21 +188,34 @@ public partial class FrmOrder : Form
         }
 
         btnThanhToanMomo.Enabled = false;
+        btnThanhToanMomo.Text = "Đang mở giao dịch...";
         try
         {
             var payment = await _paymentService.CreateOrGetQrPaymentAsync(selectedOrder.Id);
+            if (IsDisposed)
+            {
+                return;
+            }
+
             using var dialog = new FrmPayment(_paymentService, payment);
             dialog.ShowDialog(this);
-            LoadOrders();
         }
         catch (Exception exception)
         {
-            MessageBox.Show(exception.Message, "Không thể tạo thanh toán MoMo",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            if (!IsDisposed)
+            {
+                MessageBox.Show(this, exception.Message, "Không thể mở thanh toán MoMo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         finally
         {
-            btnThanhToanMomo.Enabled = true;
+            if (!IsDisposed)
+            {
+                btnThanhToanMomo.Text = "Thanh toán MoMo";
+                btnThanhToanMomo.Enabled = true;
+                RunSafely(() => BindOrders(_orderService.Search(txtTimKiem.Text.Trim())));
+            }
         }
     }
 

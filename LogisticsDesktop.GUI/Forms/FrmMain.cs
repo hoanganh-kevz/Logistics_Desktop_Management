@@ -75,6 +75,12 @@ public partial class FrmMain : Form
         }
     }
 
+    private void btnPaymentReport_Click(object? sender, EventArgs e)
+    {
+        using var form = new FrmPaymentReport(_paymentService);
+        form.ShowDialog(this);
+    }
+
     private void btnExit_Click(object? sender, EventArgs e)
     {
         Close();

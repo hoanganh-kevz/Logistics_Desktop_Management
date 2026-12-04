@@ -42,6 +42,15 @@ Sau khi khách quét QR, bấm **Kiểm tra thanh toán** để gọi API truy v
 
 Đây là tích hợp demo desktop với khóa Sandbox đọc từ biến môi trường và cập nhật kết quả thủ công. Không đưa khóa Production vào ứng dụng desktop phân phối cho khách hàng: bản vận hành thật cần backend giữ bí mật, endpoint HTTPS nhận IPN và quyền sử dụng QR Production do MoMo phê duyệt.
 
+### Kịch bản demo và đối soát
+
+1. Chạy lại `Database/CreateDatabase.sql` để bổ sung cột `PaidAt`. Chạy `Database/SeedData.sql` nếu cần dữ liệu demo trong cơ sở dữ liệu thử nghiệm.
+2. Trong **Quản lý đơn hàng**, chọn một đơn chưa thanh toán, bấm **Thanh toán MoMo**, quét mã bằng app MoMo Test rồi bấm **Kiểm tra thanh toán**.
+3. Về trang chính, mở **Đối soát MoMo**. Lọc ngày xác nhận và mã vận đơn. Kiểm tra số giao dịch, tổng phí đã thu và mã giao dịch. Ngày trên báo cáo dùng giờ của máy chạy ứng dụng.
+4. Thử một đơn khác rồi ngắt mạng lúc tạo QR. Sau khi kết nối lại, đóng và mở lại màn hình thanh toán của đơn đó để gửi lại cùng mã yêu cầu. Nếu MoMo xác nhận QR hết hạn, đóng cửa sổ và chọn **Thanh toán MoMo** để tạo yêu cầu mới.
+
+Báo cáo lấy thời điểm ứng dụng xác nhận giao dịch qua MoMo. Giao dịch đã thanh toán ở phiên bản cũ được chuyển thời điểm từ `UpdatedAt` sang `PaidAt` nếu có dữ liệu.
+
 Có thể build solution bằng lệnh `dotnet build LogisticsDesktop.slnx` sau khi cài .NET 10 SDK.
 
 ## Hiển thị tiếng Việt

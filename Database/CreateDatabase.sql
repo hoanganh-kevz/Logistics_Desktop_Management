@@ -7,6 +7,16 @@ GO
 USE [LogisticsDesktopDB];
 GO
 
+-- SQL Server cần các tùy chọn này khi tạo chỉ mục có điều kiện, kể cả chạy qua sqlcmd.
+SET ANSI_NULLS ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET QUOTED_IDENTIFIER ON;
+SET NUMERIC_ROUNDABORT OFF;
+GO
+
 IF OBJECT_ID(N'dbo.Customers', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.Customers
@@ -90,12 +100,23 @@ BEGIN
         ResultCode INT NULL,
         CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Payments_CreatedAt DEFAULT SYSUTCDATETIME(),
         UpdatedAt DATETIME2 NULL,
+        PaidAt DATETIME2 NULL,
         CONSTRAINT FK_Payments_Orders FOREIGN KEY (OrderID)
             REFERENCES dbo.Orders(OrderID) ON DELETE CASCADE,
         CONSTRAINT CK_Payments_Amount CHECK (Amount > 0),
         CONSTRAINT CK_Payments_Status CHECK (PaymentStatus IN (N'Pending', N'Paid', N'Failed'))
     );
 END;
+GO
+
+-- Giao dịch cũ dùng UpdatedAt để lưu thời điểm xác nhận.
+IF COL_LENGTH(N'dbo.Payments', N'PaidAt') IS NULL
+    ALTER TABLE dbo.Payments ADD PaidAt DATETIME2 NULL;
+GO
+
+UPDATE dbo.Payments
+SET PaidAt = UpdatedAt
+WHERE PaymentStatus = N'Paid' AND PaidAt IS NULL AND UpdatedAt IS NOT NULL;
 GO
 
 -- Add fields required by the demo if the earlier scaffold schema already exists.
@@ -186,6 +207,10 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Payments_OrderID_Paym
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'UX_Payments_OnePendingPerOrder' AND object_id = OBJECT_ID(N'dbo.Payments'))
     CREATE UNIQUE INDEX UX_Payments_OnePendingPerOrder ON dbo.Payments(OrderID)
         WHERE PaymentStatus = N'Pending';
+
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Payments_PaidAt' AND object_id = OBJECT_ID(N'dbo.Payments'))
+    CREATE INDEX IX_Payments_PaidAt ON dbo.Payments(PaidAt, PaymentID)
+        INCLUDE (OrderID, Amount, TransactionID) WHERE PaymentStatus = N'Paid';
 
 IF NOT EXISTS (SELECT 1 FROM sys.check_constraints WHERE name = N'CK_Orders_Status' AND parent_object_id = OBJECT_ID(N'dbo.Orders'))
 BEGIN

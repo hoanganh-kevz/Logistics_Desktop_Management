@@ -8,4 +8,6 @@ public interface IPaymentService
     Task<Payment> CreateOrGetQrPaymentAsync(int orderId, CancellationToken cancellationToken = default);
 
     Task<Payment> RefreshStatusAsync(int orderId, CancellationToken cancellationToken = default);
+
+    IReadOnlyList<PaymentReportRow> GetPaidPayments(DateOnly from, DateOnly through, string? orderCode);
 }

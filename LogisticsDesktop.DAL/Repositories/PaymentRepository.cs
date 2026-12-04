@@ -40,7 +40,7 @@ public sealed class PaymentRepository : IPaymentRepository
     /// Chỉ cho phép một lần thanh toán Pending cho mỗi đơn hàng. Khóa hàng Orders tuần tự hóa
     /// các lần bấm gần như đồng thời; chỉ mục lọc trong SQL là lớp bảo vệ bổ sung.
     /// </summary>
-    public Payment GetOrCreatePending(Payment payment)
+    public Payment GetOrCreateActive(Payment payment)
     {
         ArgumentNullException.ThrowIfNull(payment);
 
@@ -49,18 +49,27 @@ public sealed class PaymentRepository : IPaymentRepository
         using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
         using (var orderLock = new SqlCommand(
-                   "SELECT OrderID FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID;",
+                   "SELECT ShippingFee FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID;",
                    connection, transaction))
         {
             orderLock.Parameters.Add("@OrderID", SqlDbType.Int).Value = payment.OrderId;
-            if (orderLock.ExecuteScalar() is null)
+            if (orderLock.ExecuteScalar() is not decimal shippingFee)
             {
                 throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {payment.OrderId}.");
+            }
+
+            if (shippingFee != payment.Amount)
+            {
+                throw new InvalidOperationException("Phí vận chuyển vừa thay đổi. Hãy tải lại đơn hàng.");
             }
         }
 
         using (var pendingCommand = new SqlCommand(
-                   $"{SelectColumns} WHERE OrderID = @OrderID AND PaymentStatus = N'Pending' ORDER BY PaymentID DESC;",
+                   $"""
+                   {SelectColumns}
+                   WHERE OrderID = @OrderID AND PaymentStatus IN (N'Pending', N'Paid')
+                   ORDER BY CASE WHEN PaymentStatus = N'Paid' THEN 0 ELSE 1 END, PaymentID DESC;
+                   """,
                    connection, transaction))
         {
             pendingCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = payment.OrderId;
@@ -70,7 +79,7 @@ public sealed class PaymentRepository : IPaymentRepository
                 var existing = MapPayment(reader);
                 reader.Close();
                 transaction.Commit();
-                if (existing.Amount != payment.Amount)
+                if (existing.Status == PaymentStatus.Pending && existing.Amount != payment.Amount)
                 {
                     throw new InvalidOperationException(
                         "Đơn hàng đang có một yêu cầu MoMo chưa hoàn tất với số tiền khác. Hãy kiểm tra hoặc hoàn tất yêu cầu cũ trước.");
@@ -113,9 +122,9 @@ public sealed class PaymentRepository : IPaymentRepository
     {
         const string sql = """
             UPDATE dbo.Payments
-            SET QrPayload = @QrPayload, PayUrl = @PayUrl, ResultCode = @ResultCode,
+            SET QrPayload = @QrPayload, PayUrl = @PayUrl, ResultCode = COALESCE(ResultCode, @ResultCode),
                 UpdatedAt = SYSUTCDATETIME()
-            WHERE PaymentID = @PaymentID AND PaymentStatus = N'Pending';
+            WHERE PaymentID = @PaymentID AND PaymentStatus = N'Pending' AND QrPayload IS NULL;
             """;
 
         using var connection = _connectionFactory.CreateConnection();
@@ -125,10 +134,8 @@ public sealed class PaymentRepository : IPaymentRepository
         command.Parameters.Add("@ResultCode", SqlDbType.Int).Value = resultCode;
         command.Parameters.Add("@PaymentID", SqlDbType.Int).Value = paymentId;
         connection.Open();
-        if (command.ExecuteNonQuery() != 1)
-        {
-            throw new InvalidOperationException("Không thể lưu mã QR của lần thanh toán này.");
-        }
+        // Máy khác có thể vừa lưu cùng QR hoặc đã xác nhận giao dịch. BLL đọc lại bản ghi sau khi cập nhật.
+        command.ExecuteNonQuery();
     }
 
     public void UpdateStatus(int paymentId, PaymentStatus status, string? transactionId, int? resultCode)
@@ -141,9 +148,9 @@ public sealed class PaymentRepository : IPaymentRepository
         const string sql = """
             UPDATE dbo.Payments
             SET PaymentStatus = @PaymentStatus, TransactionID = @TransactionID,
-                ResultCode = @ResultCode, UpdatedAt = SYSUTCDATETIME()
-            WHERE PaymentID = @PaymentID
-              AND (PaymentStatus <> N'Paid' OR @PaymentStatus = N'Paid');
+                ResultCode = @ResultCode, UpdatedAt = SYSUTCDATETIME(),
+                PaidAt = CASE WHEN @PaymentStatus = N'Paid' THEN SYSUTCDATETIME() ELSE PaidAt END
+            WHERE PaymentID = @PaymentID AND PaymentStatus = N'Pending';
             """;
 
         using var connection = _connectionFactory.CreateConnection();
@@ -153,10 +160,38 @@ public sealed class PaymentRepository : IPaymentRepository
         command.Parameters.Add("@ResultCode", SqlDbType.Int).Value = (object?)resultCode ?? DBNull.Value;
         command.Parameters.Add("@PaymentID", SqlDbType.Int).Value = paymentId;
         connection.Open();
-        if (command.ExecuteNonQuery() != 1)
+        // Trạng thái cuối giữ nguyên khi phản hồi truy vấn khác đến muộn.
+        command.ExecuteNonQuery();
+    }
+
+    public IReadOnlyList<PaymentReportRow> GetPaidPayments(DateTime fromUtc, DateTime untilUtc, string? orderCode)
+    {
+        const string sql = """
+            SELECT o.OrderCode, p.Amount, p.PaidAt, p.TransactionID
+            FROM dbo.Payments AS p
+            INNER JOIN dbo.Orders AS o ON o.OrderID = p.OrderID
+            WHERE p.PaymentStatus = N'Paid' AND p.Provider = N'MoMo'
+              AND p.PaidAt >= @FromUtc AND p.PaidAt < @UntilUtc
+              AND (@OrderCode IS NULL OR CHARINDEX(@OrderCode, o.OrderCode) > 0)
+            ORDER BY p.PaidAt DESC, p.PaymentID DESC;
+            """;
+
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@FromUtc", SqlDbType.DateTime2).Value = fromUtc;
+        command.Parameters.Add("@UntilUtc", SqlDbType.DateTime2).Value = untilUtc;
+        command.Parameters.Add("@OrderCode", SqlDbType.NVarChar, 50).Value = (object?)orderCode ?? DBNull.Value;
+        connection.Open();
+        using var reader = command.ExecuteReader();
+        var rows = new List<PaymentReportRow>();
+        while (reader.Read())
         {
-            throw new KeyNotFoundException($"Không tìm thấy lần thanh toán có mã {paymentId}.");
+            rows.Add(new PaymentReportRow(reader.GetString(0), reader.GetDecimal(1),
+                DateTime.SpecifyKind(reader.GetDateTime(2), DateTimeKind.Utc),
+                reader.IsDBNull(3) ? null : reader.GetString(3)));
         }
+
+        return rows.AsReadOnly();
     }
 
     private static void AddAmountParameter(SqlCommand command, decimal amount)

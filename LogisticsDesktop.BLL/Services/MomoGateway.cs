@@ -22,6 +22,8 @@ internal sealed class MomoGateway
         Timeout = TimeSpan.FromSeconds(40)
     };
 
+    public void ValidateConfiguration() => MomoConfiguration.Load();
+
     public async Task<MomoCreateResult> CreateQrAsync(Payment payment, CancellationToken cancellationToken)
     {
         var configuration = MomoConfiguration.Load();
@@ -113,7 +115,9 @@ internal sealed class MomoGateway
         }
 
         return new MomoQueryResult(response.ResultCode, response.Message,
-            response.TransactionId?.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            response.TransactionId is > 0
+                ? response.TransactionId.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : null);
     }
 
     private static async Task<TResponse> PostAsync<TRequest, TResponse>(
@@ -132,7 +136,7 @@ internal sealed class MomoGateway
         if (!response.IsSuccessStatusCode)
         {
             throw new HttpRequestException(
-                $"MoMo trả về HTTP {(int)response.StatusCode}. Nội dung: {responseBody}",
+                $"MoMo trả về HTTP {(int)response.StatusCode}. Vui lòng kiểm tra lại kết nối hoặc thử lại sau.",
                 null, response.StatusCode);
         }
 
@@ -260,7 +264,7 @@ internal sealed class MomoGateway
         [JsonPropertyName("amount")] public long Amount { get; init; }
         [JsonPropertyName("responseTime")] public long ResponseTime { get; init; }
         [JsonPropertyName("message")] public string Message { get; init; } = string.Empty;
-        [JsonPropertyName("resultCode")] public int ResultCode { get; init; }
+        [JsonRequired, JsonPropertyName("resultCode")] public int ResultCode { get; init; }
         [JsonPropertyName("payUrl")] public string? PayUrl { get; init; }
         [JsonPropertyName("qrCodeUrl")] public string? QrCodeUrl { get; init; }
         [JsonPropertyName("signature")] public string Signature { get; init; } = string.Empty;
@@ -282,7 +286,7 @@ internal sealed class MomoGateway
         [JsonPropertyName("orderId")] public string OrderId { get; init; } = string.Empty;
         [JsonPropertyName("amount")] public long Amount { get; init; }
         [JsonPropertyName("transId")] public long? TransactionId { get; init; }
-        [JsonPropertyName("resultCode")] public int ResultCode { get; init; }
+        [JsonRequired, JsonPropertyName("resultCode")] public int ResultCode { get; init; }
         [JsonPropertyName("message")] public string Message { get; init; } = string.Empty;
     }
 }

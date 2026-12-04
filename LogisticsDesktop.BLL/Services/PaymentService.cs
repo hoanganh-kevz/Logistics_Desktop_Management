@@ -28,27 +28,18 @@ public sealed class PaymentService : IPaymentService
         CancellationToken cancellationToken = default)
     {
         var order = GetOrder(orderId);
-        ValidateAmount(order.ShippingFee);
-
         var latest = _paymentRepository.GetLatestForOrder(orderId);
         if (latest?.Status == PaymentStatus.Paid)
         {
             return AddOrderCode(latest, order.OrderCode);
         }
 
-        if (latest is { Status: PaymentStatus.Pending, QrPayload.Length: > 0 })
-        {
-            if (latest.Amount != order.ShippingFee)
-            {
-                throw new InvalidOperationException("Phí vận chuyển đã thay đổi sau khi tạo QR. Hãy kiểm tra yêu cầu thanh toán đang chờ trước.");
-            }
-
-            return AddOrderCode(latest, order.OrderCode);
-        }
+        ValidateAmount(order.ShippingFee);
+        _momoGateway.ValidateConfiguration();
 
         // Ghi lần thanh toán vào DB trước khi gọi MoMo. Nếu mạng ngắt giữa chừng, lần bấm lại
         // sẽ dùng lại đúng OrderId/RequestId để MoMo áp dụng cơ chế idempotency.
-        var payment = _paymentRepository.GetOrCreatePending(new Payment
+        var payment = _paymentRepository.GetOrCreateActive(new Payment
         {
             OrderId = order.Id,
             OrderCode = order.OrderCode,
@@ -60,15 +51,39 @@ public sealed class PaymentService : IPaymentService
         });
         payment.OrderCode = order.OrderCode;
 
-        if (!string.IsNullOrWhiteSpace(payment.QrPayload))
+        if (payment.Status == PaymentStatus.Paid || !string.IsNullOrWhiteSpace(payment.QrPayload))
         {
             return payment;
         }
 
-        var createResult = await _momoGateway.CreateQrAsync(payment, cancellationToken);
+        MomoCreateResult createResult;
+        try
+        {
+            createResult = await _momoGateway.CreateQrAsync(payment, cancellationToken);
+        }
+        catch (HttpRequestException)
+        {
+            // Có thể MoMo đã nhận yêu cầu. Giữ mã đã lưu để truy vấn hoặc gửi lại cùng yêu cầu.
+            return GetStoredPayment(order);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            return GetStoredPayment(order);
+        }
+
         if (createResult.ResultCode != 0)
         {
-            _paymentRepository.UpdateStatus(payment.Id, PaymentStatus.Failed, null, createResult.ResultCode);
+            if (IsFinalFailure(createResult.ResultCode))
+            {
+                _paymentRepository.UpdateStatus(payment.Id, PaymentStatus.Failed, null, createResult.ResultCode);
+                return GetStoredPayment(order);
+            }
+
+            if (createResult.ResultCode is 40 or 41 or 43 or 7000 or 7002)
+            {
+                return GetStoredPayment(order);
+            }
+
             throw new InvalidOperationException(
                 $"MoMo không tạo được mã thanh toán (mã {createResult.ResultCode}): {createResult.Message}");
         }
@@ -78,10 +93,7 @@ public sealed class PaymentService : IPaymentService
             createResult.QrPayload!,
             createResult.PayUrl,
             createResult.ResultCode);
-        payment.QrPayload = createResult.QrPayload;
-        payment.PayUrl = createResult.PayUrl;
-        payment.ResultCode = createResult.ResultCode;
-        return payment;
+        return GetStoredPayment(order);
     }
 
     public async Task<Payment> RefreshStatusAsync(
@@ -107,29 +119,51 @@ public sealed class PaymentService : IPaymentService
             return payment;
         }
 
-        if (string.IsNullOrWhiteSpace(payment.QrPayload))
-        {
-            throw new InvalidOperationException("Lần thanh toán này chưa có mã QR. Hãy tạo mã QR trước rồi kiểm tra lại.");
-        }
-
         var queryResult = await _momoGateway.QueryAsync(payment, cancellationToken);
         var status = queryResult.ResultCode switch
         {
             // captureWallet bật autoCapture, do đó resultCode 9000 là thành công một bước theo MoMo.
             0 or 9000 => PaymentStatus.Paid,
-            // Các mã có thể tiếp tục xử lý hoặc chờ người dùng theo danh sách mã MoMo.
-            10 or 11 or 12 or 13 or 20 or 21 or 22 or 40 or 41 or 42 or 43 or 45 or 47
-                or 1000 or 7000 or 7002 => PaymentStatus.Pending,
-            _ => PaymentStatus.Failed
+            _ when IsFinalFailure(queryResult.ResultCode) => PaymentStatus.Failed,
+            _ => PaymentStatus.Pending
         };
 
+        if (status == PaymentStatus.Paid && string.IsNullOrWhiteSpace(queryResult.TransactionId))
+        {
+            throw new InvalidOperationException("MoMo chưa trả mã giao dịch để đối soát. Vui lòng kiểm tra lại.");
+        }
+
         _paymentRepository.UpdateStatus(payment.Id, status, queryResult.TransactionId, queryResult.ResultCode);
-        payment.Status = status;
-        payment.TransactionId = queryResult.TransactionId;
-        payment.ResultCode = queryResult.ResultCode;
-        payment.UpdatedAt = DateTime.UtcNow;
-        return payment;
+        return GetStoredPayment(order);
     }
+
+    public IReadOnlyList<PaymentReportRow> GetPaidPayments(DateOnly from, DateOnly through, string? orderCode)
+    {
+        if (from > through || through == DateOnly.MaxValue)
+        {
+            throw new ValidationException("Khoảng ngày báo cáo không hợp lệ.");
+        }
+
+        var keyword = orderCode?.Trim();
+        if (keyword?.Length > 50)
+        {
+            throw new ValidationException("Mã vận đơn không được vượt quá 50 ký tự.");
+        }
+
+        // Bộ lọc gồm cả ngày cuối theo giờ trên máy, trong khi thời điểm xác nhận lưu theo UTC.
+        var fromUtc = from.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        var untilUtc = through.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime();
+        return _paymentRepository.GetPaidPayments(fromUtc, untilUtc, string.IsNullOrEmpty(keyword) ? null : keyword);
+    }
+
+    // Chỉ mã lỗi kết thúc đã biết mới cho phép tạo một giao dịch mới. Mã mới hoặc lỗi hệ thống giữ lần cũ.
+    private static bool IsFinalFailure(int resultCode) =>
+        resultCode is 98 or 1001 or 1002 or 1003 or 1004 or 1005 or 1006 or 1007 or 1017 or 1026 or 2019
+            or 4001 or 4002 or 4100;
+
+    private Payment GetStoredPayment(Order order) =>
+        AddOrderCode(_paymentRepository.GetLatestForOrder(order.Id)
+            ?? throw new InvalidOperationException("Không tìm thấy dữ liệu thanh toán đã lưu."), order.OrderCode);
 
     private Order GetOrder(int orderId)
     {
