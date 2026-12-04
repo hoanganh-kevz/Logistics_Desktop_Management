@@ -195,4 +195,17 @@ public sealed class OrderService : IOrderService
             throw new ValidationException(string.Join(Environment.NewLine, errors));
         }
     }
+
+    public IReadOnlyList<UnpaidShippingReportRow> GetUnpaidShippingReport(
+    DateTime fromDate,
+    DateTime throughDate,
+    string? orderCode = null)
+    {
+        if (fromDate.Date > throughDate.Date)
+        {
+            throw new ArgumentException("Ngày bắt đầu không được lớn hơn ngày kết thúc.");
+        }
+
+        return _orderRepository.GetUnpaidShippingReport(fromDate, throughDate, orderCode);
+    }
 }

@@ -81,6 +81,19 @@ public partial class FrmMain : Form
         form.ShowDialog(this);
     }
 
+    private void btnUnpaidShippingReport_Click(object? sender, EventArgs e)
+    {
+        try
+        {
+            using var form = new FrmUnpaidShippingReport(_orderService);
+            form.ShowDialog(this);
+        }
+        catch (Exception ex)
+        {
+            ShowDatabaseError(ex);
+        }
+    }
+
     private void btnExit_Click(object? sender, EventArgs e)
     {
         Close();

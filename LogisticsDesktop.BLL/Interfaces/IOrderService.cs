@@ -18,4 +18,9 @@ public interface IOrderService
     void Update(Order order, string? statusChangeNote = null);
 
     void Delete(int orderId);
+
+    IReadOnlyList<UnpaidShippingReportRow> GetUnpaidShippingReport(
+    DateTime fromDate,
+    DateTime throughDate,
+    string? orderCode = null);
 }
