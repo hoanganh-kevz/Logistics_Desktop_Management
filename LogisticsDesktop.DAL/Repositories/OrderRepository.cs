@@ -108,6 +108,71 @@ public sealed class OrderRepository : IOrderRepository
 
         return history.AsReadOnly();
     }
+    public IReadOnlyList<UnpaidShippingReportRow> GetUnpaidShippingReport(
+    DateTime fromDate,
+    DateTime throughDate,
+    string? orderCode = null)
+    {
+        var startDate = fromDate.Date;
+        var endDateExclusive = throughDate.Date.AddDays(1);
+        var trimmedCode = string.IsNullOrWhiteSpace(orderCode) ? null : orderCode.Trim();
+
+        const string sql = """
+        SELECT o.OrderID,
+               o.OrderCode,
+               c.CustomerName,
+               o.OrderDate,
+               o.ShippingFee,
+               COALESCE(latestPayment.PaymentStatus, N'Unpaid') AS PaymentStatus
+        FROM dbo.Orders AS o
+        INNER JOIN dbo.Customers AS c ON c.CustomerID = o.CustomerID
+        OUTER APPLY
+        (
+            SELECT TOP (1) p.PaymentStatus
+            FROM dbo.Payments AS p
+            WHERE p.OrderID = o.OrderID
+            ORDER BY p.PaymentID DESC
+        ) AS latestPayment
+        WHERE o.Status <> N'Cancelled'
+          AND o.ShippingFee > 0
+          AND NOT EXISTS
+          (
+              SELECT 1
+              FROM dbo.Payments AS pPaid
+              WHERE pPaid.OrderID = o.OrderID
+                AND pPaid.PaymentStatus = N'Paid'
+          )
+          AND o.OrderDate >= @FromDate
+          AND o.OrderDate < @EndDateExclusive
+          AND (@OrderCode IS NULL OR o.OrderCode LIKE @OrderCode)
+        ORDER BY o.OrderDate DESC, o.OrderID DESC;
+        """;
+
+        var rows = new List<UnpaidShippingReportRow>();
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@FromDate", SqlDbType.DateTime2).Value = startDate;
+        command.Parameters.Add("@EndDateExclusive", SqlDbType.DateTime2).Value = endDateExclusive;
+        var orderCodeParam = command.Parameters.Add("@OrderCode", SqlDbType.NVarChar, 60);
+        orderCodeParam.Value = trimmedCode is null ? DBNull.Value : $"%{trimmedCode}%";
+
+        connection.Open();
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            rows.Add(new UnpaidShippingReportRow
+            {
+                OrderId = reader.GetInt32(reader.GetOrdinal("OrderID")),
+                OrderCode = reader.GetString(reader.GetOrdinal("OrderCode")),
+                CustomerName = reader.GetString(reader.GetOrdinal("CustomerName")),
+                OrderDate = reader.GetDateTime(reader.GetOrdinal("OrderDate")),
+                ShippingFee = reader.GetDecimal(reader.GetOrdinal("ShippingFee")),
+                PaymentStatus = ParsePaymentStatus(reader.GetString(reader.GetOrdinal("PaymentStatus")))
+            });
+        }
+
+        return rows.AsReadOnly();
+    }
 
     public int Add(Order order)
     {

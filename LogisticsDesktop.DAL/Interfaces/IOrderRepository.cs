@@ -11,6 +11,10 @@ public interface IOrderRepository
     IReadOnlyList<Order> Search(string keyword);
 
     IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId);
+    IReadOnlyList<UnpaidShippingReportRow> GetUnpaidShippingReport(
+    DateTime fromDate,
+    DateTime throughDate,
+    string? orderCode = null);
 
     int Add(Order order);
 

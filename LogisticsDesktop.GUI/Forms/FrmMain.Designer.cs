@@ -16,6 +16,7 @@ partial class FrmMain
     private Button btnCustomer = null!;
     private Button btnOrder = null!;
     private Button btnPaymentReport = null!;
+    private Button btnUnpaidShippingReport = null!;
     private Button btnExit = null!;
 
     protected override void Dispose(bool disposing)
@@ -34,6 +35,7 @@ partial class FrmMain
         lblSubtitle = new Label();
         lblAppTitle = new Label();
         panelSidebar = new Panel();
+        btnUnpaidShippingReport = new Button();
         btnDriver = new Button();
         btnPaymentReport = new Button();
         btnExit = new Button();
@@ -86,6 +88,7 @@ partial class FrmMain
         // panelSidebar
         //
         panelSidebar.BackColor = Color.FromArgb(239, 243, 248);
+        panelSidebar.Controls.Add(btnUnpaidShippingReport);
         panelSidebar.Controls.Add(btnPaymentReport);
         panelSidebar.Controls.Add(btnDriver);
         panelSidebar.Controls.Add(btnExit);
@@ -100,6 +103,20 @@ partial class FrmMain
         panelSidebar.Padding = new Padding(18, 24, 18, 21);
         panelSidebar.Size = new Size(286, 743);
         panelSidebar.TabIndex = 1;
+        //
+        // btnUnpaidShippingReport
+        //
+        btnUnpaidShippingReport.Dock = DockStyle.Top;
+        btnUnpaidShippingReport.Font = new Font("Segoe UI", 10F);
+        btnUnpaidShippingReport.Location = new Point(18, 395);
+        btnUnpaidShippingReport.Name = "btnUnpaidShippingReport";
+        btnUnpaidShippingReport.Padding = new Padding(5, 0, 0, 0);
+        btnUnpaidShippingReport.Size = new Size(250, 64);
+        btnUnpaidShippingReport.TabIndex = 7;
+        btnUnpaidShippingReport.Text = "Phí vận chuyển chưa thu";
+        btnUnpaidShippingReport.TextAlign = ContentAlignment.MiddleLeft;
+        btnUnpaidShippingReport.UseVisualStyleBackColor = true;
+        btnUnpaidShippingReport.Click += btnUnpaidShippingReport_Click;
         //
         // btnDriver
         //
@@ -119,6 +136,7 @@ partial class FrmMain
         //
         btnPaymentReport.Dock = DockStyle.Top;
         btnPaymentReport.Font = new Font("Segoe UI", 10F);
+        btnPaymentReport.Location = new Point(18, 331);
         btnPaymentReport.Name = "btnPaymentReport";
         btnPaymentReport.Padding = new Padding(5, 0, 0, 0);
         btnPaymentReport.Size = new Size(250, 64);
