@@ -6,15 +6,17 @@ namespace LogisticsDesktop.BLL.Services;
 
 public static class ServiceFactory
 {
-    public static (ICustomerService CustomerService, IOrderService OrderService) CreateServices()
+    public static (ICustomerService CustomerService, IOrderService OrderService, IPaymentService PaymentService) CreateServices()
     {
         var connectionFactory = new DbConnectionFactory();
         var customerRepository = new CustomerRepository(connectionFactory);
         var orderRepository = new OrderRepository(connectionFactory);
+        var paymentRepository = new PaymentRepository(connectionFactory);
 
         return (
             new CustomerService(customerRepository),
-            new OrderService(orderRepository));
+            new OrderService(orderRepository, paymentRepository),
+            new PaymentService(orderRepository, paymentRepository));
     }
 
     public static IDriverService CreateDriverService()

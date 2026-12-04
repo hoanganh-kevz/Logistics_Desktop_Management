@@ -20,6 +20,28 @@
 
 4. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
 
+## Thanh toán QR MoMo (Sandbox)
+
+Ứng dụng tạo yêu cầu `captureWallet` cho **phí vận chuyển** của đơn được chọn, hiển thị QR do MoMo trả về và dùng API truy vấn giao dịch để cập nhật trạng thái. Cần chạy lại `Database/CreateDatabase.sql` để tạo bảng `dbo.Payments` trước khi mở màn hình đơn hàng. Cài MoMo Test và dùng tài khoản thử nghiệm MoMo để quét mã.
+
+Đặt thông tin Sandbox trong biến môi trường của Windows trước khi chạy ứng dụng; lấy các giá trị từ tài khoản MoMo for Business/Sandbox của nhóm. Không ghi khóa thật vào source code hoặc README:
+
+```powershell
+$env:MOMO_PARTNER_CODE = "<Partner Code Sandbox>"
+$env:MOMO_ACCESS_KEY = "<Access Key Sandbox>"
+$env:MOMO_SECRET_KEY = "<Secret Key Sandbox>"
+# Có thể bỏ qua hai URL này cho bản desktop demo không có máy chủ nhận callback.
+$env:MOMO_REDIRECT_URL = ""
+$env:MOMO_IPN_URL = ""
+# Mặc định là Sandbox; chỉ chuyển sang Production khi tài khoản được MoMo cấp thông tin và quyền tương ứng.
+$env:MOMO_API_BASE_URL = "https://test-payment.momo.vn"
+dotnet run --project LogisticsDesktop.GUI/LogisticsDesktop.GUI.csproj
+```
+
+Sau khi khách quét QR, bấm **Kiểm tra thanh toán** để gọi API truy vấn MoMo. Ứng dụng chỉ ghi nhận **Đã thanh toán** khi API trả về `0`, hoặc `9000` cho giao dịch một bước đang bật `autoCapture`; việc hiển thị hoặc quét QR tự nó không xác nhận đã trả tiền. Nếu yêu cầu tạo QR bị gián đoạn mạng, bấm tạo lại sẽ dùng lại mã yêu cầu đã lưu để tránh tạo giao dịch trùng.
+
+Đây là tích hợp demo desktop với khóa Sandbox đọc từ biến môi trường và cập nhật kết quả thủ công. Không đưa khóa Production vào ứng dụng desktop phân phối cho khách hàng: bản vận hành thật cần backend giữ bí mật, endpoint HTTPS nhận IPN và quyền sử dụng QR Production do MoMo phê duyệt.
+
 Có thể build solution bằng lệnh `dotnet build LogisticsDesktop.slnx` sau khi cài .NET 10 SDK.
 
 ## Hiển thị tiếng Việt
@@ -31,7 +53,7 @@ WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm packag
 - **LogisticsDesktop.GUI**: các Windows Form và điều hướng; gọi BLL, không chứa câu lệnh SQL.
 - **LogisticsDesktop.BLL**: kiểm tra dữ liệu đầu vào và điều phối các thao tác nghiệp vụ qua repository.
 - **LogisticsDesktop.DAL**: kết nối SQL Server bằng ADO.NET `Microsoft.Data.SqlClient`; tất cả truy vấn đều dùng tham số.
-- **LogisticsDesktop.DTO**: mô hình `Customer`, `Order`, `Driver`, `OrderStatusHistory` và trạng thái đơn hàng.
+- **LogisticsDesktop.DTO**: mô hình `Customer`, `Order`, `Driver`, `OrderStatusHistory`, `Payment` và trạng thái đơn hàng/thanh toán.
 - **Database**: script tạo/cập nhật database, bảng, khóa và dữ liệu demo.
 
 Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.

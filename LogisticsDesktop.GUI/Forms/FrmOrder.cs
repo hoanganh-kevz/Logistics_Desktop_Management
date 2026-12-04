@@ -9,22 +9,30 @@ public partial class FrmOrder : Form
 {
     private readonly ICustomerService _customerService;
     private readonly IOrderService _orderService;
+    private readonly IPaymentService _paymentService;
 
     public FrmOrder()
         : this(ServiceFactory.CreateServices())
     {
     }
 
-    private FrmOrder((ICustomerService CustomerService, IOrderService OrderService) services)
-        : this(services.CustomerService, services.OrderService)
+    private FrmOrder(
+        (ICustomerService CustomerService, IOrderService OrderService, IPaymentService PaymentService) services)
+        : this(services.CustomerService, services.OrderService, services.PaymentService)
     {
     }
 
     public FrmOrder(ICustomerService customerService, IOrderService orderService)
+        : this(customerService, orderService, ServiceFactory.CreateServices().PaymentService)
+    {
+    }
+
+    public FrmOrder(ICustomerService customerService, IOrderService orderService, IPaymentService paymentService)
     {
         InitializeComponent();
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
+        _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
         if (!IsDesignTime)
         {
             ConfigureGrid();
@@ -164,6 +172,40 @@ public partial class FrmOrder : Form
         });
     }
 
+    /// <summary>Mở QR MoMo cho phí vận chuyển của đơn hàng đang chọn.</summary>
+    private async void btnThanhToanMomo_Click(object? sender, EventArgs e)
+    {
+        if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
+        {
+            ShowInputMessage("Chọn đơn hàng cần thanh toán trong danh sách.");
+            return;
+        }
+
+        if (selectedOrder.PaymentStatus == PaymentStatus.Paid)
+        {
+            ShowInputMessage("Đơn hàng này đã thanh toán phí vận chuyển qua MoMo.");
+            return;
+        }
+
+        btnThanhToanMomo.Enabled = false;
+        try
+        {
+            var payment = await _paymentService.CreateOrGetQrPaymentAsync(selectedOrder.Id);
+            using var dialog = new FrmPayment(_paymentService, payment);
+            dialog.ShowDialog(this);
+            LoadOrders();
+        }
+        catch (Exception exception)
+        {
+            MessageBox.Show(exception.Message, "Không thể tạo thanh toán MoMo",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
+        {
+            btnThanhToanMomo.Enabled = true;
+        }
+    }
+
     private void dgvDonHang_CellClick(object? sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex < 0 || dgvDonHang.Rows[e.RowIndex].DataBoundItem is not Order order)
@@ -182,6 +224,24 @@ public partial class FrmOrder : Form
             : nudTrongLuong.Minimum;
         nudPhiVanChuyen.Value = Math.Clamp(order.ShippingFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
         cboTrangThai.SelectedValue = order.Status;
+    }
+
+    private void dgvDonHang_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+    {
+        if (e.ColumnIndex >= 0
+            && dgvDonHang.Columns[e.ColumnIndex].DataPropertyName == nameof(Order.PaymentStatus)
+            && e.Value is PaymentStatus paymentStatus)
+        {
+            e.Value = paymentStatus switch
+            {
+                PaymentStatus.Unpaid => "Chưa thanh toán",
+                PaymentStatus.Pending => "Đang chờ",
+                PaymentStatus.Paid => "Đã thanh toán",
+                PaymentStatus.Failed => "Thất bại",
+                _ => "Không rõ"
+            };
+            e.FormattingApplied = true;
+        }
     }
 
     private Order BuildOrder(Customer customer)

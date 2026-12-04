@@ -6,6 +6,8 @@ public interface IOrderRepository
 {
     IReadOnlyList<Order> GetAll();
 
+    Order? GetById(int orderId);
+
     IReadOnlyList<Order> Search(string keyword);
 
     IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId);

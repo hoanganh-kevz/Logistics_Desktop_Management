@@ -11,9 +11,17 @@ public sealed class OrderRepository : IOrderRepository
     private const string SelectColumns = """
         SELECT o.OrderID, o.OrderCode, o.CustomerID, c.CustomerName, o.OrderDate,
                o.PickupAddress, o.DeliveryAddress, o.RecipientName, o.RecipientPhone,
-               o.WeightKg, o.ShippingFee, o.Status
+               o.WeightKg, o.ShippingFee, o.Status,
+               COALESCE(latestPayment.PaymentStatus, N'Unpaid') AS PaymentStatus
         FROM dbo.Orders AS o
         INNER JOIN dbo.Customers AS c ON c.CustomerID = o.CustomerID
+        OUTER APPLY
+        (
+            SELECT TOP (1) p.PaymentStatus
+            FROM dbo.Payments AS p
+            WHERE p.OrderID = o.OrderID
+            ORDER BY p.PaymentID DESC
+        ) AS latestPayment
         """;
 
     private readonly DbConnectionFactory _connectionFactory;
@@ -37,6 +45,17 @@ public sealed class OrderRepository : IOrderRepository
         }
 
         return orders.AsReadOnly();
+    }
+
+    /// <summary>Lấy riêng một đơn để BLL không phải tải toàn bộ danh sách khi bắt đầu thanh toán.</summary>
+    public Order? GetById(int orderId)
+    {
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand($"{SelectColumns} WHERE o.OrderID = @OrderID;", connection);
+        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+        connection.Open();
+        using var reader = command.ExecuteReader();
+        return reader.Read() ? MapOrder(reader) : null;
     }
 
     public IReadOnlyList<Order> Search(string keyword)
@@ -151,6 +170,30 @@ public sealed class OrderRepository : IOrderRepository
 
         var previousStatus = ParseStatus(previousStatusText);
 
+        // Đơn hàng đã giữ khóa cập nhật; việc kiểm tra trong cùng transaction ngăn đổi phí
+        // đúng lúc một yêu cầu MoMo đang được tạo ở máy khác.
+        const string paymentAmountSql = """
+            SELECT TOP (1) PaymentStatus, Amount
+            FROM dbo.Payments
+            WHERE OrderID = @OrderID
+            ORDER BY PaymentID DESC;
+            """;
+        using (var paymentCommand = new SqlCommand(paymentAmountSql, connection, transaction))
+        {
+            paymentCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = order.Id;
+            using var paymentReader = paymentCommand.ExecuteReader();
+            if (paymentReader.Read())
+            {
+                var paymentStatus = paymentReader.GetString(0);
+                var paidAmount = paymentReader.GetDecimal(1);
+                if (paymentStatus is "Pending" or "Paid" && paidAmount != order.ShippingFee)
+                {
+                    throw new InvalidOperationException(
+                        "Không thể đổi phí vận chuyển khi đơn đang có thanh toán MoMo chờ xử lý hoặc đã hoàn tất.");
+                }
+            }
+        }
+
         using var command = new SqlCommand(sql, connection, transaction);
         AddOrderParameters(command, order);
         command.Parameters.Add("@OrderID", SqlDbType.Int).Value = order.Id;
@@ -178,6 +221,34 @@ public sealed class OrderRepository : IOrderRepository
         using var connection = _connectionFactory.CreateConnection();
         connection.Open();
         using var transaction = connection.BeginTransaction();
+
+        // Khóa đơn trước khi đọc payment để không xóa đơn đồng thời với lúc tạo QR mới.
+        using (var orderLock = new SqlCommand(
+                   "SELECT OrderID FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID;",
+                   connection, transaction))
+        {
+            orderLock.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+            if (orderLock.ExecuteScalar() is null)
+            {
+                throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {orderId}.");
+            }
+        }
+
+        const string activePaymentSql = """
+            SELECT TOP (1) PaymentStatus
+            FROM dbo.Payments
+            WHERE OrderID = @OrderID AND PaymentStatus IN (N'Pending', N'Paid')
+            ORDER BY PaymentID DESC;
+            """;
+        using (var paymentCommand = new SqlCommand(activePaymentSql, connection, transaction))
+        {
+            paymentCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+            if (paymentCommand.ExecuteScalar() is string)
+            {
+                throw new InvalidOperationException(
+                    "Không thể xóa đơn đang có giao dịch MoMo chờ xử lý hoặc đã thanh toán.");
+            }
+        }
 
         using (var historyCommand = new SqlCommand(deleteHistorySql, connection, transaction))
         {
@@ -226,6 +297,17 @@ public sealed class OrderRepository : IOrderRepository
             || !Enum.IsDefined(status))
         {
             throw new InvalidOperationException($"Trạng thái đơn hàng '{statusValue}' không hợp lệ trong cơ sở dữ liệu.");
+        }
+
+        return status;
+    }
+
+    private static PaymentStatus ParsePaymentStatus(string statusValue)
+    {
+        if (!Enum.TryParse<PaymentStatus>(statusValue, ignoreCase: true, out var status)
+            || !Enum.IsDefined(status))
+        {
+            throw new InvalidOperationException($"Trạng thái thanh toán '{statusValue}' không hợp lệ trong cơ sở dữ liệu.");
         }
 
         return status;
@@ -290,7 +372,8 @@ public sealed class OrderRepository : IOrderRepository
             RecipientPhone = reader.GetString(reader.GetOrdinal("RecipientPhone")),
             WeightKg = reader.IsDBNull(weightOrdinal) ? null : reader.GetDecimal(weightOrdinal),
             ShippingFee = reader.GetDecimal(reader.GetOrdinal("ShippingFee")),
-            Status = status
+            Status = status,
+            PaymentStatus = ParsePaymentStatus(reader.GetString(reader.GetOrdinal("PaymentStatus")))
         };
     }
 }

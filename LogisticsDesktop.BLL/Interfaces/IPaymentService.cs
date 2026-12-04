@@ -1,0 +1,11 @@
+using LogisticsDesktop.DTO.Models;
+
+namespace LogisticsDesktop.BLL.Interfaces;
+
+/// <summary>Luồng nghiệp vụ tạo mã QR và xác nhận kết quả thanh toán MoMo.</summary>
+public interface IPaymentService
+{
+    Task<Payment> CreateOrGetQrPaymentAsync(int orderId, CancellationToken cancellationToken = default);
+
+    Task<Payment> RefreshStatusAsync(int orderId, CancellationToken cancellationToken = default);
+}

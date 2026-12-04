@@ -7,6 +7,7 @@ public partial class FrmMain : Form
 {
     private readonly ICustomerService _customerService;
     private readonly IOrderService _orderService;
+    private readonly IPaymentService _paymentService;
     private readonly IDriverService _driverService;
 
     public FrmMain()
@@ -14,16 +15,24 @@ public partial class FrmMain : Form
     {
     }
 
-    private FrmMain((ICustomerService CustomerService, IOrderService OrderService) services, IDriverService driverService)
-        : this(services.CustomerService, services.OrderService, driverService)
+    private FrmMain(
+        (ICustomerService CustomerService, IOrderService OrderService, IPaymentService PaymentService) services,
+        IDriverService driverService)
+        : this(services.CustomerService, services.OrderService, services.PaymentService, driverService)
     {
     }
 
     public FrmMain(ICustomerService customerService, IOrderService orderService, IDriverService driverService)
+        : this(customerService, orderService, ServiceFactory.CreateServices().PaymentService, driverService)
+    {
+    }
+
+    public FrmMain(ICustomerService customerService, IOrderService orderService, IPaymentService paymentService, IDriverService driverService)
     {
         InitializeComponent();
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
+        _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
         _driverService = driverService ?? throw new ArgumentNullException(nameof(driverService));
     }
 
@@ -44,7 +53,7 @@ public partial class FrmMain : Form
     {
         try
         {
-            using var form = new FrmOrder(_customerService, _orderService);
+            using var form = new FrmOrder(_customerService, _orderService, _paymentService);
             form.ShowDialog(this);
         }
         catch (Exception ex)

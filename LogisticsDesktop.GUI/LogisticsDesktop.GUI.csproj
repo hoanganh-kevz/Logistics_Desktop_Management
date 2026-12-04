@@ -10,6 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\LogisticsDesktop.BLL\LogisticsDesktop.BLL.csproj" />
     <ProjectReference Include="..\LogisticsDesktop.DTO\LogisticsDesktop.DTO.csproj" />
   </ItemGroup>
@@ -63,6 +67,16 @@
     </Compile>
     <EmbeddedResource Update="Forms\FrmOrderHistory.resx">
       <DependentUpon>FrmOrderHistory.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <Compile Update="Forms\FrmPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmPayment.Designer.cs">
+      <DependentUpon>FrmPayment.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmPayment.resx">
+      <DependentUpon>FrmPayment.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
 </Project>

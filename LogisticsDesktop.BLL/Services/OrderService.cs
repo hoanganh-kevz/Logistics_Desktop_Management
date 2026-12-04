@@ -14,11 +14,18 @@ public sealed class OrderService : IOrderService
 
     // Repository cung cấp các thao tác truy cập dữ liệu đơn hàng.
     private readonly IOrderRepository _orderRepository;
+    private readonly IPaymentRepository? _paymentRepository;
 
     // Khởi tạo một đối tượng OrderService với một đối tượng IOrderRepository được cung cấp. Nếu đối tượng repository là null, sẽ ném ra ArgumentNullException.
     public OrderService(IOrderRepository orderRepository)
+        : this(orderRepository, null)
+    {
+    }
+
+    public OrderService(IOrderRepository orderRepository, IPaymentRepository? paymentRepository)
     {
         _orderRepository = orderRepository ?? throw new ArgumentNullException(nameof(orderRepository));
+        _paymentRepository = paymentRepository;
     }
 
     // Lấy danh sách tất cả đơn hàng từ cơ sở dữ liệu thông qua repository.
@@ -49,6 +56,15 @@ public sealed class OrderService : IOrderService
             throw new ValidationException("Mã đơn hàng phải lớn hơn 0 khi cập nhật.");
         }
 
+        // Không cho sửa phí khi đang có QR còn hiệu lực hoặc đã thanh toán; nếu không số tiền
+        // trong đơn có thể lệch khỏi số tiền mà MoMo đã nhận/xác nhận.
+        var currentPayment = _paymentRepository?.GetLatestForOrder(order.Id);
+        if (currentPayment is { Status: PaymentStatus.Pending or PaymentStatus.Paid }
+            && currentPayment.Amount != order.ShippingFee)
+        {
+            throw new ValidationException("Không thể đổi phí vận chuyển khi đơn đang có thanh toán MoMo chờ xử lý hoặc đã hoàn tất.");
+        }
+
         if (statusChangeNote?.Length > 500)
         {
             throw new ValidationException("Ghi chú trạng thái không được vượt quá 500 ký tự.");
@@ -73,6 +89,12 @@ public sealed class OrderService : IOrderService
         if (orderId <= 0)
         {
             throw new ValidationException("Mã đơn hàng phải lớn hơn 0 khi xóa.");
+        }
+
+        var currentPayment = _paymentRepository?.GetLatestForOrder(orderId);
+        if (currentPayment is { Status: PaymentStatus.Pending or PaymentStatus.Paid })
+        {
+            throw new ValidationException("Không thể xóa đơn đang có giao dịch MoMo chờ xử lý hoặc đã thanh toán.");
         }
 
         _orderRepository.Delete(orderId);

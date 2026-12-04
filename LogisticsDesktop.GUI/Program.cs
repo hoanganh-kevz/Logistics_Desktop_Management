@@ -15,7 +15,11 @@ internal static class Program
         {
             var services = ServiceFactory.CreateServices();
             var driverService = ServiceFactory.CreateDriverService();
-            Application.Run(new Forms.FrmMain(services.CustomerService, services.OrderService, driverService));
+            Application.Run(new Forms.FrmMain(
+                services.CustomerService,
+                services.OrderService,
+                services.PaymentService,
+                driverService));
         }
         catch (Exception ex)
         {
