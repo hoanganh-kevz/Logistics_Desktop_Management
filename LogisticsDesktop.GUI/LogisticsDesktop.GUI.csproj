@@ -80,6 +80,16 @@
       <DependentUpon>FrmOrder.cs</DependentUpon>
     </EmbeddedResource>
 
+    <Compile Update="Forms\FrmOrderPackages.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmOrderPackages.Designer.cs">
+      <DependentUpon>FrmOrderPackages.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmOrderPackages.resx">
+      <DependentUpon>FrmOrderPackages.cs</DependentUpon>
+    </EmbeddedResource>
+
     <Compile Update="Forms\FrmDriver.cs">
       <SubType>Form</SubType>
     </Compile>

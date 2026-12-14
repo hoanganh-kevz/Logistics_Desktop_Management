@@ -1,3 +1,5 @@
+using LogisticsDesktop.DTO.Interfaces;
+
 namespace LogisticsDesktop.DTO.Models;
 
 /// <summary>

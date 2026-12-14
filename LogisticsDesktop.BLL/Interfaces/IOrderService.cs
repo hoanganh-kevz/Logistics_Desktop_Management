@@ -15,6 +15,8 @@ public interface IOrderService
 
     IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId);
 
+    decimal CalculateShippingFee(Order order, IReadOnlyCollection<Package> packages);
+
     int Add(Order order);
 
     void Update(Order order, string? statusChangeNote = null);

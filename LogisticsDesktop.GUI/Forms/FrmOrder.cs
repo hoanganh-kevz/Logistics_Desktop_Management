@@ -11,6 +11,9 @@ public partial class FrmOrder : Form
     private readonly IOrderService _orderService;
     private readonly IPaymentService _paymentService;
     private readonly IDriverService _driverService;
+    private readonly IOrderPackageService _orderPackageService;
+    private readonly IShippingFeeCalculator _shippingFeeCalculator;
+    private int? _selectedOrderId;
 
     public FrmOrder()
         : this(ServiceFactory.CreateServices(), ServiceFactory.CreateDriverService())
@@ -40,12 +43,26 @@ public partial class FrmOrder : Form
         IOrderService orderService,
         IPaymentService paymentService,
         IDriverService driverService)
+        : this(customerService, orderService, paymentService, driverService,
+            ServiceFactory.CreateOrderPackageService(), ServiceFactory.CreateShippingFeeCalculator())
+    {
+    }
+
+    public FrmOrder(
+        ICustomerService customerService,
+        IOrderService orderService,
+        IPaymentService paymentService,
+        IDriverService driverService,
+        IOrderPackageService orderPackageService,
+        IShippingFeeCalculator shippingFeeCalculator)
     {
         InitializeComponent();
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
         _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
         _driverService = driverService ?? throw new ArgumentNullException(nameof(driverService));
+        _orderPackageService = orderPackageService ?? throw new ArgumentNullException(nameof(orderPackageService));
+        _shippingFeeCalculator = shippingFeeCalculator ?? throw new ArgumentNullException(nameof(shippingFeeCalculator));
         if (!IsDesignTime)
         {
             ConfigureGrid();
@@ -66,6 +83,7 @@ public partial class FrmOrder : Form
         RunSafely(() =>
         {
             LoadCustomers();
+            LoadShippingServiceTypes();
             LoadOrders();
             ClearInput();
         });
@@ -98,7 +116,9 @@ public partial class FrmOrder : Form
 
     private void btnSua_Click(object? sender, EventArgs e)
     {
-        if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
+        if (_selectedOrderId is not int selectedOrderId ||
+            dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder ||
+            selectedOrder.Id != selectedOrderId)
         {
             ShowInputMessage("Chọn đơn hàng cần sửa trong danh sách.");
             return;
@@ -186,6 +206,70 @@ public partial class FrmOrder : Form
         });
     }
 
+    private void btnManagePackages_Click(object? sender, EventArgs e)
+    {
+        if (_selectedOrderId is not int selectedOrderId ||
+            dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder ||
+            selectedOrder.Id != selectedOrderId)
+        {
+            ShowInputMessage("Hãy lưu và chọn một đơn hàng trước khi quản lý kiện hàng.");
+            return;
+        }
+
+        try
+        {
+            using var dialog = new FrmOrderPackages(selectedOrder, _orderPackageService);
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            var packages = _orderPackageService.GetPackages(selectedOrder.Id);
+            if (packages.Count == 0)
+            {
+                ShowInputMessage("Đơn hàng hiện chưa có kiện. Phí vẫn có thể tính theo trọng lượng tổng của đơn.");
+                return;
+            }
+
+            nudTrongLuong.Value = Math.Clamp(
+                packages.Sum(package => package.ActualWeightKg),
+                nudTrongLuong.Minimum,
+                nudTrongLuong.Maximum);
+            if (cboKhachHang.SelectedItem is Customer customer)
+            {
+                nudPhiVanChuyen.Value = Math.Clamp(
+                    _orderService.CalculateShippingFee(BuildOrder(customer), packages),
+                    nudPhiVanChuyen.Minimum,
+                    nudPhiVanChuyen.Maximum);
+            }
+
+            ShowInputMessage("Đã cập nhật danh sách kiện. Trọng lượng và phí trên biểu mẫu là giá trị gợi ý; nhấn Sửa để lưu vào đơn.");
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Không thể cập nhật phí vận chuyển",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void btnCalculateFee_Click(object? sender, EventArgs e)
+    {
+        if (cboKhachHang.SelectedItem is not Customer customer)
+        {
+            ShowInputMessage("Vui lòng chọn khách hàng trước khi tính phí.");
+            return;
+        }
+
+        RunSafely(() =>
+        {
+            IReadOnlyCollection<Package> packages = _selectedOrderId is int selectedOrderId
+                ? _orderPackageService.GetPackages(selectedOrderId)
+                : Array.Empty<Package>();
+            var calculatedFee = _orderService.CalculateShippingFee(BuildOrder(customer), packages);
+            nudPhiVanChuyen.Value = Math.Clamp(calculatedFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
+        });
+    }
+
     /// <summary>Mở QR MoMo cho phí vận chuyển của đơn hàng đang chọn.</summary>
     private async void btnThanhToanMomo_Click(object? sender, EventArgs e)
     {
@@ -240,6 +324,8 @@ public partial class FrmOrder : Form
             return;
         }
 
+        _selectedOrderId = order.Id;
+
         txtMaVanDon.Text = order.OrderCode;
         cboKhachHang.SelectedValue = order.CustomerId;
         txtNguoiNhan.Text = order.RecipientName;
@@ -251,6 +337,7 @@ public partial class FrmOrder : Form
             : nudTrongLuong.Minimum;
         nudPhiVanChuyen.Value = Math.Clamp(order.ShippingFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
         cboTrangThai.SelectedValue = order.Status;
+        cboServiceType.SelectedValue = order.ServiceType;
         LoadDrivers(order.DriverId);
     }
 
@@ -270,6 +357,14 @@ public partial class FrmOrder : Form
             };
             e.FormattingApplied = true;
         }
+
+        if (e.ColumnIndex >= 0
+            && dgvDonHang.Columns[e.ColumnIndex].DataPropertyName == nameof(Order.ServiceType)
+            && e.Value is ShippingServiceType serviceType)
+        {
+            e.Value = GetServiceTypeName(serviceType);
+            e.FormattingApplied = true;
+        }
     }
 
     private Order BuildOrder(Customer customer)
@@ -287,6 +382,9 @@ public partial class FrmOrder : Form
             RecipientPhone = txtSDT.Text.Trim(),
             WeightKg = nudTrongLuong.Value,
             ShippingFee = nudPhiVanChuyen.Value,
+            ServiceType = cboServiceType.SelectedValue is ShippingServiceType serviceType
+                ? serviceType
+                : ShippingServiceType.Standard,
             Status = cboTrangThai.SelectedValue is OrderStatus selectedStatus
                 ? selectedStatus
                 : OrderStatus.Pending
@@ -325,6 +423,19 @@ public partial class FrmOrder : Form
         cboTrangThai.SelectedValue = OrderStatus.Pending;
     }
 
+    private void LoadShippingServiceTypes()
+    {
+        cboServiceType.DataSource = new[]
+        {
+            new ServiceTypeChoice(ShippingServiceType.Standard, "Tiêu chuẩn"),
+            new ServiceTypeChoice(ShippingServiceType.Express, "Nhanh"),
+            new ServiceTypeChoice(ShippingServiceType.Instant, "Hỏa tốc")
+        };
+        cboServiceType.DisplayMember = nameof(ServiceTypeChoice.Label);
+        cboServiceType.ValueMember = nameof(ServiceTypeChoice.Value);
+        cboServiceType.SelectedValue = ShippingServiceType.Standard;
+    }
+
     private void LoadDrivers(int? selectedDriverId = null)
     {
         var choices = new List<DriverChoice> { new(null, "Chưa phân công") };
@@ -358,6 +469,7 @@ public partial class FrmOrder : Form
 
     private void ClearInput()
     {
+        _selectedOrderId = null;
         cboKhachHang.SelectedIndex = -1;
         LoadDrivers();
         txtNguoiNhan.Clear();
@@ -366,8 +478,10 @@ public partial class FrmOrder : Form
         nudTrongLuong.Value = nudTrongLuong.Minimum;
         nudPhiVanChuyen.Value = nudPhiVanChuyen.Minimum;
         cboTrangThai.SelectedValue = OrderStatus.Pending;
+        cboServiceType.SelectedValue = ShippingServiceType.Standard;
         txtTimKiem.Clear();
         txtGhiChuTrangThai.Clear();
+        dgvDonHang.ClearSelection();
     }
 
     private bool ShowValidationErrors(IReadOnlyList<string> errors)
@@ -381,6 +495,14 @@ public partial class FrmOrder : Form
             MessageBoxButtons.OK, MessageBoxIcon.Warning);
         return true;
     }
+
+    private static string GetServiceTypeName(ShippingServiceType serviceType) => serviceType switch
+    {
+        ShippingServiceType.Standard => "Tiêu chuẩn",
+        ShippingServiceType.Express => "Nhanh",
+        ShippingServiceType.Instant => "Hỏa tốc",
+        _ => serviceType.ToString()
+    };
 
     private void RunSafely(Action action)
     {
@@ -411,6 +533,8 @@ public partial class FrmOrder : Form
     }
 
     private sealed record StatusChoice(OrderStatus Value, string Label);
+
+    private sealed record ServiceTypeChoice(ShippingServiceType Value, string Label);
 
     private sealed record DriverChoice(int? Id, string Label);
 }

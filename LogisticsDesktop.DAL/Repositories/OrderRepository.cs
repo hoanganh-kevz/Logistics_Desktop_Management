@@ -12,7 +12,7 @@ public sealed class OrderRepository : IOrderRepository
         SELECT o.OrderID, o.OrderCode, o.CustomerID, c.CustomerName,
                o.DriverID, d.FullName AS DriverName, o.OrderDate,
                o.PickupAddress, o.DeliveryAddress, o.RecipientName, o.RecipientPhone,
-               o.WeightKg, o.ShippingFee, o.Status,
+               o.WeightKg, o.ShippingFee, o.ServiceType, o.Status,
                COALESCE(latestPayment.PaymentStatus, N'Unpaid') AS PaymentStatus
         FROM dbo.Orders AS o
         INNER JOIN dbo.Customers AS c ON c.CustomerID = o.CustomerID
@@ -117,11 +117,11 @@ public sealed class OrderRepository : IOrderRepository
         const string sql = """
             INSERT INTO dbo.Orders
                 (OrderCode, CustomerID, DriverID, OrderDate, PickupAddress, DeliveryAddress,
-                 RecipientName, RecipientPhone, WeightKg, ShippingFee, Status)
+                 RecipientName, RecipientPhone, WeightKg, ShippingFee, ServiceType, Status)
             OUTPUT INSERTED.OrderID
             VALUES
                 (@OrderCode, @CustomerID, @DriverID, @OrderDate, @PickupAddress, @DeliveryAddress,
-                 @RecipientName, @RecipientPhone, @WeightKg, @ShippingFee, @Status);
+                 @RecipientName, @RecipientPhone, @WeightKg, @ShippingFee, @ServiceType, @Status);
             """;
 
         using var connection = _connectionFactory.CreateConnection();
@@ -151,7 +151,7 @@ public sealed class OrderRepository : IOrderRepository
                 OrderDate = @OrderDate, PickupAddress = @PickupAddress,
                 DeliveryAddress = @DeliveryAddress, RecipientName = @RecipientName,
                 RecipientPhone = @RecipientPhone, WeightKg = @WeightKg,
-                ShippingFee = @ShippingFee, Status = @Status
+                ShippingFee = @ShippingFee, ServiceType = @ServiceType, Status = @Status
             WHERE OrderID = @OrderID;
             """;
 
@@ -356,6 +356,7 @@ public sealed class OrderRepository : IOrderRepository
         shippingFeeParameter.Scale = 2;
         shippingFeeParameter.Value = order.ShippingFee;
         command.Parameters.Add("@Status", SqlDbType.NVarChar, 20).Value = order.Status.ToString();
+        command.Parameters.Add("@ServiceType", SqlDbType.NVarChar, 20).Value = order.ServiceType.ToString();
     }
 
     private static Order MapOrder(SqlDataReader reader)
@@ -385,8 +386,20 @@ public sealed class OrderRepository : IOrderRepository
             RecipientPhone = reader.GetString(reader.GetOrdinal("RecipientPhone")),
             WeightKg = reader.IsDBNull(weightOrdinal) ? null : reader.GetDecimal(weightOrdinal),
             ShippingFee = reader.GetDecimal(reader.GetOrdinal("ShippingFee")),
+            ServiceType = ParseServiceType(reader.GetString(reader.GetOrdinal("ServiceType"))),
             Status = status,
             PaymentStatus = ParsePaymentStatus(reader.GetString(reader.GetOrdinal("PaymentStatus")))
         };
+    }
+
+    private static ShippingServiceType ParseServiceType(string serviceTypeValue)
+    {
+        if (!Enum.TryParse<ShippingServiceType>(serviceTypeValue, ignoreCase: true, out var serviceType) ||
+            !Enum.IsDefined(serviceType))
+        {
+            throw new InvalidOperationException($"Loại dịch vụ '{serviceTypeValue}' không hợp lệ trong cơ sở dữ liệu.");
+        }
+
+        return serviceType;
     }
 }

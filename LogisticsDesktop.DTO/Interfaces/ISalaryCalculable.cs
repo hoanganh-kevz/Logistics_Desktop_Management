@@ -1,4 +1,4 @@
-namespace LogisticsDesktop.DTO.Models;
+namespace LogisticsDesktop.DTO.Interfaces;
 
 /// <summary>
 /// Hợp đồng tính lương đa hình cho từng vai trò nhân sự.

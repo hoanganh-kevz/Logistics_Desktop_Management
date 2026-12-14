@@ -39,4 +39,14 @@ public static class ServiceFactory
         var userAccountRepository = new UserAccountRepository(connectionFactory);
         return new UserAccountService(userAccountRepository);
     }
+
+    public static IOrderPackageService CreateOrderPackageService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var orderRepository = new OrderRepository(connectionFactory);
+        var packageRepository = new OrderPackageRepository(connectionFactory);
+        return new OrderPackageService(packageRepository, orderRepository);
+    }
+
+    public static IShippingFeeCalculator CreateShippingFeeCalculator() => new ShippingFeeCalculator();
 }

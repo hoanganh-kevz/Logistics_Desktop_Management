@@ -15,17 +15,27 @@ public sealed class OrderService : IOrderService
     // Repository cung cấp các thao tác truy cập dữ liệu đơn hàng.
     private readonly IOrderRepository _orderRepository;
     private readonly IPaymentRepository? _paymentRepository;
+    private readonly IShippingFeeCalculator _shippingFeeCalculator;
 
     // Khởi tạo một đối tượng OrderService với một đối tượng IOrderRepository được cung cấp. Nếu đối tượng repository là null, sẽ ném ra ArgumentNullException.
     public OrderService(IOrderRepository orderRepository)
-        : this(orderRepository, null)
+        : this(orderRepository, null, new ShippingFeeCalculator())
     {
     }
 
     public OrderService(IOrderRepository orderRepository, IPaymentRepository? paymentRepository)
+        : this(orderRepository, paymentRepository, new ShippingFeeCalculator())
+    {
+    }
+
+    public OrderService(
+        IOrderRepository orderRepository,
+        IPaymentRepository? paymentRepository,
+        IShippingFeeCalculator shippingFeeCalculator)
     {
         _orderRepository = orderRepository ?? throw new ArgumentNullException(nameof(orderRepository));
         _paymentRepository = paymentRepository;
+        _shippingFeeCalculator = shippingFeeCalculator ?? throw new ArgumentNullException(nameof(shippingFeeCalculator));
     }
 
     // Lấy danh sách tất cả đơn hàng từ cơ sở dữ liệu thông qua repository.
@@ -81,6 +91,24 @@ public sealed class OrderService : IOrderService
         }
 
         return _orderRepository.GetStatusHistory(orderId);
+    }
+
+    public decimal CalculateShippingFee(Order order, IReadOnlyCollection<Package> packages)
+    {
+        ArgumentNullException.ThrowIfNull(order);
+        ArgumentNullException.ThrowIfNull(packages);
+
+        if (!Enum.IsDefined(order.ServiceType))
+        {
+            throw new ValidationException("Loại dịch vụ vận chuyển không hợp lệ.");
+        }
+
+        if (packages.Count == 0 && order.WeightKg is not > 0)
+        {
+            throw new ValidationException("Nhập trọng lượng lớn hơn 0 hoặc thêm kiện hàng để tính phí.");
+        }
+
+        return _shippingFeeCalculator.CalculateFee(order, packages);
     }
 
     // Xóa đơn hàng theo mã.
@@ -173,6 +201,11 @@ public sealed class OrderService : IOrderService
         if (!Enum.IsDefined(order.Status))
         {
             errors.Add("Trạng thái đơn hàng không hợp lệ.");
+        }
+
+        if (!Enum.IsDefined(order.ServiceType))
+        {
+            errors.Add("Loại dịch vụ vận chuyển không hợp lệ.");
         }
 
         return errors.AsReadOnly();

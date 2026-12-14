@@ -9,8 +9,10 @@ partial class FrmOrder
     private GroupBox grpThongTin = null!;
     private ComboBox cboKhachHang = null!;
     private ComboBox cboTaiXe = null!;
+    private ComboBox cboServiceType = null!;
     private Label lblKhachHang = null!;
     private Label lblTaiXe = null!;
+    private Label lblServiceType = null!;
     private Label lblSDT = null!;
     private TextBox txtNguoiNhan = null!;
     private Label lblNguoiNhan = null!;
@@ -28,6 +30,8 @@ partial class FrmOrder
     private Button btnThem = null!;
     private Button btnXemLichSu = null!;
     private Button btnThanhToanMomo = null!;
+    private Button btnManagePackages = null!;
+    private Button btnCalculateFee = null!;
     private Label lblGhiChuTrangThai = null!;
     private TextBox txtGhiChuTrangThai = null!;
     private TextBox txtTimKiem = null!;
@@ -73,6 +77,10 @@ partial class FrmOrder
         btnLamMoi = new Button();
         btnXemLichSu = new Button();
         btnThanhToanMomo = new Button();
+        btnManagePackages = new Button();
+        btnCalculateFee = new Button();
+        lblServiceType = new Label();
+        cboServiceType = new ComboBox();
         lblGhiChuTrangThai = new Label();
         txtGhiChuTrangThai = new TextBox();
         dgvDonHang = new DataGridView();
@@ -83,6 +91,7 @@ partial class FrmOrder
         colDiaChi = new DataGridViewTextBoxColumn();
         colKhoiLuong = new DataGridViewTextBoxColumn();
         colPhiVanChuyen = new DataGridViewTextBoxColumn();
+        colServiceType = new DataGridViewTextBoxColumn();
         colTrangThai = new DataGridViewTextBoxColumn();
         colTrangThaiThanhToan = new DataGridViewTextBoxColumn();
         colTaiXe = new DataGridViewTextBoxColumn();
@@ -138,6 +147,10 @@ partial class FrmOrder
         grpThongTin.Controls.Add(lblGhiChuTrangThai);
         grpThongTin.Controls.Add(txtGhiChuTrangThai);
         grpThongTin.Controls.Add(btnThanhToanMomo);
+        grpThongTin.Controls.Add(btnManagePackages);
+        grpThongTin.Controls.Add(btnCalculateFee);
+        grpThongTin.Controls.Add(lblServiceType);
+        grpThongTin.Controls.Add(cboServiceType);
         grpThongTin.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         grpThongTin.Location = new Point(20, 80);
         grpThongTin.Margin = new Padding(6);
@@ -231,6 +244,35 @@ partial class FrmOrder
         cboTaiXe.Name = "cboTaiXe";
         cboTaiXe.Size = new Size(409, 28);
         cboTaiXe.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        //
+        // lblServiceType
+        //
+        lblServiceType.AutoSize = true;
+        lblServiceType.Font = new Font("Segoe UI", 9F);
+        lblServiceType.Location = new Point(24, 243);
+        lblServiceType.Name = "lblServiceType";
+        lblServiceType.Size = new Size(86, 20);
+        lblServiceType.TabIndex = 24;
+        lblServiceType.Text = "Dịch vụ:";
+        //
+        // cboServiceType
+        //
+        cboServiceType.DropDownStyle = ComboBoxStyle.DropDownList;
+        cboServiceType.FormattingEnabled = true;
+        cboServiceType.Location = new Point(140, 238);
+        cboServiceType.Name = "cboServiceType";
+        cboServiceType.Size = new Size(180, 28);
+        cboServiceType.TabIndex = 25;
+        //
+        // btnCalculateFee
+        //
+        btnCalculateFee.Location = new Point(340, 234);
+        btnCalculateFee.Name = "btnCalculateFee";
+        btnCalculateFee.Size = new Size(150, 36);
+        btnCalculateFee.TabIndex = 26;
+        btnCalculateFee.Text = "Tính phí";
+        btnCalculateFee.UseVisualStyleBackColor = true;
+        btnCalculateFee.Click += btnCalculateFee_Click;
         cboTaiXe.TabIndex = 23;
         // 
         // lblNguoiNhan
@@ -470,6 +512,16 @@ partial class FrmOrder
         btnThanhToanMomo.UseVisualStyleBackColor = false;
         btnThanhToanMomo.Click += btnThanhToanMomo_Click;
         //
+        // btnManagePackages
+        //
+        btnManagePackages.Location = new Point(232, 358);
+        btnManagePackages.Name = "btnManagePackages";
+        btnManagePackages.Size = new Size(180, 30);
+        btnManagePackages.TabIndex = 27;
+        btnManagePackages.Text = "Kiện hàng / hàng hóa";
+        btnManagePackages.UseVisualStyleBackColor = true;
+        btnManagePackages.Click += btnManagePackages_Click;
+        //
         // dgvDonHang
         // 
         dgvDonHang.AllowUserToAddRows = false;
@@ -478,7 +530,7 @@ partial class FrmOrder
         dgvDonHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvDonHang.BackgroundColor = Color.White;
         dgvDonHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colTaiXe, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colPhiVanChuyen, colTrangThai, colTrangThaiThanhToan });
+        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colTaiXe, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colServiceType, colPhiVanChuyen, colTrangThai, colTrangThaiThanhToan });
         dgvDonHang.Location = new Point(20, 500);
         dgvDonHang.Margin = new Padding(6);
         dgvDonHang.MultiSelect = false;
@@ -553,6 +605,15 @@ partial class FrmOrder
         colKhoiLuong.MinimumWidth = 10;
         colKhoiLuong.Name = "colKhoiLuong";
         colKhoiLuong.ReadOnly = true;
+        //
+        // colServiceType
+        //
+        colServiceType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        colServiceType.DataPropertyName = "ServiceType";
+        colServiceType.HeaderText = "Dịch vụ";
+        colServiceType.MinimumWidth = 10;
+        colServiceType.Name = "colServiceType";
+        colServiceType.ReadOnly = true;
         // 
         // colPhiVanChuyen
         // 
@@ -613,6 +674,7 @@ partial class FrmOrder
     private DataGridViewTextBoxColumn colDiaChi = null!;
     private DataGridViewTextBoxColumn colKhoiLuong = null!;
     private DataGridViewTextBoxColumn colPhiVanChuyen = null!;
+    private DataGridViewTextBoxColumn colServiceType = null!;
     private DataGridViewTextBoxColumn colTrangThai = null!;
     private DataGridViewTextBoxColumn colTrangThaiThanhToan = null!;
     private DataGridViewTextBoxColumn colTaiXe = null!;

@@ -1,0 +1,493 @@
+#nullable enable
+
+namespace LogisticsDesktop.GUI.Forms;
+
+partial class FrmOrderPackages
+{
+    private System.ComponentModel.IContainer? components = null;
+    private Label lblTitle = null!;
+    private Label lblOrder = null!;
+    private TabControl tabOrderContents = null!;
+    private TabPage tabPackages = null!;
+    private TabPage tabDetails = null!;
+    private DataGridView dgvPackages = null!;
+    private DataGridView dgvDetails = null!;
+    private Label lblPackageDescription = null!;
+    private TextBox txtPackageDescription = null!;
+    private Label lblPackageWeight = null!;
+    private NumericUpDown nudPackageWeight = null!;
+    private Label lblLength = null!;
+    private NumericUpDown nudLength = null!;
+    private Label lblWidth = null!;
+    private NumericUpDown nudWidth = null!;
+    private Label lblHeight = null!;
+    private NumericUpDown nudHeight = null!;
+    private CheckBox chkFragile = null!;
+    private Label lblDeclaredValue = null!;
+    private NumericUpDown nudDeclaredValue = null!;
+    private Label lblCategory = null!;
+    private TextBox txtCategory = null!;
+    private Label lblHandling = null!;
+    private TextBox txtHandling = null!;
+    private TextBox txtPackageId = null!;
+    private Button btnAddPackage = null!;
+    private Button btnUpdatePackage = null!;
+    private Button btnDeletePackage = null!;
+    private Button btnClearPackage = null!;
+    private Label lblProductName = null!;
+    private TextBox txtProductName = null!;
+    private Label lblQuantity = null!;
+    private NumericUpDown nudQuantity = null!;
+    private Label lblUnitPrice = null!;
+    private NumericUpDown nudUnitPrice = null!;
+    private Label lblLineTotal = null!;
+    private TextBox txtDetailId = null!;
+    private Button btnAddDetail = null!;
+    private Button btnUpdateDetail = null!;
+    private Button btnDeleteDetail = null!;
+    private Button btnClearDetail = null!;
+    private Button btnClose = null!;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            components?.Dispose();
+        }
+
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        lblTitle = new Label();
+        lblOrder = new Label();
+        tabOrderContents = new TabControl();
+        tabPackages = new TabPage();
+        dgvPackages = new DataGridView();
+        lblPackageDescription = new Label();
+        txtPackageDescription = new TextBox();
+        lblPackageWeight = new Label();
+        nudPackageWeight = new NumericUpDown();
+        lblLength = new Label();
+        nudLength = new NumericUpDown();
+        lblWidth = new Label();
+        nudWidth = new NumericUpDown();
+        lblHeight = new Label();
+        nudHeight = new NumericUpDown();
+        chkFragile = new CheckBox();
+        lblDeclaredValue = new Label();
+        nudDeclaredValue = new NumericUpDown();
+        lblCategory = new Label();
+        txtCategory = new TextBox();
+        lblHandling = new Label();
+        txtHandling = new TextBox();
+        txtPackageId = new TextBox();
+        btnAddPackage = new Button();
+        btnUpdatePackage = new Button();
+        btnDeletePackage = new Button();
+        btnClearPackage = new Button();
+        tabDetails = new TabPage();
+        dgvDetails = new DataGridView();
+        lblProductName = new Label();
+        txtProductName = new TextBox();
+        lblQuantity = new Label();
+        nudQuantity = new NumericUpDown();
+        lblUnitPrice = new Label();
+        nudUnitPrice = new NumericUpDown();
+        lblLineTotal = new Label();
+        txtDetailId = new TextBox();
+        btnAddDetail = new Button();
+        btnUpdateDetail = new Button();
+        btnDeleteDetail = new Button();
+        btnClearDetail = new Button();
+        btnClose = new Button();
+        tabOrderContents.SuspendLayout();
+        tabPackages.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvPackages).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudPackageWeight).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudLength).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudWidth).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudHeight).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudDeclaredValue).BeginInit();
+        tabDetails.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvDetails).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudQuantity).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)nudUnitPrice).BeginInit();
+        SuspendLayout();
+        //
+        // lblTitle
+        //
+        lblTitle.BackColor = Color.FromArgb(31, 58, 95);
+        lblTitle.Dock = DockStyle.Top;
+        lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.White;
+        lblTitle.Location = new Point(0, 0);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Padding = new Padding(24, 0, 0, 0);
+        lblTitle.Size = new Size(1018, 52);
+        lblTitle.TabIndex = 0;
+        lblTitle.Text = "KIỆN HÀNG VÀ HÀNG HÓA";
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // lblOrder
+        //
+        lblOrder.AutoEllipsis = true;
+        lblOrder.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblOrder.Location = new Point(20, 59);
+        lblOrder.Name = "lblOrder";
+        lblOrder.Size = new Size(974, 28);
+        lblOrder.TabIndex = 1;
+        lblOrder.Text = "Thông tin đơn hàng";
+        lblOrder.TextAlign = ContentAlignment.MiddleLeft;
+        //
+        // tabOrderContents
+        //
+        tabOrderContents.Controls.Add(tabPackages);
+        tabOrderContents.Controls.Add(tabDetails);
+        tabOrderContents.Location = new Point(20, 93);
+        tabOrderContents.Name = "tabOrderContents";
+        tabOrderContents.SelectedIndex = 0;
+        tabOrderContents.Size = new Size(978, 459);
+        tabOrderContents.TabIndex = 2;
+        //
+        // tabPackages
+        //
+        tabPackages.Controls.Add(dgvPackages);
+        tabPackages.Controls.Add(lblPackageDescription);
+        tabPackages.Controls.Add(txtPackageDescription);
+        tabPackages.Controls.Add(lblPackageWeight);
+        tabPackages.Controls.Add(nudPackageWeight);
+        tabPackages.Controls.Add(lblLength);
+        tabPackages.Controls.Add(nudLength);
+        tabPackages.Controls.Add(lblWidth);
+        tabPackages.Controls.Add(nudWidth);
+        tabPackages.Controls.Add(lblHeight);
+        tabPackages.Controls.Add(nudHeight);
+        tabPackages.Controls.Add(chkFragile);
+        tabPackages.Controls.Add(lblDeclaredValue);
+        tabPackages.Controls.Add(nudDeclaredValue);
+        tabPackages.Controls.Add(lblCategory);
+        tabPackages.Controls.Add(txtCategory);
+        tabPackages.Controls.Add(lblHandling);
+        tabPackages.Controls.Add(txtHandling);
+        tabPackages.Controls.Add(txtPackageId);
+        tabPackages.Controls.Add(btnAddPackage);
+        tabPackages.Controls.Add(btnUpdatePackage);
+        tabPackages.Controls.Add(btnDeletePackage);
+        tabPackages.Controls.Add(btnClearPackage);
+        tabPackages.Location = new Point(4, 29);
+        tabPackages.Name = "tabPackages";
+        tabPackages.Padding = new Padding(3);
+        tabPackages.Size = new Size(970, 426);
+        tabPackages.TabIndex = 0;
+        tabPackages.Text = "Kiện hàng";
+        tabPackages.UseVisualStyleBackColor = true;
+        //
+        // dgvPackages
+        //
+        dgvPackages.AllowUserToAddRows = false;
+        dgvPackages.AllowUserToDeleteRows = false;
+        dgvPackages.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        dgvPackages.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        dgvPackages.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvPackages.Location = new Point(8, 8);
+        dgvPackages.MultiSelect = false;
+        dgvPackages.Name = "dgvPackages";
+        dgvPackages.ReadOnly = true;
+        dgvPackages.RowHeadersVisible = false;
+        dgvPackages.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgvPackages.Size = new Size(950, 177);
+        dgvPackages.TabIndex = 0;
+        dgvPackages.CellClick += dgvPackages_CellClick;
+        //
+        // Package inputs
+        //
+        lblPackageDescription.AutoSize = true;
+        lblPackageDescription.Location = new Point(12, 202);
+        lblPackageDescription.Name = "lblPackageDescription";
+        lblPackageDescription.Size = new Size(68, 20);
+        lblPackageDescription.TabIndex = 1;
+        lblPackageDescription.Text = "Nội dung:";
+        txtPackageDescription.Location = new Point(92, 198);
+        txtPackageDescription.MaxLength = 250;
+        txtPackageDescription.Name = "txtPackageDescription";
+        txtPackageDescription.Size = new Size(280, 27);
+        txtPackageDescription.TabIndex = 1;
+        lblPackageWeight.AutoSize = true;
+        lblPackageWeight.Location = new Point(390, 202);
+        lblPackageWeight.Name = "lblPackageWeight";
+        lblPackageWeight.Size = new Size(56, 20);
+        lblPackageWeight.TabIndex = 3;
+        lblPackageWeight.Text = "Nặng kg:";
+        nudPackageWeight.DecimalPlaces = 3;
+        nudPackageWeight.Increment = 0.1m;
+        nudPackageWeight.Location = new Point(466, 198);
+        nudPackageWeight.Maximum = 100000m;
+        nudPackageWeight.Name = "nudPackageWeight";
+        nudPackageWeight.Size = new Size(120, 27);
+        nudPackageWeight.TabIndex = 2;
+        lblLength.AutoSize = true;
+        lblLength.Location = new Point(12, 242);
+        lblLength.Name = "lblLength";
+        lblLength.Size = new Size(63, 20);
+        lblLength.TabIndex = 5;
+        lblLength.Text = "Dài (cm):";
+        nudLength.DecimalPlaces = 2;
+        nudLength.Increment = 1m;
+        nudLength.Location = new Point(92, 238);
+        nudLength.Maximum = 1000m;
+        nudLength.Name = "nudLength";
+        nudLength.Size = new Size(100, 27);
+        nudLength.TabIndex = 3;
+        lblWidth.AutoSize = true;
+        lblWidth.Location = new Point(210, 242);
+        lblWidth.Name = "lblWidth";
+        lblWidth.Size = new Size(68, 20);
+        lblWidth.TabIndex = 7;
+        lblWidth.Text = "Rộng cm:";
+        nudWidth.DecimalPlaces = 2;
+        nudWidth.Increment = 1m;
+        nudWidth.Location = new Point(292, 238);
+        nudWidth.Maximum = 1000m;
+        nudWidth.Name = "nudWidth";
+        nudWidth.Size = new Size(100, 27);
+        nudWidth.TabIndex = 4;
+        lblHeight.AutoSize = true;
+        lblHeight.Location = new Point(410, 242);
+        lblHeight.Name = "lblHeight";
+        lblHeight.Size = new Size(59, 20);
+        lblHeight.TabIndex = 9;
+        lblHeight.Text = "Cao cm:";
+        nudHeight.DecimalPlaces = 2;
+        nudHeight.Increment = 1m;
+        nudHeight.Location = new Point(482, 238);
+        nudHeight.Maximum = 1000m;
+        nudHeight.Name = "nudHeight";
+        nudHeight.Size = new Size(100, 27);
+        nudHeight.TabIndex = 5;
+        chkFragile.AutoSize = true;
+        chkFragile.Location = new Point(606, 201);
+        chkFragile.Name = "chkFragile";
+        chkFragile.Size = new Size(83, 24);
+        chkFragile.TabIndex = 6;
+        chkFragile.Text = "Dễ vỡ";
+        chkFragile.UseVisualStyleBackColor = true;
+        lblDeclaredValue.AutoSize = true;
+        lblDeclaredValue.Location = new Point(700, 202);
+        lblDeclaredValue.Name = "lblDeclaredValue";
+        lblDeclaredValue.Size = new Size(78, 20);
+        lblDeclaredValue.TabIndex = 11;
+        lblDeclaredValue.Text = "Khai giá:";
+        nudDeclaredValue.Location = new Point(786, 198);
+        nudDeclaredValue.Maximum = 999999999999999m;
+        nudDeclaredValue.Name = "nudDeclaredValue";
+        nudDeclaredValue.Size = new Size(172, 27);
+        nudDeclaredValue.TabIndex = 7;
+        nudDeclaredValue.ThousandsSeparator = true;
+        lblCategory.AutoSize = true;
+        lblCategory.Location = new Point(606, 242);
+        lblCategory.Name = "lblCategory";
+        lblCategory.Size = new Size(69, 20);
+        lblCategory.TabIndex = 13;
+        lblCategory.Text = "Nhóm hàng:";
+        txtCategory.Location = new Point(700, 238);
+        txtCategory.MaxLength = 100;
+        txtCategory.Name = "txtCategory";
+        txtCategory.Size = new Size(258, 27);
+        txtCategory.TabIndex = 8;
+        txtCategory.Text = "Hàng hóa";
+        lblHandling.AutoSize = true;
+        lblHandling.Location = new Point(12, 282);
+        lblHandling.Name = "lblHandling";
+        lblHandling.Size = new Size(92, 20);
+        lblHandling.TabIndex = 15;
+        lblHandling.Text = "Lưu ý xử lý:";
+        txtHandling.Location = new Point(115, 278);
+        txtHandling.MaxLength = 500;
+        txtHandling.Name = "txtHandling";
+        txtHandling.Size = new Size(843, 27);
+        txtHandling.TabIndex = 9;
+        txtPackageId.Visible = false;
+        //
+        // Package buttons
+        //
+        btnAddPackage.Location = new Point(12, 330);
+        btnAddPackage.Name = "btnAddPackage";
+        btnAddPackage.Size = new Size(115, 38);
+        btnAddPackage.TabIndex = 10;
+        btnAddPackage.Text = "Thêm kiện";
+        btnAddPackage.UseVisualStyleBackColor = true;
+        btnAddPackage.Click += btnAddPackage_Click;
+        btnUpdatePackage.Location = new Point(137, 330);
+        btnUpdatePackage.Name = "btnUpdatePackage";
+        btnUpdatePackage.Size = new Size(115, 38);
+        btnUpdatePackage.TabIndex = 11;
+        btnUpdatePackage.Text = "Cập nhật";
+        btnUpdatePackage.UseVisualStyleBackColor = true;
+        btnUpdatePackage.Click += btnUpdatePackage_Click;
+        btnDeletePackage.Location = new Point(262, 330);
+        btnDeletePackage.Name = "btnDeletePackage";
+        btnDeletePackage.Size = new Size(115, 38);
+        btnDeletePackage.TabIndex = 12;
+        btnDeletePackage.Text = "Xóa kiện";
+        btnDeletePackage.UseVisualStyleBackColor = true;
+        btnDeletePackage.Click += btnDeletePackage_Click;
+        btnClearPackage.Location = new Point(387, 330);
+        btnClearPackage.Name = "btnClearPackage";
+        btnClearPackage.Size = new Size(115, 38);
+        btnClearPackage.TabIndex = 13;
+        btnClearPackage.Text = "Làm mới";
+        btnClearPackage.UseVisualStyleBackColor = true;
+        btnClearPackage.Click += btnClearPackage_Click;
+        //
+        // tabDetails
+        //
+        tabDetails.Controls.Add(dgvDetails);
+        tabDetails.Controls.Add(lblProductName);
+        tabDetails.Controls.Add(txtProductName);
+        tabDetails.Controls.Add(lblQuantity);
+        tabDetails.Controls.Add(nudQuantity);
+        tabDetails.Controls.Add(lblUnitPrice);
+        tabDetails.Controls.Add(nudUnitPrice);
+        tabDetails.Controls.Add(lblLineTotal);
+        tabDetails.Controls.Add(txtDetailId);
+        tabDetails.Controls.Add(btnAddDetail);
+        tabDetails.Controls.Add(btnUpdateDetail);
+        tabDetails.Controls.Add(btnDeleteDetail);
+        tabDetails.Controls.Add(btnClearDetail);
+        tabDetails.Location = new Point(4, 29);
+        tabDetails.Name = "tabDetails";
+        tabDetails.Padding = new Padding(3);
+        tabDetails.Size = new Size(970, 426);
+        tabDetails.TabIndex = 1;
+        tabDetails.Text = "Hàng hóa trong đơn";
+        tabDetails.UseVisualStyleBackColor = true;
+        dgvDetails.AllowUserToAddRows = false;
+        dgvDetails.AllowUserToDeleteRows = false;
+        dgvDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        dgvDetails.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvDetails.Location = new Point(8, 8);
+        dgvDetails.MultiSelect = false;
+        dgvDetails.Name = "dgvDetails";
+        dgvDetails.ReadOnly = true;
+        dgvDetails.RowHeadersVisible = false;
+        dgvDetails.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        dgvDetails.Size = new Size(950, 235);
+        dgvDetails.TabIndex = 0;
+        dgvDetails.CellClick += dgvDetails_CellClick;
+        lblProductName.AutoSize = true;
+        lblProductName.Location = new Point(12, 262);
+        lblProductName.Name = "lblProductName";
+        lblProductName.Size = new Size(69, 20);
+        lblProductName.TabIndex = 1;
+        lblProductName.Text = "Hàng hóa:";
+        txtProductName.Location = new Point(92, 258);
+        txtProductName.MaxLength = 150;
+        txtProductName.Name = "txtProductName";
+        txtProductName.Size = new Size(300, 27);
+        txtProductName.TabIndex = 1;
+        lblQuantity.AutoSize = true;
+        lblQuantity.Location = new Point(410, 262);
+        lblQuantity.Name = "lblQuantity";
+        lblQuantity.Size = new Size(65, 20);
+        lblQuantity.TabIndex = 3;
+        lblQuantity.Text = "Số lượng:";
+        nudQuantity.Location = new Point(482, 258);
+        nudQuantity.Maximum = 100000m;
+        nudQuantity.Name = "nudQuantity";
+        nudQuantity.Size = new Size(100, 27);
+        nudQuantity.TabIndex = 2;
+        lblUnitPrice.AutoSize = true;
+        lblUnitPrice.Location = new Point(606, 262);
+        lblUnitPrice.Name = "lblUnitPrice";
+        lblUnitPrice.Size = new Size(61, 20);
+        lblUnitPrice.TabIndex = 5;
+        lblUnitPrice.Text = "Đơn giá:";
+        nudUnitPrice.Location = new Point(676, 258);
+        nudUnitPrice.Maximum = 999999999999999m;
+        nudUnitPrice.Name = "nudUnitPrice";
+        nudUnitPrice.Size = new Size(180, 27);
+        nudUnitPrice.TabIndex = 3;
+        nudUnitPrice.ThousandsSeparator = true;
+        nudUnitPrice.ValueChanged += nudLineTotal_ValueChanged;
+        nudQuantity.ValueChanged += nudLineTotal_ValueChanged;
+        lblLineTotal.AutoSize = true;
+        lblLineTotal.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblLineTotal.Location = new Point(12, 302);
+        lblLineTotal.Name = "lblLineTotal";
+        lblLineTotal.Size = new Size(138, 20);
+        lblLineTotal.TabIndex = 7;
+        lblLineTotal.Text = "Thành tiền: 0 VNĐ";
+        txtDetailId.Visible = false;
+        btnAddDetail.Location = new Point(12, 344);
+        btnAddDetail.Name = "btnAddDetail";
+        btnAddDetail.Size = new Size(115, 38);
+        btnAddDetail.TabIndex = 4;
+        btnAddDetail.Text = "Thêm hàng";
+        btnAddDetail.UseVisualStyleBackColor = true;
+        btnAddDetail.Click += btnAddDetail_Click;
+        btnUpdateDetail.Location = new Point(137, 344);
+        btnUpdateDetail.Name = "btnUpdateDetail";
+        btnUpdateDetail.Size = new Size(115, 38);
+        btnUpdateDetail.TabIndex = 5;
+        btnUpdateDetail.Text = "Cập nhật";
+        btnUpdateDetail.UseVisualStyleBackColor = true;
+        btnUpdateDetail.Click += btnUpdateDetail_Click;
+        btnDeleteDetail.Location = new Point(262, 344);
+        btnDeleteDetail.Name = "btnDeleteDetail";
+        btnDeleteDetail.Size = new Size(115, 38);
+        btnDeleteDetail.TabIndex = 6;
+        btnDeleteDetail.Text = "Xóa hàng";
+        btnDeleteDetail.UseVisualStyleBackColor = true;
+        btnDeleteDetail.Click += btnDeleteDetail_Click;
+        btnClearDetail.Location = new Point(387, 344);
+        btnClearDetail.Name = "btnClearDetail";
+        btnClearDetail.Size = new Size(115, 38);
+        btnClearDetail.TabIndex = 7;
+        btnClearDetail.Text = "Làm mới";
+        btnClearDetail.UseVisualStyleBackColor = true;
+        btnClearDetail.Click += btnClearDetail_Click;
+        //
+        // btnClose
+        //
+        btnClose.Location = new Point(868, 563);
+        btnClose.Name = "btnClose";
+        btnClose.Size = new Size(130, 38);
+        btnClose.TabIndex = 3;
+        btnClose.Text = "Hoàn tất";
+        btnClose.UseVisualStyleBackColor = true;
+        btnClose.Click += btnClose_Click;
+        //
+        // FrmOrderPackages
+        //
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.White;
+        ClientSize = new Size(1018, 616);
+        Controls.Add(btnClose);
+        Controls.Add(tabOrderContents);
+        Controls.Add(lblOrder);
+        Controls.Add(lblTitle);
+        MinimumSize = new Size(950, 650);
+        Name = "FrmOrderPackages";
+        StartPosition = FormStartPosition.CenterParent;
+        Text = "Kiện hàng và hàng hóa";
+        tabOrderContents.ResumeLayout(false);
+        tabPackages.ResumeLayout(false);
+        tabPackages.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvPackages).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudPackageWeight).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudLength).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudWidth).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudHeight).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudDeclaredValue).EndInit();
+        tabDetails.ResumeLayout(false);
+        tabDetails.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvDetails).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudQuantity).EndInit();
+        ((System.ComponentModel.ISupportInitialize)nudUnitPrice).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
+    }
+}

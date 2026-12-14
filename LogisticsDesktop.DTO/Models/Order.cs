@@ -37,6 +37,12 @@ public class Order
 
     public decimal ShippingFee { get; set; }
 
+    public ShippingServiceType ServiceType { get; set; } = ShippingServiceType.Standard;
+
+    public List<Package> Packages { get; set; } = [];
+
+    public List<OrderDetail> Details { get; set; } = [];
+
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
 
     /// <summary>Trạng thái thanh toán phí vận chuyển gần nhất của đơn hàng.</summary>
