@@ -194,11 +194,11 @@ public partial class FrmLogisticsReports : Form
         cboReportType.ValueMember = nameof(ReportOption.Value);
         cboReportType.DataSource = new[]
         {
-            new ReportOption(ReportKind.CustomerActivity, "Hoạt động khách hàng"),
-            new ReportOption(ReportKind.DriverWorkload, "Khối lượng công việc tài xế"),
-            new ReportOption(ReportKind.OrderStatus, "Thống kê trạng thái đơn"),
-            new ReportOption(ReportKind.OrderHistory, "Lịch sử trạng thái đơn"),
-            new ReportOption(ReportKind.UnpaidShipping, "Phí vận chuyển chưa thu")
+            new ReportOption(ReportKind.CustomerActivity, "Đơn hàng theo khách hàng"),
+            new ReportOption(ReportKind.DriverWorkload, "Khối lượng công việc theo tài xế"),
+            new ReportOption(ReportKind.OrderStatus, "Đơn hàng theo trạng thái"),
+            new ReportOption(ReportKind.OrderHistory, "Lịch sử thay đổi trạng thái đơn"),
+            new ReportOption(ReportKind.UnpaidShipping, "Đơn hàng còn phí vận chuyển chưa thu")
         };
     }
 
