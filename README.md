@@ -67,6 +67,12 @@ WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm packag
 
 Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
 
+## Báo cáo nghiệp vụ
+
+Mục **Báo cáo hoạt động** tổng hợp hoạt động khách hàng, khối lượng công việc tài xế, trạng thái đơn hàng, lịch sử đổi trạng thái và phí vận chuyển chưa thu. Các báo cáo nhận khoảng ngày; báo cáo khách hàng, tài xế, lịch sử và phí chưa thu hỗ trợ thêm từ khóa. Có thể xuất kết quả đang xem thành CSV mã hóa UTF-8.
+
+Mỗi báo cáo đi qua `IReportService` trong BLL và `IReportRepository` trong DAL. `ReportRepository` dùng ADO.NET với tham số cho bộ lọc ngày và từ khóa; DTO báo cáo chỉ mang dữ liệu từ DAL lên GUI. `ServiceFactory` tập trung khởi tạo các triển khai, còn Form nhận interface qua constructor. Cách này áp dụng abstraction, polymorphism và Repository/Factory phù hợp với kiến trúc ba lớp, đồng thời giữ SQL Server/ADO.NET theo yêu cầu đồ án. Lịch sử trạng thái được lưu theo UTC nên bộ lọc và thời điểm hiển thị được đổi theo múi giờ của máy.
+
 ## Phân công nhóm
 
 - **Nhóm trưởng**: BLL, DTO và tích hợp hệ thống.

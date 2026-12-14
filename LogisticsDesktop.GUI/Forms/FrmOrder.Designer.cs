@@ -8,7 +8,9 @@ partial class FrmOrder
     private Label lblTitle = null!;
     private GroupBox grpThongTin = null!;
     private ComboBox cboKhachHang = null!;
+    private ComboBox cboTaiXe = null!;
     private Label lblKhachHang = null!;
+    private Label lblTaiXe = null!;
     private Label lblSDT = null!;
     private TextBox txtNguoiNhan = null!;
     private Label lblNguoiNhan = null!;
@@ -53,6 +55,8 @@ partial class FrmOrder
         cboKhachHang = new ComboBox();
         lblNguoiNhan = new Label();
         txtNguoiNhan = new TextBox();
+        lblTaiXe = new Label();
+        cboTaiXe = new ComboBox();
         lblSDT = new Label();
         txtSDT = new TextBox();
         lblTrangThai = new Label();
@@ -81,6 +85,7 @@ partial class FrmOrder
         colPhiVanChuyen = new DataGridViewTextBoxColumn();
         colTrangThai = new DataGridViewTextBoxColumn();
         colTrangThaiThanhToan = new DataGridViewTextBoxColumn();
+        colTaiXe = new DataGridViewTextBoxColumn();
         grpThongTin.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)nudPhiVanChuyen).BeginInit();
         ((System.ComponentModel.ISupportInitialize)nudTrongLuong).BeginInit();
@@ -111,6 +116,8 @@ partial class FrmOrder
         grpThongTin.Controls.Add(txtMaVanDon);
         grpThongTin.Controls.Add(lblKhachHang);
         grpThongTin.Controls.Add(cboKhachHang);
+        grpThongTin.Controls.Add(lblTaiXe);
+        grpThongTin.Controls.Add(cboTaiXe);
         grpThongTin.Controls.Add(lblNguoiNhan);
         grpThongTin.Controls.Add(txtNguoiNhan);
         grpThongTin.Controls.Add(lblSDT);
@@ -136,7 +143,7 @@ partial class FrmOrder
         grpThongTin.Margin = new Padding(6);
         grpThongTin.Name = "grpThongTin";
         grpThongTin.Padding = new Padding(6);
-        grpThongTin.Size = new Size(1080, 360);
+        grpThongTin.Size = new Size(1080, 400);
         grpThongTin.TabIndex = 1;
         grpThongTin.TabStop = false;
         grpThongTin.Text = "Thông tin đơn hàng";
@@ -205,6 +212,26 @@ partial class FrmOrder
         cboKhachHang.Name = "cboKhachHang";
         cboKhachHang.Size = new Size(360, 28);
         cboKhachHang.TabIndex = 1;
+        //
+        // lblTaiXe
+        //
+        lblTaiXe.AutoSize = true;
+        lblTaiXe.Font = new Font("Segoe UI", 9F);
+        lblTaiXe.Location = new Point(540, 243);
+        lblTaiXe.Name = "lblTaiXe";
+        lblTaiXe.Size = new Size(58, 20);
+        lblTaiXe.TabIndex = 22;
+        lblTaiXe.Text = "Tài xế:";
+        //
+        // cboTaiXe
+        //
+        cboTaiXe.DropDownStyle = ComboBoxStyle.DropDownList;
+        cboTaiXe.FormattingEnabled = true;
+        cboTaiXe.Location = new Point(650, 239);
+        cboTaiXe.Name = "cboTaiXe";
+        cboTaiXe.Size = new Size(409, 28);
+        cboTaiXe.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        cboTaiXe.TabIndex = 23;
         // 
         // lblNguoiNhan
         // 
@@ -320,7 +347,7 @@ partial class FrmOrder
         btnThem.FlatStyle = FlatStyle.Flat;
         btnThem.Font = new Font("Segoe UI", 9F);
         btnThem.ForeColor = Color.White;
-        btnThem.Location = new Point(24, 248);
+        btnThem.Location = new Point(24, 282);
         btnThem.Margin = new Padding(6);
         btnThem.Name = "btnThem";
         btnThem.Size = new Size(94, 36);
@@ -335,7 +362,7 @@ partial class FrmOrder
         btnSua.FlatStyle = FlatStyle.Flat;
         btnSua.Font = new Font("Segoe UI", 9F);
         btnSua.ForeColor = Color.White;
-        btnSua.Location = new Point(128, 248);
+        btnSua.Location = new Point(128, 282);
         btnSua.Margin = new Padding(6);
         btnSua.Name = "btnSua";
         btnSua.Size = new Size(94, 36);
@@ -350,7 +377,7 @@ partial class FrmOrder
         btnXoa.FlatStyle = FlatStyle.Flat;
         btnXoa.Font = new Font("Segoe UI", 9F);
         btnXoa.ForeColor = Color.White;
-        btnXoa.Location = new Point(232, 248);
+        btnXoa.Location = new Point(232, 282);
         btnXoa.Margin = new Padding(6);
         btnXoa.Name = "btnXoa";
         btnXoa.Size = new Size(94, 36);
@@ -362,7 +389,7 @@ partial class FrmOrder
         // txtTimKiem
         // 
         txtTimKiem.Font = new Font("Segoe UI", 9F);
-        txtTimKiem.Location = new System.Drawing.Point(470, 252);
+        txtTimKiem.Location = new System.Drawing.Point(470, 286);
         txtTimKiem.Margin = new Padding(6);
         txtTimKiem.MaxLength = 100;
         txtTimKiem.Name = "txtTimKiem";
@@ -374,7 +401,7 @@ partial class FrmOrder
         // btnTimKiem
         // 
         btnTimKiem.Font = new Font("Segoe UI", 9F);
-        btnTimKiem.Location = new System.Drawing.Point(934, 244);
+        btnTimKiem.Location = new System.Drawing.Point(934, 278);
         btnTimKiem.Margin = new Padding(6);
         btnTimKiem.Name = "btnTimKiem";
         btnTimKiem.Size = new Size(125, 36);
@@ -387,7 +414,7 @@ partial class FrmOrder
         // btnLamMoi
         // 
         btnLamMoi.Font = new Font("Segoe UI", 9F);
-        btnLamMoi.Location = new Point(336, 248);
+        btnLamMoi.Location = new Point(336, 282);
         btnLamMoi.Margin = new Padding(6);
         btnLamMoi.Name = "btnLamMoi";
         btnLamMoi.Size = new Size(94, 36);
@@ -399,7 +426,7 @@ partial class FrmOrder
         // btnXemLichSu
         //
         btnXemLichSu.Font = new Font("Segoe UI", 9F);
-        btnXemLichSu.Location = new Point(24, 288);
+        btnXemLichSu.Location = new Point(24, 322);
         btnXemLichSu.Margin = new Padding(6);
         btnXemLichSu.Name = "btnXemLichSu";
         btnXemLichSu.Size = new Size(160, 30);
@@ -412,7 +439,7 @@ partial class FrmOrder
         //
         lblGhiChuTrangThai.AutoSize = true;
         lblGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
-        lblGhiChuTrangThai.Location = new Point(210, 294);
+        lblGhiChuTrangThai.Location = new Point(210, 328);
         lblGhiChuTrangThai.Name = "lblGhiChuTrangThai";
         lblGhiChuTrangThai.Size = new Size(148, 15);
         lblGhiChuTrangThai.TabIndex = 19;
@@ -422,7 +449,7 @@ partial class FrmOrder
         //
         txtGhiChuTrangThai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
-        txtGhiChuTrangThai.Location = new Point(370, 290);
+        txtGhiChuTrangThai.Location = new Point(370, 324);
         txtGhiChuTrangThai.MaxLength = 500;
         txtGhiChuTrangThai.Name = "txtGhiChuTrangThai";
         txtGhiChuTrangThai.PlaceholderText = "Ghi chú lưu cùng lịch sử khi đổi trạng thái";
@@ -435,7 +462,7 @@ partial class FrmOrder
         btnThanhToanMomo.FlatStyle = FlatStyle.Flat;
         btnThanhToanMomo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         btnThanhToanMomo.ForeColor = Color.White;
-        btnThanhToanMomo.Location = new Point(24, 320);
+        btnThanhToanMomo.Location = new Point(24, 358);
         btnThanhToanMomo.Name = "btnThanhToanMomo";
         btnThanhToanMomo.Size = new Size(190, 30);
         btnThanhToanMomo.TabIndex = 21;
@@ -451,8 +478,8 @@ partial class FrmOrder
         dgvDonHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvDonHang.BackgroundColor = Color.White;
         dgvDonHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colPhiVanChuyen, colTrangThai, colTrangThaiThanhToan });
-        dgvDonHang.Location = new Point(20, 460);
+        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colTaiXe, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colPhiVanChuyen, colTrangThai, colTrangThaiThanhToan });
+        dgvDonHang.Location = new Point(20, 500);
         dgvDonHang.Margin = new Padding(6);
         dgvDonHang.MultiSelect = false;
         dgvDonHang.Name = "dgvDonHang";
@@ -460,7 +487,7 @@ partial class FrmOrder
         dgvDonHang.RowHeadersVisible = false;
         dgvDonHang.RowHeadersWidth = 82;
         dgvDonHang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvDonHang.Size = new Size(1080, 220);
+        dgvDonHang.Size = new Size(1080, 180);
         dgvDonHang.TabIndex = 2;
         dgvDonHang.CellClick += dgvDonHang_CellClick;
         dgvDonHang.CellFormatting += dgvDonHang_CellFormatting;
@@ -482,6 +509,14 @@ partial class FrmOrder
         colKhachHang.MinimumWidth = 10;
         colKhachHang.Name = "colKhachHang";
         colKhachHang.ReadOnly = true;
+        //
+        // colTaiXe
+        //
+        colTaiXe.DataPropertyName = "DriverName";
+        colTaiXe.HeaderText = "Tài xế";
+        colTaiXe.MinimumWidth = 10;
+        colTaiXe.Name = "colTaiXe";
+        colTaiXe.ReadOnly = true;
         // 
         // colNguoiNhan
         // 
@@ -550,7 +585,7 @@ partial class FrmOrder
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1120, 700);
+        ClientSize = new Size(1120, 720);
         Controls.Add(dgvDonHang);
         Controls.Add(grpThongTin);
         Controls.Add(lblTitle);
@@ -580,4 +615,5 @@ partial class FrmOrder
     private DataGridViewTextBoxColumn colPhiVanChuyen = null!;
     private DataGridViewTextBoxColumn colTrangThai = null!;
     private DataGridViewTextBoxColumn colTrangThaiThanhToan = null!;
+    private DataGridViewTextBoxColumn colTaiXe = null!;
 }

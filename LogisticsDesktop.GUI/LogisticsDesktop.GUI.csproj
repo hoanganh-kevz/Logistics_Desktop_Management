@@ -87,5 +87,14 @@
     <EmbeddedResource Update="Forms\FrmPaymentReport.resx">
       <DependentUpon>FrmPaymentReport.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Update="Forms\FrmLogisticsReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmLogisticsReports.Designer.cs">
+      <DependentUpon>FrmLogisticsReports.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmLogisticsReports.resx">
+      <DependentUpon>FrmLogisticsReports.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 </Project>

@@ -10,29 +10,42 @@ public partial class FrmOrder : Form
     private readonly ICustomerService _customerService;
     private readonly IOrderService _orderService;
     private readonly IPaymentService _paymentService;
+    private readonly IDriverService _driverService;
 
     public FrmOrder()
-        : this(ServiceFactory.CreateServices())
+        : this(ServiceFactory.CreateServices(), ServiceFactory.CreateDriverService())
     {
     }
 
     private FrmOrder(
-        (ICustomerService CustomerService, IOrderService OrderService, IPaymentService PaymentService) services)
-        : this(services.CustomerService, services.OrderService, services.PaymentService)
+        (ICustomerService CustomerService, IOrderService OrderService, IPaymentService PaymentService) services,
+        IDriverService driverService)
+        : this(services.CustomerService, services.OrderService, services.PaymentService, driverService)
     {
     }
 
     public FrmOrder(ICustomerService customerService, IOrderService orderService)
-        : this(customerService, orderService, ServiceFactory.CreateServices().PaymentService)
+        : this(customerService, orderService, ServiceFactory.CreateServices().PaymentService,
+            ServiceFactory.CreateDriverService())
     {
     }
 
     public FrmOrder(ICustomerService customerService, IOrderService orderService, IPaymentService paymentService)
+        : this(customerService, orderService, paymentService, ServiceFactory.CreateDriverService())
+    {
+    }
+
+    public FrmOrder(
+        ICustomerService customerService,
+        IOrderService orderService,
+        IPaymentService paymentService,
+        IDriverService driverService)
     {
         InitializeComponent();
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
         _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
+        _driverService = driverService ?? throw new ArgumentNullException(nameof(driverService));
         if (!IsDesignTime)
         {
             ConfigureGrid();
@@ -68,7 +81,7 @@ public partial class FrmOrder : Form
         }
 
         var order = BuildOrder(customer);
-        if (ShowValidationErrors(_orderService.Validate(order)))
+        if (ShowValidationErrors(_orderService.ValidateForCreate(order)))
         {
             return;
         }
@@ -78,7 +91,7 @@ public partial class FrmOrder : Form
             var orderId = _orderService.Add(order);
             LoadOrders();
             ClearInput();
-            MessageBox.Show($"Đã thêm đơn hàng mã {orderId}.", "Thành công",
+            MessageBox.Show($"Đã thêm đơn hàng {order.OrderCode} (ID: {orderId}).", "Thành công",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         });
     }
@@ -150,6 +163,7 @@ public partial class FrmOrder : Form
         RunSafely(() =>
         {
             LoadCustomers();
+            LoadDrivers();
             LoadOrders();
             ClearInput();
             dgvDonHang.ClearSelection();
@@ -237,6 +251,7 @@ public partial class FrmOrder : Form
             : nudTrongLuong.Minimum;
         nudPhiVanChuyen.Value = Math.Clamp(order.ShippingFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
         cboTrangThai.SelectedValue = order.Status;
+        LoadDrivers(order.DriverId);
     }
 
     private void dgvDonHang_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
@@ -263,6 +278,8 @@ public partial class FrmOrder : Form
         {
             CustomerId = customer.Id,
             CustomerName = customer.FullName,
+            DriverId = cboTaiXe.SelectedValue is int driverId && driverId > 0 ? driverId : null,
+            DriverName = cboTaiXe.SelectedItem is DriverChoice driverChoice ? driverChoice.Label : string.Empty,
             OrderDate = DateTime.Now,
             PickupAddress = customer.Address,
             DeliveryAddress = txtDiaChiGiao.Text.Trim(),
@@ -308,6 +325,29 @@ public partial class FrmOrder : Form
         cboTrangThai.SelectedValue = OrderStatus.Pending;
     }
 
+    private void LoadDrivers(int? selectedDriverId = null)
+    {
+        var choices = new List<DriverChoice> { new(null, "Chưa phân công") };
+        choices.AddRange(_driverService.GetAll()
+            .Where(driver => driver.IsActive || driver.Id == selectedDriverId)
+            .Select(driver => new DriverChoice(driver.Id, driver.IsActive
+                ? driver.FullName
+                : $"{driver.FullName} (ngừng hoạt động)")));
+
+        cboTaiXe.DataSource = null;
+        cboTaiXe.DisplayMember = nameof(DriverChoice.Label);
+        cboTaiXe.ValueMember = nameof(DriverChoice.Id);
+        cboTaiXe.DataSource = choices;
+        if (selectedDriverId.HasValue)
+        {
+            cboTaiXe.SelectedValue = selectedDriverId.Value;
+        }
+        else
+        {
+            cboTaiXe.SelectedIndex = 0;
+        }
+    }
+
     private void LoadOrders() => BindOrders(_orderService.GetAll());
 
     private void BindOrders(IReadOnlyList<Order> orders)
@@ -319,6 +359,7 @@ public partial class FrmOrder : Form
     private void ClearInput()
     {
         cboKhachHang.SelectedIndex = -1;
+        LoadDrivers();
         txtNguoiNhan.Clear();
         txtSDT.Clear();
         txtDiaChiGiao.Clear();
@@ -370,4 +411,6 @@ public partial class FrmOrder : Form
     }
 
     private sealed record StatusChoice(OrderStatus Value, string Label);
+
+    private sealed record DriverChoice(int? Id, string Label);
 }

@@ -9,12 +9,14 @@ namespace LogisticsDesktop.DAL.Repositories;
 public sealed class OrderRepository : IOrderRepository
 {
     private const string SelectColumns = """
-        SELECT o.OrderID, o.OrderCode, o.CustomerID, c.CustomerName, o.OrderDate,
+        SELECT o.OrderID, o.OrderCode, o.CustomerID, c.CustomerName,
+               o.DriverID, d.FullName AS DriverName, o.OrderDate,
                o.PickupAddress, o.DeliveryAddress, o.RecipientName, o.RecipientPhone,
                o.WeightKg, o.ShippingFee, o.Status,
                COALESCE(latestPayment.PaymentStatus, N'Unpaid') AS PaymentStatus
         FROM dbo.Orders AS o
         INNER JOIN dbo.Customers AS c ON c.CustomerID = o.CustomerID
+        LEFT JOIN dbo.Drivers AS d ON d.DriverID = o.DriverID
         OUTER APPLY
         (
             SELECT TOP (1) p.PaymentStatus
@@ -69,6 +71,7 @@ public sealed class OrderRepository : IOrderRepository
             WHERE o.OrderCode LIKE @Keyword OR c.CustomerName LIKE @Keyword
                 OR o.RecipientName LIKE @Keyword OR o.RecipientPhone LIKE @Keyword
                 OR o.DeliveryAddress LIKE @Keyword OR o.Status LIKE @Keyword
+                OR d.FullName LIKE @Keyword
             """;
         var orders = new List<Order>();
         using var connection = _connectionFactory.CreateConnection();
@@ -113,11 +116,11 @@ public sealed class OrderRepository : IOrderRepository
     {
         const string sql = """
             INSERT INTO dbo.Orders
-                (OrderCode, CustomerID, OrderDate, PickupAddress, DeliveryAddress,
+                (OrderCode, CustomerID, DriverID, OrderDate, PickupAddress, DeliveryAddress,
                  RecipientName, RecipientPhone, WeightKg, ShippingFee, Status)
             OUTPUT INSERTED.OrderID
             VALUES
-                (@OrderCode, @CustomerID, @OrderDate, @PickupAddress, @DeliveryAddress,
+                (@OrderCode, @CustomerID, @DriverID, @OrderDate, @PickupAddress, @DeliveryAddress,
                  @RecipientName, @RecipientPhone, @WeightKg, @ShippingFee, @Status);
             """;
 
@@ -144,7 +147,8 @@ public sealed class OrderRepository : IOrderRepository
     {
         const string sql = """
             UPDATE dbo.Orders
-            SET CustomerID = @CustomerID, OrderDate = @OrderDate, PickupAddress = @PickupAddress,
+            SET CustomerID = @CustomerID, DriverID = @DriverID,
+                OrderDate = @OrderDate, PickupAddress = @PickupAddress,
                 DeliveryAddress = @DeliveryAddress, RecipientName = @RecipientName,
                 RecipientPhone = @RecipientPhone, WeightKg = @WeightKg,
                 ShippingFee = @ShippingFee, Status = @Status
@@ -335,6 +339,9 @@ public sealed class OrderRepository : IOrderRepository
     {
         command.Parameters.Add("@OrderCode", SqlDbType.NVarChar, 50).Value = order.OrderCode;
         command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = order.CustomerId;
+        command.Parameters.Add("@DriverID", SqlDbType.Int).Value = order.DriverId.HasValue
+            ? order.DriverId.Value
+            : DBNull.Value;
         command.Parameters.Add("@OrderDate", SqlDbType.DateTime2).Value = order.OrderDate;
         command.Parameters.Add("@PickupAddress", SqlDbType.NVarChar, 255).Value = order.PickupAddress.Trim();
         command.Parameters.Add("@DeliveryAddress", SqlDbType.NVarChar, 255).Value = order.DeliveryAddress.Trim();
@@ -365,6 +372,12 @@ public sealed class OrderRepository : IOrderRepository
             OrderCode = reader.GetString(reader.GetOrdinal("OrderCode")),
             CustomerId = reader.GetInt32(reader.GetOrdinal("CustomerID")),
             CustomerName = reader.GetString(reader.GetOrdinal("CustomerName")),
+            DriverId = reader.IsDBNull(reader.GetOrdinal("DriverID"))
+                ? null
+                : reader.GetInt32(reader.GetOrdinal("DriverID")),
+            DriverName = reader.IsDBNull(reader.GetOrdinal("DriverName"))
+                ? string.Empty
+                : reader.GetString(reader.GetOrdinal("DriverName")),
             OrderDate = reader.GetDateTime(reader.GetOrdinal("OrderDate")),
             PickupAddress = reader.GetString(reader.GetOrdinal("PickupAddress")),
             DeliveryAddress = reader.GetString(reader.GetOrdinal("DeliveryAddress")),

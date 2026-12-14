@@ -16,6 +16,7 @@ partial class FrmMain
     private Button btnCustomer = null!;
     private Button btnOrder = null!;
     private Button btnPaymentReport = null!;
+    private Button btnReports = null!;
     private Button btnExit = null!;
 
     protected override void Dispose(bool disposing)
@@ -35,6 +36,7 @@ partial class FrmMain
         lblAppTitle = new Label();
         panelSidebar = new Panel();
         btnDriver = new Button();
+        btnReports = new Button();
         btnPaymentReport = new Button();
         btnExit = new Button();
         btnOrder = new Button();
@@ -87,6 +89,7 @@ partial class FrmMain
         //
         panelSidebar.BackColor = Color.FromArgb(239, 243, 248);
         panelSidebar.Controls.Add(btnPaymentReport);
+        panelSidebar.Controls.Add(btnReports);
         panelSidebar.Controls.Add(btnDriver);
         panelSidebar.Controls.Add(btnExit);
         panelSidebar.Controls.Add(btnOrder);
@@ -127,6 +130,19 @@ partial class FrmMain
         btnPaymentReport.TextAlign = ContentAlignment.MiddleLeft;
         btnPaymentReport.UseVisualStyleBackColor = true;
         btnPaymentReport.Click += btnPaymentReport_Click;
+        //
+        // btnReports
+        //
+        btnReports.Dock = DockStyle.Top;
+        btnReports.Font = new Font("Segoe UI", 10F);
+        btnReports.Name = "btnReports";
+        btnReports.Padding = new Padding(5, 0, 0, 0);
+        btnReports.Size = new Size(250, 64);
+        btnReports.TabIndex = 7;
+        btnReports.Text = "Báo cáo hoạt động";
+        btnReports.TextAlign = ContentAlignment.MiddleLeft;
+        btnReports.UseVisualStyleBackColor = true;
+        btnReports.Click += btnReports_Click;
         //
         // btnExit
         //

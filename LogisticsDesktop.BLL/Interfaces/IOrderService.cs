@@ -7,6 +7,8 @@ public interface IOrderService
 {
     IReadOnlyList<string> Validate(Order? order);
 
+    IReadOnlyList<string> ValidateForCreate(Order? order);
+
     IReadOnlyList<Order> GetAll();
 
     IReadOnlyList<Order> Search(string keyword);

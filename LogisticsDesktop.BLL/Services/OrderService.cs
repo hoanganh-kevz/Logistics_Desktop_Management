@@ -102,6 +102,12 @@ public sealed class OrderService : IOrderService
 
     // Kiểm tra dữ liệu đơn hàng và trả về danh sách lỗi nếu dữ liệu chưa hợp lệ.
     public IReadOnlyList<string> Validate(Order? order)
+        => Validate(order, requireOrderCode: true);
+
+    public IReadOnlyList<string> ValidateForCreate(Order? order)
+        => Validate(order, requireOrderCode: false);
+
+    private static IReadOnlyList<string> Validate(Order? order, bool requireOrderCode)
     {
         var errors = new List<string>();
 
@@ -112,11 +118,11 @@ public sealed class OrderService : IOrderService
         }
 
         var orderCode = order.OrderCode?.Trim();
-        if (string.IsNullOrWhiteSpace(orderCode))
+        if (requireOrderCode && string.IsNullOrWhiteSpace(orderCode))
         {
             errors.Add("Mã đơn hàng là bắt buộc.");
         }
-        else if (orderCode.Length > MaxOrderCodeLength)
+        else if (!string.IsNullOrWhiteSpace(orderCode) && orderCode.Length > MaxOrderCodeLength)
         {
             errors.Add($"Mã đơn hàng không được vượt quá {MaxOrderCodeLength} ký tự.");
         }

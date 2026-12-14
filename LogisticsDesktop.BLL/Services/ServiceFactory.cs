@@ -25,4 +25,11 @@ public static class ServiceFactory
         var driverRepository = new DriverRepository(connectionFactory);
         return new DriverService(driverRepository);
     }
+
+    public static IReportService CreateReportService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var reportRepository = new ReportRepository(connectionFactory);
+        return new ReportService(reportRepository);
+    }
 }
