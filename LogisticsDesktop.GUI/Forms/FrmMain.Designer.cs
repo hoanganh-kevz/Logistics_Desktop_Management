@@ -18,6 +18,7 @@ partial class FrmMain
     private Button btnOrder = null!;
     private Button btnPaymentReport = null!;
     private Button btnReports = null!;
+    private Button btnAccounts = null!;
     private Button btnExit = null!;
 
     protected override void Dispose(bool disposing)
@@ -39,6 +40,7 @@ partial class FrmMain
         btnDriver = new Button();
         btnReports = new Button();
         btnPaymentReport = new Button();
+        btnAccounts = new Button();
         btnExit = new Button();
         btnOrder = new Button();
         btnCustomer = new Button();
@@ -92,6 +94,7 @@ partial class FrmMain
         //
         panelSidebar.BackColor = Color.FromArgb(239, 243, 248);
         panelSidebar.Controls.Add(btnPaymentReport);
+        panelSidebar.Controls.Add(btnAccounts);
         panelSidebar.Controls.Add(btnReports);
         panelSidebar.Controls.Add(btnDriver);
         panelSidebar.Controls.Add(btnExit);
@@ -133,6 +136,22 @@ partial class FrmMain
         btnPaymentReport.TextAlign = ContentAlignment.MiddleLeft;
         btnPaymentReport.UseVisualStyleBackColor = true;
         btnPaymentReport.Click += btnPaymentReport_Click;
+        //
+        // btnAccounts
+        //
+        btnAccounts.BackColor = Color.White;
+        btnAccounts.Dock = DockStyle.Top;
+        btnAccounts.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
+        btnAccounts.FlatStyle = FlatStyle.Flat;
+        btnAccounts.Font = new Font("Segoe UI", 10F);
+        btnAccounts.Name = "btnAccounts";
+        btnAccounts.Padding = new Padding(5, 0, 0, 0);
+        btnAccounts.Size = new Size(250, 64);
+        btnAccounts.TabIndex = 8;
+        btnAccounts.Text = "Quản lý tài khoản";
+        btnAccounts.TextAlign = ContentAlignment.MiddleLeft;
+        btnAccounts.UseVisualStyleBackColor = false;
+        btnAccounts.Click += btnAccounts_Click;
         //
         // btnReports
         //

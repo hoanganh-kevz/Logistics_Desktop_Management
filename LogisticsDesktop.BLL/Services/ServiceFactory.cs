@@ -32,4 +32,11 @@ public static class ServiceFactory
         var reportRepository = new ReportRepository(connectionFactory);
         return new ReportService(reportRepository);
     }
+
+    public static IUserAccountService CreateUserAccountService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var userAccountRepository = new UserAccountRepository(connectionFactory);
+        return new UserAccountService(userAccountRepository);
+    }
 }
