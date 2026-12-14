@@ -181,14 +181,25 @@ public sealed class PaymentRepository : IPaymentRepository
         command.Parameters.Add("@FromUtc", SqlDbType.DateTime2).Value = fromUtc;
         command.Parameters.Add("@UntilUtc", SqlDbType.DateTime2).Value = untilUtc;
         command.Parameters.Add("@OrderCode", SqlDbType.NVarChar, 50).Value = (object?)orderCode ?? DBNull.Value;
-        connection.Open();
-        using var reader = command.ExecuteReader();
         var rows = new List<PaymentReportRow>();
-        while (reader.Read())
+        try
         {
-            rows.Add(new PaymentReportRow(reader.GetString(0), reader.GetDecimal(1),
-                DateTime.SpecifyKind(reader.GetDateTime(2), DateTimeKind.Utc),
-                reader.IsDBNull(3) ? null : reader.GetString(3)));
+            connection.Open();
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                rows.Add(new PaymentReportRow(reader.GetString(0), reader.GetDecimal(1),
+                    DateTime.SpecifyKind(reader.GetDateTime(2), DateTimeKind.Utc),
+                    reader.IsDBNull(3) ? null : reader.GetString(3)));
+            }
+        }
+        catch (SqlException exception) when (exception.Number == 208)
+        {
+            throw new InvalidOperationException(
+                "Không tìm thấy bảng dbo.Payments trong database đang kết nối. " +
+                "Hãy chạy Database/CreateDatabase.sql trên đúng database; nếu có LOGISTICS_SQLSERVER_CONNECTION_STRING, " +
+                "hãy kiểm tra phần Database=... đang trỏ đến LogisticsDesktopDB.",
+                exception);
         }
 
         return rows.AsReadOnly();

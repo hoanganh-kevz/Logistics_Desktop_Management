@@ -8,6 +8,7 @@ partial class FrmMain
     private Panel panelHeader = null!;
     private Panel panelSidebar = null!;
     private Panel panelContent = null!;
+    private TableLayoutPanel tableLayoutWelcome = null!;
     private Label lblAppTitle = null!;
     private Label lblSubtitle = null!;
     private Label lblMenuTitle = null!;
@@ -44,11 +45,13 @@ partial class FrmMain
         btnHome = new Button();
         lblMenuTitle = new Label();
         panelContent = new Panel();
+        tableLayoutWelcome = new TableLayoutPanel();
         lblDescription = new Label();
         lblWelcome = new Label();
         panelHeader.SuspendLayout();
         panelSidebar.SuspendLayout();
         panelContent.SuspendLayout();
+        tableLayoutWelcome.SuspendLayout();
         SuspendLayout();
         //
         // panelHeader
@@ -225,8 +228,7 @@ partial class FrmMain
         // panelContent
         //
         panelContent.BackColor = Color.FromArgb(248, 250, 252);
-        panelContent.Controls.Add(lblDescription);
-        panelContent.Controls.Add(lblWelcome);
+        panelContent.Controls.Add(tableLayoutWelcome);
         panelContent.Dock = DockStyle.Fill;
         panelContent.Location = new Point(286, 128);
         panelContent.Margin = new Padding(3, 4, 3, 4);
@@ -235,27 +237,46 @@ partial class FrmMain
         panelContent.Size = new Size(1143, 743);
         panelContent.TabIndex = 2;
         //
+        // tableLayoutWelcome
+        //
+        tableLayoutWelcome.ColumnCount = 1;
+        tableLayoutWelcome.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        tableLayoutWelcome.Controls.Add(lblWelcome, 0, 0);
+        tableLayoutWelcome.Controls.Add(lblDescription, 0, 1);
+        tableLayoutWelcome.Dock = DockStyle.Fill;
+        tableLayoutWelcome.Location = new Point(55, 64);
+        tableLayoutWelcome.Name = "tableLayoutWelcome";
+        tableLayoutWelcome.RowCount = 2;
+        tableLayoutWelcome.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        tableLayoutWelcome.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        tableLayoutWelcome.Size = new Size(1033, 615);
+        tableLayoutWelcome.TabIndex = 0;
+        //
         // lblDescription
         //
-        lblDescription.AutoSize = true;
+        lblDescription.Dock = DockStyle.Fill;
         lblDescription.Font = new Font("Segoe UI", 12F);
         lblDescription.ForeColor = Color.FromArgb(91, 105, 122);
-        lblDescription.Location = new Point(69, 213);
+        lblDescription.Location = new Point(3, 307);
         lblDescription.Name = "lblDescription";
-        lblDescription.Size = new Size(680, 28);
+        lblDescription.Padding = new Padding(0, 10, 0, 0);
+        lblDescription.Size = new Size(1027, 308);
         lblDescription.TabIndex = 1;
         lblDescription.Text = "Chọn một chức năng trong danh mục để quản lý khách hàng hoặc đơn hàng.";
+        lblDescription.TextAlign = ContentAlignment.TopCenter;
         //
         // lblWelcome
         //
-        lblWelcome.AutoSize = true;
+        lblWelcome.Dock = DockStyle.Fill;
         lblWelcome.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
         lblWelcome.ForeColor = Color.FromArgb(31, 58, 95);
-        lblWelcome.Location = new Point(64, 131);
+        lblWelcome.Location = new Point(3, 3);
         lblWelcome.Name = "lblWelcome";
-        lblWelcome.Size = new Size(665, 54);
+        lblWelcome.Padding = new Padding(0, 0, 0, 10);
+        lblWelcome.Size = new Size(1027, 301);
         lblWelcome.TabIndex = 0;
         lblWelcome.Text = "Chào mừng đến Logistics Desktop";
+        lblWelcome.TextAlign = ContentAlignment.BottomCenter;
         //
         // FrmMain
         //
@@ -273,6 +294,7 @@ partial class FrmMain
         panelHeader.ResumeLayout(false);
         panelHeader.PerformLayout();
         panelSidebar.ResumeLayout(false);
+        tableLayoutWelcome.ResumeLayout(false);
         panelContent.ResumeLayout(false);
         panelContent.PerformLayout();
         ResumeLayout(false);

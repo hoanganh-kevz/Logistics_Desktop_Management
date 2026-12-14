@@ -12,17 +12,20 @@
 
 1. Mở `Database/CreateDatabase.sql` trong SQL Server Management Studio và chạy script để tạo/cập nhật `LogisticsDesktopDB`.
 2. Chạy `Database/SeedData.sql` để thêm dữ liệu demo. Script có thể chạy lại mà không nhân đôi các bản ghi demo.
-3. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
+3. Chạy `Database/SeedDemoScale.sql` để tạo bộ dữ liệu lớn: tổng cộng khoảng 500 khách hàng, 10 tài xế và 1.000 đơn hàng demo. Script có khóa demo ổn định nên có thể chạy lại mà không nhân đôi dữ liệu.
+4. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
 
    ```text
    Server=localhost\SQLEXPRESS;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;
    ```
 
-4. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
+5. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
 
 ## Thanh toán QR MoMo (Sandbox)
 
 Ứng dụng tạo yêu cầu `captureWallet` cho **phí vận chuyển** của đơn được chọn, hiển thị QR do MoMo trả về và dùng API truy vấn giao dịch để cập nhật trạng thái. Cần chạy lại `Database/CreateDatabase.sql` để tạo bảng `dbo.Payments` trước khi mở màn hình đơn hàng. Cài MoMo Test và dùng tài khoản thử nghiệm MoMo để quét mã.
+
+Nếu màn hình đối soát báo `Invalid object name 'dbo.Payments'`, hãy chạy lại `Database/CreateDatabase.sql` trên đúng database đang dùng. Nếu đặt `LOGISTICS_SQLSERVER_CONNECTION_STRING`, kiểm tra phần `Database=...` vì script mặc định tạo/cập nhật `LogisticsDesktopDB`.
 
 Đặt thông tin Sandbox trong biến môi trường của Windows trước khi chạy ứng dụng; lấy các giá trị từ tài khoản MoMo for Business/Sandbox của nhóm. Không ghi khóa thật vào source code hoặc README:
 
