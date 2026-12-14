@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -20,169 +20,186 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Forms\FrmMain.cs">
+    <Compile Update="Forms\Core\FrmMain.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmMain.Designer.cs">
+    <Compile Update="Forms\Core\FrmMain.Designer.cs">
       <DependentUpon>FrmMain.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmMain.resx">
+    <EmbeddedResource Update="Forms\Core\FrmMain.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmMain.resources</LogicalName>
       <DependentUpon>FrmMain.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmLogin.cs">
+    <Compile Update="Forms\Core\FrmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmLogin.Designer.cs">
+    <Compile Update="Forms\Core\FrmLogin.Designer.cs">
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmLogin.resx">
+    <EmbeddedResource Update="Forms\Core\FrmLogin.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmLogin.resources</LogicalName>
       <DependentUpon>FrmLogin.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmChangePassword.cs">
+    <Compile Update="Forms\Core\FrmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmChangePassword.Designer.cs">
+    <Compile Update="Forms\Core\FrmChangePassword.Designer.cs">
       <DependentUpon>FrmChangePassword.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmChangePassword.resx">
+    <EmbeddedResource Update="Forms\Core\FrmChangePassword.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmChangePassword.resources</LogicalName>
       <DependentUpon>FrmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmUserManagement.cs">
+    <Compile Update="Forms\Core\FrmUserManagement.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmUserManagement.Designer.cs">
+    <Compile Update="Forms\Core\FrmUserManagement.Designer.cs">
       <DependentUpon>FrmUserManagement.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmUserManagement.resx">
+    <EmbeddedResource Update="Forms\Core\FrmUserManagement.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmUserManagement.resources</LogicalName>
       <DependentUpon>FrmUserManagement.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmCustomer.cs">
+    <Compile Update="Forms\Customers\FrmCustomer.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmCustomer.Designer.cs">
+    <Compile Update="Forms\Customers\FrmCustomer.Designer.cs">
       <DependentUpon>FrmCustomer.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmCustomer.resx">
+    <EmbeddedResource Update="Forms\Customers\FrmCustomer.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmCustomer.resources</LogicalName>
       <DependentUpon>FrmCustomer.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmOrder.cs">
+    <Compile Update="Forms\Orders\FrmOrder.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmOrder.Designer.cs">
+    <Compile Update="Forms\Orders\FrmOrder.Designer.cs">
       <DependentUpon>FrmOrder.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmOrder.resx">
+    <EmbeddedResource Update="Forms\Orders\FrmOrder.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmOrder.resources</LogicalName>
       <DependentUpon>FrmOrder.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmOrderPackages.cs">
+    <Compile Update="Forms\Orders\FrmOrderPackages.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmOrderPackages.Designer.cs">
+    <Compile Update="Forms\Orders\FrmOrderPackages.Designer.cs">
       <DependentUpon>FrmOrderPackages.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmOrderPackages.resx">
+    <EmbeddedResource Update="Forms\Orders\FrmOrderPackages.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmOrderPackages.resources</LogicalName>
       <DependentUpon>FrmOrderPackages.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmDriver.cs">
+    <Compile Update="Forms\Drivers\FrmDriver.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmDriver.Designer.cs">
+    <Compile Update="Forms\Drivers\FrmDriver.Designer.cs">
       <DependentUpon>FrmDriver.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmDriver.resx">
+    <EmbeddedResource Update="Forms\Drivers\FrmDriver.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmDriver.resources</LogicalName>
       <DependentUpon>FrmDriver.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmInventory.cs">
+    <Compile Update="Forms\Inventory\FrmInventory.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmInventory.Designer.cs">
+    <Compile Update="Forms\Inventory\FrmInventory.Designer.cs">
       <DependentUpon>FrmInventory.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmInventory.resx">
+    <EmbeddedResource Update="Forms\Inventory\FrmInventory.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmInventory.resources</LogicalName>
       <DependentUpon>FrmInventory.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmFleet.cs">
+    <Compile Update="Forms\Fleet\FrmFleet.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmFleet.Designer.cs">
+    <Compile Update="Forms\Fleet\FrmFleet.Designer.cs">
       <DependentUpon>FrmFleet.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmFleet.resx">
+    <EmbeddedResource Update="Forms\Fleet\FrmFleet.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmFleet.resources</LogicalName>
       <DependentUpon>FrmFleet.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmDispatch.cs">
+    <Compile Update="Forms\Dispatch\FrmDispatch.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmDispatch.Designer.cs">
+    <Compile Update="Forms\Dispatch\FrmDispatch.Designer.cs">
       <DependentUpon>FrmDispatch.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmDispatch.resx">
+    <EmbeddedResource Update="Forms\Dispatch\FrmDispatch.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmDispatch.resources</LogicalName>
       <DependentUpon>FrmDispatch.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmOrderHistory.cs">
+    <Compile Update="Forms\Orders\FrmOrderHistory.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmOrderHistory.Designer.cs">
+    <Compile Update="Forms\Orders\FrmOrderHistory.Designer.cs">
       <DependentUpon>FrmOrderHistory.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmOrderHistory.resx">
+    <EmbeddedResource Update="Forms\Orders\FrmOrderHistory.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmOrderHistory.resources</LogicalName>
       <DependentUpon>FrmOrderHistory.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\FrmPayment.cs">
+    <Compile Update="Forms\Payments\FrmPayment.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmPayment.Designer.cs">
+    <Compile Update="Forms\Payments\FrmPayment.Designer.cs">
       <DependentUpon>FrmPayment.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmPayment.resx">
+    <EmbeddedResource Update="Forms\Payments\FrmPayment.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmPayment.resources</LogicalName>
       <DependentUpon>FrmPayment.cs</DependentUpon>
     </EmbeddedResource>
-    <Compile Update="Forms\FrmPaymentReport.cs">
+    <Compile Update="Forms\Payments\FrmPaymentReport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmPaymentReport.Designer.cs">
+    <Compile Update="Forms\Payments\FrmPaymentReport.Designer.cs">
       <DependentUpon>FrmPaymentReport.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmPaymentReport.resx">
+    <EmbeddedResource Update="Forms\Payments\FrmPaymentReport.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmPaymentReport.resources</LogicalName>
       <DependentUpon>FrmPaymentReport.cs</DependentUpon>
     </EmbeddedResource>
-    <Compile Update="Forms\FrmPayrollReport.cs">
+    <Compile Update="Forms\Reports\FrmPayrollReport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmPayrollReport.Designer.cs">
+    <Compile Update="Forms\Reports\FrmPayrollReport.Designer.cs">
       <DependentUpon>FrmPayrollReport.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmPayrollReport.resx">
+    <EmbeddedResource Update="Forms\Reports\FrmPayrollReport.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmPayrollReport.resources</LogicalName>
       <DependentUpon>FrmPayrollReport.cs</DependentUpon>
     </EmbeddedResource>
-    <Compile Update="Forms\FrmLogisticsReports.cs">
+    <Compile Update="Forms\Reports\FrmLogisticsReports.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmLogisticsReports.Designer.cs">
+    <Compile Update="Forms\Reports\FrmLogisticsReports.Designer.cs">
       <DependentUpon>FrmLogisticsReports.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmLogisticsReports.resx">
+    <EmbeddedResource Update="Forms\Reports\FrmLogisticsReports.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmLogisticsReports.resources</LogicalName>
       <DependentUpon>FrmLogisticsReports.cs</DependentUpon>
     </EmbeddedResource>
-    <Compile Update="Forms\FrmRdlcReportViewer.cs">
+    <Compile Update="Forms\Reports\FrmRdlcReportViewer.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Forms\FrmRdlcReportViewer.Designer.cs">
+    <Compile Update="Forms\Reports\FrmRdlcReportViewer.Designer.cs">
       <DependentUpon>FrmRdlcReportViewer.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Update="Forms\FrmRdlcReportViewer.resx">
+    <EmbeddedResource Update="Forms\Reports\FrmRdlcReportViewer.resx">
+      <LogicalName>LogisticsDesktop.GUI.Forms.FrmRdlcReportViewer.resources</LogicalName>
       <DependentUpon>FrmRdlcReportViewer.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\LogisticsOperations.rdlc">

@@ -14,10 +14,10 @@ flowchart LR
     DAL -. DTO .-> DTO
 ```
 
-- `LogisticsDesktop.GUI`: Form thu thập/hiển thị dữ liệu và gọi service của BLL. Form nhận interface qua constructor.
-- `LogisticsDesktop.BLL`: service, interface service, kiểm tra dữ liệu và quy tắc nghiệp vụ; `Services/ServiceFactory.cs` tạo repository và service lúc khởi động.
+- `LogisticsDesktop.GUI`: Form thu thập/hiển thị dữ liệu và gọi service của BLL. `Forms/` được chia theo nghiệp vụ; mỗi Form giữ `.cs`, `.Designer.cs` và `.resx` trong cùng thư mục.
+- `LogisticsDesktop.BLL`: service, interface service, kiểm tra dữ liệu và quy tắc nghiệp vụ. Các service được chia theo nghiệp vụ; `Services/ServiceFactory.cs` tạo repository và service lúc khởi động.
 - `LogisticsDesktop.DAL`: `DbConnectionFactory`, interface/repository ADO.NET và toàn bộ truy vấn tham số hóa. Các repository được xếp trong `Repositories/` theo nghiệp vụ (`Customers`, `Orders`, `Dispatch`, `Fleet`, `Inventory`...).
-- `LogisticsDesktop.DTO`: mô hình nghiệp vụ trong `Models/`, interface dùng chung trong `Interfaces/`, dữ liệu trình bày báo cáo trong `Reports/`.
+- `LogisticsDesktop.DTO`: mô hình nghiệp vụ trong `Models/` theo từng nhóm, interface dùng chung trong `Interfaces/`, dữ liệu trình bày báo cáo trong `Reports/`.
 
 ## Liên hệ với slide môn học
 
