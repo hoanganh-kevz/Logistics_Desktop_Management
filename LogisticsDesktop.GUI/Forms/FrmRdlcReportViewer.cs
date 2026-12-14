@@ -40,7 +40,13 @@ public partial class FrmRdlcReportViewer : Form
 
     private void FrmRdlcReportViewer_Load(object? sender, EventArgs e)
     {
-        if (IsDesignTime || _rows is null || _headers is null || _reportTitle is null)
+        if (IsDesignTime)
+        {
+            return;
+        }
+
+        pnlDesignerPreview.Visible = false;
+        if (_rows is null || _headers is null || _reportTitle is null)
         {
             return;
         }

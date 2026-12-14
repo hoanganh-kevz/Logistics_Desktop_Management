@@ -7,6 +7,11 @@ public partial class FrmOrderHistory : Form
     public FrmOrderHistory()
     {
         InitializeComponent();
+
+        if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime)
+        {
+            dgvHistory.Rows.Add("Chờ xử lý", "Đã xác nhận", DateTime.Today.AddHours(9), "Đơn mới được tạo");
+        }
     }
 
     public FrmOrderHistory(string orderCode, IReadOnlyList<OrderStatusHistory> history)
