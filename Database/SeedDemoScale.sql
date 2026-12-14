@@ -4,8 +4,8 @@ GO
 SET NOCOUNT ON;
 
 -- Run CreateDatabase.sql and SeedData.sql first. This script adds 497 customers,
--- 8 drivers and 997 orders to the three named sample customers/drivers/orders,
--- resulting in approximately 500 customers, 10 drivers and 1,000 sample orders.
+-- 98 drivers and 997 orders to the three named sample customers/drivers/orders,
+-- resulting in approximately 500 customers, 100 drivers and 1,000 sample orders.
 -- Stable demo keys make the script safe to run more than once.
 
 DECLARE @Surnames TABLE (SequenceNumber INT PRIMARY KEY, NameValue NVARCHAR(30) NOT NULL);
@@ -82,10 +82,10 @@ DECLARE @DriverName NVARCHAR(100);
 DECLARE @DriverPhone NVARCHAR(20);
 DECLARE @DriverLicense NVARCHAR(50);
 
-WHILE @DriverNumber <= 10
+WHILE @DriverNumber <= 100
 BEGIN
     SET @DriverSuffix = RIGHT(N'0000' + CONVERT(NVARCHAR(4), @DriverNumber), 4);
-    SET @DriverName = CONCAT(N'Tài xế Demo ', RIGHT(N'00' + CONVERT(NVARCHAR(2), @DriverNumber), 2));
+    SET @DriverName = CONCAT(N'Tài xế Demo ', RIGHT(N'000' + CONVERT(NVARCHAR(3), @DriverNumber), 3));
     SET @DriverPhone = CONCAT(N'0918', RIGHT(N'000000' + CONVERT(NVARCHAR(6), @DriverNumber), 6));
     SET @DriverLicense = CONCAT(N'DL-DEMO-', @DriverSuffix);
 
@@ -135,10 +135,10 @@ SELECT
     TRY_CONVERT(INT, SUBSTRING(driver.LicenseNumber, 9, 4)),
     driver.DriverID
 FROM dbo.Drivers AS driver
-WHERE driver.LicenseNumber LIKE N'DL-DEMO-00[0-1][0-9]'
-  AND TRY_CONVERT(INT, SUBSTRING(driver.LicenseNumber, 9, 4)) BETWEEN 3 AND 10;
+WHERE driver.LicenseNumber LIKE N'DL-DEMO-[0-9][0-9][0-9][0-9]'
+  AND TRY_CONVERT(INT, SUBSTRING(driver.LicenseNumber, 9, 4)) BETWEEN 3 AND 100;
 
-IF (SELECT COUNT(*) FROM @BulkDrivers) < 8
+IF (SELECT COUNT(*) FROM @BulkDrivers) < 98
 BEGIN
     ;THROW 50002, 'Bulk demo drivers are incomplete. Re-run SeedDemoScale.sql.', 1;
 END;
@@ -181,7 +181,7 @@ CROSS APPLY
 INNER JOIN @BulkCustomers AS customer
     ON customer.SequenceNumber = ((numbered.SequenceNumber - 1) % 497) + 1
 INNER JOIN @BulkDrivers AS driver
-    ON driver.SequenceNumber = ((numbered.SequenceNumber - 1) % 8) + 3
+    ON driver.SequenceNumber = ((numbered.SequenceNumber - 1) % 98) + 3
 INNER JOIN @Addresses AS address
     ON address.SequenceNumber = (numbered.SequenceNumber % 6) + 1
 CROSS APPLY
@@ -266,7 +266,7 @@ WHERE Email IN (N'an@example.test', N'binh@example.test', N'cuong@example.test')
 UNION ALL
 SELECT N'Tài xế demo', COUNT_BIG(*)
 FROM dbo.Drivers
-WHERE LicenseNumber LIKE N'DL-DEMO-00[0-1][0-9]'
+WHERE LicenseNumber LIKE N'DL-DEMO-[0-9][0-9][0-9][0-9]'
 UNION ALL
 SELECT N'Đơn hàng demo', COUNT_BIG(*)
 FROM dbo.Orders

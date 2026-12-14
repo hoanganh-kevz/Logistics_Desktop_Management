@@ -12,7 +12,7 @@
 
 1. Mở `Database/CreateDatabase.sql` trong SQL Server Management Studio và chạy script để tạo/cập nhật `LogisticsDesktopDB`.
 2. Chạy `Database/SeedData.sql` để thêm dữ liệu demo. Script có thể chạy lại mà không nhân đôi các bản ghi demo.
-3. Chạy `Database/SeedDemoScale.sql` để tạo bộ dữ liệu lớn: tổng cộng khoảng 500 khách hàng, 10 tài xế và 1.000 đơn hàng demo. Script có khóa demo ổn định nên có thể chạy lại mà không nhân đôi dữ liệu.
+3. Chạy `Database/SeedDemoScale.sql` để tạo bộ dữ liệu lớn: tổng cộng khoảng 500 khách hàng, 100 tài xế và 1.000 đơn hàng demo. Mỗi đơn liên kết đến khách hàng và tài xế qua khóa ngoại; lịch sử trạng thái liên kết về đơn hàng. Script có khóa demo ổn định nên có thể chạy lại mà không nhân đôi dữ liệu. Script không tạo thanh toán MoMo giả.
 4. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
 
    ```text
