@@ -10,6 +10,10 @@ public partial class FrmMain : Form
     private readonly IOrderService _orderService;
     private readonly IPaymentService _paymentService;
     private readonly IDriverService _driverService;
+    private readonly IInventoryService _inventoryService;
+    private readonly IFleetService _fleetService;
+    private readonly IDispatchService _dispatchService;
+    private readonly IDriverPayrollService _driverPayrollService;
     private readonly IReportService _reportService;
     private readonly UserAccount _currentUser;
     private readonly IUserAccountService? _userAccountService;
@@ -75,6 +79,10 @@ public partial class FrmMain : Form
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
         _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
         _driverService = driverService ?? throw new ArgumentNullException(nameof(driverService));
+        _inventoryService = ServiceFactory.CreateInventoryService();
+        _fleetService = ServiceFactory.CreateFleetService();
+        _dispatchService = ServiceFactory.CreateDispatchService();
+        _driverPayrollService = ServiceFactory.CreateDriverPayrollService();
         _reportService = reportService ?? throw new ArgumentNullException(nameof(reportService));
 
         lblSubtitle.Text = $"Xin chào {_currentUser.DisplayName} · {GetRoleName(_currentUser.Role)}";
@@ -123,10 +131,66 @@ public partial class FrmMain : Form
         }
     }
 
+    private void btnInventory_Click(object? sender, EventArgs e)
+    {
+        if (!EnsurePermission(AppPermission.ManageInventory)) return;
+        try
+        {
+            using var form = new FrmInventory(_inventoryService, _currentUser);
+            form.ShowDialog(this);
+        }
+        catch (Exception ex)
+        {
+            ShowDatabaseError(ex);
+        }
+    }
+
+    private void btnFleet_Click(object? sender, EventArgs e)
+    {
+        if (!EnsurePermission(AppPermission.ManageFleet)) return;
+        try
+        {
+            using var form = new FrmFleet(_fleetService, _driverService, _currentUser);
+            form.ShowDialog(this);
+        }
+        catch (Exception ex)
+        {
+            ShowDatabaseError(ex);
+        }
+    }
+
+    private void btnDispatch_Click(object? sender, EventArgs e)
+    {
+        if (!AuthorizationService.CanAccess(_currentUser, AppPermission.ManageDispatch) &&
+            !EnsurePermission(AppPermission.UpdateRouteProgress)) return;
+        try
+        {
+            using var form = new FrmDispatch(_dispatchService, _fleetService, _currentUser);
+            form.ShowDialog(this);
+        }
+        catch (Exception ex)
+        {
+            ShowDatabaseError(ex);
+        }
+    }
+
     private void btnPaymentReport_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ReconcilePayments)) return;
         using var form = new FrmPaymentReport(_paymentService);
+        form.ShowDialog(this);
+    }
+
+    private void btnPayrollReport_Click(object? sender, EventArgs e)
+    {
+        if (_currentUser.Role != UserRole.Administrator)
+        {
+            MessageBox.Show(this, "Chỉ quản trị viên được xem thông tin lương.", "Không đủ quyền",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        using var form = new FrmPayrollReport(_driverPayrollService);
         form.ShowDialog(this);
     }
 
@@ -186,13 +250,19 @@ public partial class FrmMain : Form
         btnCustomer.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageCustomers);
         btnOrder.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageOrders);
         btnDriver.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageDrivers);
+        btnInventory.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageInventory);
+        btnFleet.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageFleet);
+        btnDispatch.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageDispatch) ||
+                              AuthorizationService.CanAccess(_currentUser, AppPermission.UpdateRouteProgress);
+        btnDispatch.Text = _currentUser.Role == UserRole.Driver ? "Lộ trình của tôi" : "Điều phối & theo dõi";
         btnReports.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ViewReports);
         btnPaymentReport.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ReconcilePayments);
+        btnPayrollReport.Visible = _currentUser.Role == UserRole.Administrator;
         btnAccounts.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageAccounts);
 
-        if (_currentUser.Role is UserRole.Driver or UserRole.WarehouseStaff)
+        if (_currentUser.Role == UserRole.Driver)
         {
-            lblDescription.Text = "Các chức năng dành cho vai trò này sẽ được mở khi hoàn thành phân hệ giao nhận và kho.";
+            lblDescription.Text = "Chức năng dành cho tài xế sẽ được mở khi hoàn thành phân hệ điều phối và giao nhận.";
         }
     }
 

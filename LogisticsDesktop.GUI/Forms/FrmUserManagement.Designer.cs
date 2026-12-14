@@ -178,7 +178,7 @@ partial class FrmUserManagement
         //
         // btnResetPassword
         //
-        btnResetPassword.Location = new Point(278, 486);
+        btnResetPassword.Location = new System.Drawing.Point(317, 486);
         btnResetPassword.Name = "btnResetPassword";
         btnResetPassword.Size = new Size(225, 42);
         btnResetPassword.TabIndex = 8;
@@ -188,9 +188,9 @@ partial class FrmUserManagement
         //
         // btnRefresh
         //
-        btnRefresh.Location = new Point(518, 486);
+        btnRefresh.Location = new System.Drawing.Point(562, 486);
         btnRefresh.Name = "btnRefresh";
-        btnRefresh.Size = new Size(120, 42);
+        btnRefresh.Size = new System.Drawing.Size(180, 42);
         btnRefresh.TabIndex = 9;
         btnRefresh.Text = "Làm mới";
         btnRefresh.UseVisualStyleBackColor = true;

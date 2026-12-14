@@ -17,8 +17,12 @@ partial class FrmMain
     private Button btnCustomer = null!;
     private Button btnOrder = null!;
     private Button btnPaymentReport = null!;
+    private Button btnPayrollReport = null!;
     private Button btnReports = null!;
     private Button btnAccounts = null!;
+    private Button btnInventory = null!;
+    private Button btnFleet = null!;
+    private Button btnDispatch = null!;
     private Button btnExit = null!;
 
     protected override void Dispose(bool disposing)
@@ -37,8 +41,12 @@ partial class FrmMain
         lblSubtitle = new Label();
         lblAppTitle = new Label();
         panelSidebar = new Panel();
+        btnDispatch = new Button();
+        btnFleet = new Button();
+        btnInventory = new Button();
         btnDriver = new Button();
         btnReports = new Button();
+        btnPayrollReport = new Button();
         btnPaymentReport = new Button();
         btnAccounts = new Button();
         btnExit = new Button();
@@ -94,8 +102,12 @@ partial class FrmMain
         //
         panelSidebar.BackColor = Color.FromArgb(239, 243, 248);
         panelSidebar.Controls.Add(btnPaymentReport);
+        panelSidebar.Controls.Add(btnPayrollReport);
         panelSidebar.Controls.Add(btnAccounts);
         panelSidebar.Controls.Add(btnReports);
+        panelSidebar.Controls.Add(btnDispatch);
+        panelSidebar.Controls.Add(btnFleet);
+        panelSidebar.Controls.Add(btnInventory);
         panelSidebar.Controls.Add(btnDriver);
         panelSidebar.Controls.Add(btnExit);
         panelSidebar.Controls.Add(btnOrder);
@@ -110,6 +122,54 @@ partial class FrmMain
         panelSidebar.Size = new Size(286, 743);
         panelSidebar.TabIndex = 1;
         //
+        // btnDispatch
+        //
+        btnDispatch.BackColor = Color.White;
+        btnDispatch.Dock = DockStyle.Top;
+        btnDispatch.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
+        btnDispatch.FlatStyle = FlatStyle.Flat;
+        btnDispatch.Font = new Font("Segoe UI", 10F);
+        btnDispatch.Name = "btnDispatch";
+        btnDispatch.Padding = new Padding(5, 0, 0, 0);
+        btnDispatch.Size = new Size(250, 50);
+        btnDispatch.TabIndex = 11;
+        btnDispatch.Text = "Điều phối & theo dõi";
+        btnDispatch.TextAlign = ContentAlignment.MiddleLeft;
+        btnDispatch.UseVisualStyleBackColor = false;
+        btnDispatch.Click += btnDispatch_Click;
+        //
+        // btnFleet
+        //
+        btnFleet.BackColor = Color.White;
+        btnFleet.Dock = DockStyle.Top;
+        btnFleet.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
+        btnFleet.FlatStyle = FlatStyle.Flat;
+        btnFleet.Font = new Font("Segoe UI", 10F);
+        btnFleet.Name = "btnFleet";
+        btnFleet.Padding = new Padding(5, 0, 0, 0);
+        btnFleet.Size = new Size(250, 50);
+        btnFleet.TabIndex = 10;
+        btnFleet.Text = "Quản lý đội xe";
+        btnFleet.TextAlign = ContentAlignment.MiddleLeft;
+        btnFleet.UseVisualStyleBackColor = false;
+        btnFleet.Click += btnFleet_Click;
+        //
+        // btnInventory
+        //
+        btnInventory.BackColor = Color.White;
+        btnInventory.Dock = DockStyle.Top;
+        btnInventory.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
+        btnInventory.FlatStyle = FlatStyle.Flat;
+        btnInventory.Font = new Font("Segoe UI", 10F);
+        btnInventory.Name = "btnInventory";
+        btnInventory.Padding = new Padding(5, 0, 0, 0);
+        btnInventory.Size = new Size(250, 50);
+        btnInventory.TabIndex = 9;
+        btnInventory.Text = "Quản lý kho";
+        btnInventory.TextAlign = ContentAlignment.MiddleLeft;
+        btnInventory.UseVisualStyleBackColor = false;
+        btnInventory.Click += btnInventory_Click;
+        //
         // btnDriver
         //
         btnDriver.Dock = DockStyle.Top;
@@ -117,7 +177,7 @@ partial class FrmMain
         btnDriver.Location = new Point(18, 267);
         btnDriver.Name = "btnDriver";
         btnDriver.Padding = new Padding(5, 0, 0, 0);
-        btnDriver.Size = new Size(250, 64);
+        btnDriver.Size = new Size(250, 50);
         btnDriver.TabIndex = 5;
         btnDriver.Text = "Quản lý tài xế";
         btnDriver.TextAlign = ContentAlignment.MiddleLeft;
@@ -130,7 +190,7 @@ partial class FrmMain
         btnPaymentReport.Font = new Font("Segoe UI", 10F);
         btnPaymentReport.Name = "btnPaymentReport";
         btnPaymentReport.Padding = new Padding(5, 0, 0, 0);
-        btnPaymentReport.Size = new Size(250, 64);
+        btnPaymentReport.Size = new Size(250, 50);
         btnPaymentReport.TabIndex = 6;
         btnPaymentReport.Text = "Đối soát MoMo";
         btnPaymentReport.TextAlign = ContentAlignment.MiddleLeft;
@@ -146,7 +206,7 @@ partial class FrmMain
         btnAccounts.Font = new Font("Segoe UI", 10F);
         btnAccounts.Name = "btnAccounts";
         btnAccounts.Padding = new Padding(5, 0, 0, 0);
-        btnAccounts.Size = new Size(250, 64);
+        btnAccounts.Size = new Size(250, 50);
         btnAccounts.TabIndex = 8;
         btnAccounts.Text = "Quản lý tài khoản";
         btnAccounts.TextAlign = ContentAlignment.MiddleLeft;
@@ -159,12 +219,28 @@ partial class FrmMain
         btnReports.Font = new Font("Segoe UI", 10F);
         btnReports.Name = "btnReports";
         btnReports.Padding = new Padding(5, 0, 0, 0);
-        btnReports.Size = new Size(250, 64);
+        btnReports.Size = new Size(250, 50);
         btnReports.TabIndex = 7;
         btnReports.Text = "Báo cáo hoạt động";
         btnReports.TextAlign = ContentAlignment.MiddleLeft;
         btnReports.UseVisualStyleBackColor = true;
         btnReports.Click += btnReports_Click;
+        //
+        // btnPayrollReport
+        //
+        btnPayrollReport.BackColor = Color.White;
+        btnPayrollReport.Dock = DockStyle.Top;
+        btnPayrollReport.FlatAppearance.BorderColor = Color.FromArgb(218, 226, 236);
+        btnPayrollReport.FlatStyle = FlatStyle.Flat;
+        btnPayrollReport.Font = new Font("Segoe UI", 10F);
+        btnPayrollReport.Name = "btnPayrollReport";
+        btnPayrollReport.Padding = new Padding(5, 0, 0, 0);
+        btnPayrollReport.Size = new Size(250, 50);
+        btnPayrollReport.TabIndex = 12;
+        btnPayrollReport.Text = "Bảng lương tài xế";
+        btnPayrollReport.TextAlign = ContentAlignment.MiddleLeft;
+        btnPayrollReport.UseVisualStyleBackColor = false;
+        btnPayrollReport.Click += btnPayrollReport_Click;
         //
         // btnExit
         //
@@ -176,7 +252,7 @@ partial class FrmMain
         btnExit.Location = new Point(18, 658);
         btnExit.Margin = new Padding(3, 4, 3, 4);
         btnExit.Name = "btnExit";
-        btnExit.Size = new Size(250, 64);
+        btnExit.Size = new Size(250, 50);
         btnExit.TabIndex = 3;
         btnExit.Text = "Thoát";
         btnExit.TextAlign = ContentAlignment.MiddleLeft;
@@ -194,7 +270,7 @@ partial class FrmMain
         btnOrder.Margin = new Padding(3, 4, 3, 4);
         btnOrder.Name = "btnOrder";
         btnOrder.Padding = new Padding(5, 0, 0, 0);
-        btnOrder.Size = new Size(250, 64);
+        btnOrder.Size = new Size(250, 50);
         btnOrder.TabIndex = 2;
         btnOrder.Text = "Quản lý đơn hàng";
         btnOrder.TextAlign = ContentAlignment.MiddleLeft;
@@ -212,7 +288,7 @@ partial class FrmMain
         btnCustomer.Margin = new Padding(3, 4, 3, 4);
         btnCustomer.Name = "btnCustomer";
         btnCustomer.Padding = new Padding(5, 0, 0, 0);
-        btnCustomer.Size = new Size(250, 64);
+        btnCustomer.Size = new Size(250, 50);
         btnCustomer.TabIndex = 1;
         btnCustomer.Text = "Quản lý khách hàng";
         btnCustomer.TextAlign = ContentAlignment.MiddleLeft;
@@ -226,7 +302,7 @@ partial class FrmMain
         btnHome.Location = new Point(18, 75);
         btnHome.Name = "btnHome";
         btnHome.Padding = new Padding(5, 0, 0, 0);
-        btnHome.Size = new Size(250, 64);
+        btnHome.Size = new Size(250, 50);
         btnHome.TabIndex = 4;
         btnHome.Text = "Trang chủ";
         btnHome.TextAlign = ContentAlignment.MiddleLeft;

@@ -9,7 +9,11 @@ public enum AppPermission
     ManageDrivers,
     ViewReports,
     ReconcilePayments,
-    ManageAccounts
+    ManageAccounts,
+    ManageInventory,
+    ManageFleet,
+    ManageDispatch,
+    UpdateRouteProgress
 }
 
 public static class AuthorizationService
@@ -28,7 +32,13 @@ public static class AuthorizationService
                 AppPermission.ManageCustomers or
                 AppPermission.ManageOrders or
                 AppPermission.ManageDrivers or
+                AppPermission.ManageInventory or
+                AppPermission.ManageFleet or
+                AppPermission.ManageDispatch or
+                AppPermission.UpdateRouteProgress or
                 AppPermission.ViewReports,
+            UserRole.WarehouseStaff => permission is AppPermission.ManageInventory,
+            UserRole.Driver => permission is AppPermission.UpdateRouteProgress,
             _ => false
         };
     }

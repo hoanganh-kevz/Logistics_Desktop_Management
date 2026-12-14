@@ -100,6 +100,36 @@
       <DependentUpon>FrmDriver.cs</DependentUpon>
     </EmbeddedResource>
 
+    <Compile Update="Forms\FrmInventory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmInventory.Designer.cs">
+      <DependentUpon>FrmInventory.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmInventory.resx">
+      <DependentUpon>FrmInventory.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <Compile Update="Forms\FrmFleet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmFleet.Designer.cs">
+      <DependentUpon>FrmFleet.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmFleet.resx">
+      <DependentUpon>FrmFleet.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <Compile Update="Forms\FrmDispatch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmDispatch.Designer.cs">
+      <DependentUpon>FrmDispatch.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmDispatch.resx">
+      <DependentUpon>FrmDispatch.cs</DependentUpon>
+    </EmbeddedResource>
+
     <Compile Update="Forms\FrmOrderHistory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -127,6 +157,15 @@
     </Compile>
     <EmbeddedResource Update="Forms\FrmPaymentReport.resx">
       <DependentUpon>FrmPaymentReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Forms\FrmPayrollReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmPayrollReport.Designer.cs">
+      <DependentUpon>FrmPayrollReport.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmPayrollReport.resx">
+      <DependentUpon>FrmPayrollReport.cs</DependentUpon>
     </EmbeddedResource>
     <Compile Update="Forms\FrmLogisticsReports.cs">
       <SubType>Form</SubType>

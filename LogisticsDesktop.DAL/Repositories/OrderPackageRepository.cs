@@ -40,6 +40,16 @@ public sealed class OrderPackageRepository : IOrderPackageRepository
         return packages.AsReadOnly();
     }
 
+    public bool HasOpenRoute(int orderId)
+    {
+        const string sql = "SELECT COUNT(1) FROM dbo.RouteStops WHERE OrderID = @OrderID AND IsOpen = 1;";
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+        connection.Open();
+        return Convert.ToInt32(command.ExecuteScalar()) > 0;
+    }
+
     public IReadOnlyList<OrderDetail> GetDetails(int orderId)
     {
         const string sql = """
@@ -75,19 +85,18 @@ public sealed class OrderPackageRepository : IOrderPackageRepository
                  @IsFragile, @DeclaredValue, @ItemCategory, @HandlingInstructions, @Status);
             """;
 
-        using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        AddPackageParameters(command, package);
-        connection.Open();
-        using var reader = command.ExecuteReader();
-        if (!reader.Read())
+        return ExecuteForEditableOrder(package.OrderId, (connection, transaction) =>
         {
-            throw new InvalidOperationException("Không thể tạo kiện hàng.");
-        }
+            using var command = new SqlCommand(sql, connection, transaction);
+            AddPackageParameters(command, package);
+            using var reader = command.ExecuteReader();
+            if (!reader.Read())
+                throw new InvalidOperationException("Không thể tạo kiện hàng.");
 
-        package.Id = reader.GetInt32(0);
-        package.CreatedAt = reader.GetDateTime(1);
-        return package.Id;
+            package.Id = reader.GetInt32(0);
+            package.CreatedAt = reader.GetDateTime(1);
+            return package.Id;
+        });
     }
 
     public void UpdatePackage(Package package)
@@ -107,29 +116,27 @@ public sealed class OrderPackageRepository : IOrderPackageRepository
             WHERE PackageID = @PackageID AND OrderID = @OrderID;
             """;
 
-        using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        AddPackageParameters(command, package);
-        command.Parameters.Add("@PackageID", SqlDbType.Int).Value = package.Id;
-        connection.Open();
-        if (command.ExecuteNonQuery() == 0)
+        ExecuteForEditableOrder(package.OrderId, (connection, transaction) =>
         {
-            throw new KeyNotFoundException("Không tìm thấy kiện hàng trong đơn đã chọn.");
-        }
+            using var command = new SqlCommand(sql, connection, transaction);
+            AddPackageParameters(command, package);
+            command.Parameters.Add("@PackageID", SqlDbType.Int).Value = package.Id;
+            if (command.ExecuteNonQuery() == 0)
+                throw new KeyNotFoundException("Không tìm thấy kiện hàng trong đơn đã chọn.");
+        });
     }
 
     public void DeletePackage(int orderId, int packageId)
     {
         const string sql = "DELETE FROM dbo.Packages WHERE OrderID = @OrderID AND PackageID = @PackageID;";
-        using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
-        command.Parameters.Add("@PackageID", SqlDbType.Int).Value = packageId;
-        connection.Open();
-        if (command.ExecuteNonQuery() == 0)
+        ExecuteForEditableOrder(orderId, (connection, transaction) =>
         {
-            throw new KeyNotFoundException("Không tìm thấy kiện hàng cần xóa.");
-        }
+            using var command = new SqlCommand(sql, connection, transaction);
+            command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+            command.Parameters.Add("@PackageID", SqlDbType.Int).Value = packageId;
+            if (command.ExecuteNonQuery() == 0)
+                throw new KeyNotFoundException("Không tìm thấy kiện hàng cần xóa.");
+        });
     }
 
     public int AddDetail(OrderDetail detail)
@@ -140,12 +147,13 @@ public sealed class OrderPackageRepository : IOrderPackageRepository
             VALUES (@OrderID, @ProductName, @Quantity, @UnitPrice);
             """;
 
-        using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        AddDetailParameters(command, detail);
-        connection.Open();
-        detail.Id = Convert.ToInt32(command.ExecuteScalar());
-        return detail.Id;
+        return ExecuteForEditableOrder(detail.OrderId, (connection, transaction) =>
+        {
+            using var command = new SqlCommand(sql, connection, transaction);
+            AddDetailParameters(command, detail);
+            detail.Id = Convert.ToInt32(command.ExecuteScalar());
+            return detail.Id;
+        });
     }
 
     public void UpdateDetail(OrderDetail detail)
@@ -156,29 +164,73 @@ public sealed class OrderPackageRepository : IOrderPackageRepository
             WHERE OrderDetailID = @OrderDetailID AND OrderID = @OrderID;
             """;
 
-        using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        AddDetailParameters(command, detail);
-        command.Parameters.Add("@OrderDetailID", SqlDbType.Int).Value = detail.Id;
-        connection.Open();
-        if (command.ExecuteNonQuery() == 0)
+        ExecuteForEditableOrder(detail.OrderId, (connection, transaction) =>
         {
-            throw new KeyNotFoundException("Không tìm thấy dòng hàng cần cập nhật.");
-        }
+            using var command = new SqlCommand(sql, connection, transaction);
+            AddDetailParameters(command, detail);
+            command.Parameters.Add("@OrderDetailID", SqlDbType.Int).Value = detail.Id;
+            if (command.ExecuteNonQuery() == 0)
+                throw new KeyNotFoundException("Không tìm thấy dòng hàng cần cập nhật.");
+        });
     }
 
     public void DeleteDetail(int orderId, int detailId)
     {
         const string sql = "DELETE FROM dbo.OrderDetails WHERE OrderID = @OrderID AND OrderDetailID = @OrderDetailID;";
-        using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
-        command.Parameters.Add("@OrderDetailID", SqlDbType.Int).Value = detailId;
-        connection.Open();
-        if (command.ExecuteNonQuery() == 0)
+        ExecuteForEditableOrder(orderId, (connection, transaction) =>
         {
-            throw new KeyNotFoundException("Không tìm thấy dòng hàng cần xóa.");
+            using var command = new SqlCommand(sql, connection, transaction);
+            command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+            command.Parameters.Add("@OrderDetailID", SqlDbType.Int).Value = detailId;
+            if (command.ExecuteNonQuery() == 0)
+                throw new KeyNotFoundException("Không tìm thấy dòng hàng cần xóa.");
+        });
+    }
+
+    private void ExecuteForEditableOrder(int orderId, Action<SqlConnection, SqlTransaction> action) =>
+        _ = ExecuteForEditableOrder(orderId, (connection, transaction) =>
+        {
+            action(connection, transaction);
+            return true;
+        });
+
+    private T ExecuteForEditableOrder<T>(int orderId, Func<SqlConnection, SqlTransaction, T> action)
+    {
+        using var connection = _connectionFactory.CreateConnection();
+        connection.Open();
+        using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
+
+        try
+        {
+            EnsureOrderCanBeEdited(connection, transaction, orderId);
+            var result = action(connection, transaction);
+            transaction.Commit();
+            return result;
         }
+        catch
+        {
+            transaction.Rollback();
+            throw;
+        }
+    }
+
+    private static void EnsureOrderCanBeEdited(SqlConnection connection, SqlTransaction transaction, int orderId)
+    {
+        const string orderSql = "SELECT Status FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID;";
+        using (var order = new SqlCommand(orderSql, connection, transaction))
+        {
+            order.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+            var status = order.ExecuteScalar() as string
+                ?? throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {orderId}.");
+            if (status is not (nameof(OrderStatus.Pending) or nameof(OrderStatus.Confirmed)))
+                throw new InvalidOperationException("Chỉ có thể sửa kiện hàng khi đơn đang chờ xử lý hoặc đã xác nhận.");
+        }
+
+        const string routeSql = "SELECT COUNT(1) FROM dbo.RouteStops WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID AND IsOpen = 1;";
+        using var route = new SqlCommand(routeSql, connection, transaction);
+        route.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+        if (Convert.ToInt32(route.ExecuteScalar()) > 0)
+            throw new InvalidOperationException("Đơn đang nằm trong tuyến chưa hoàn tất. Hãy hủy tuyến trước khi sửa kiện hàng hoặc hàng hóa.");
     }
 
     private static Package MapPackage(SqlDataReader reader)

@@ -99,6 +99,11 @@ public sealed class OrderPackageService : IOrderPackageService
             throw new ValidationException("Chỉ có thể sửa kiện hàng và hàng hóa khi đơn đang chờ xử lý hoặc đã xác nhận.");
         }
 
+        if (_packageRepository.HasOpenRoute(orderId))
+        {
+            throw new ValidationException("Đơn đang nằm trong tuyến chưa hoàn tất. Hãy hủy tuyến trước khi sửa kiện hàng hoặc hàng hóa.");
+        }
+
         if (order.PaymentStatus is PaymentStatus.Pending or PaymentStatus.Paid)
         {
             throw new ValidationException("Không thể sửa nội dung đơn khi thanh toán MoMo đang chờ hoặc đã hoàn tất.");

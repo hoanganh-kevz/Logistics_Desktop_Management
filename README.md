@@ -10,16 +10,23 @@
 
 ## Chạy ứng dụng
 
-1. Mở `Database/CreateDatabase.sql` trong SQL Server Management Studio và chạy script để tạo/cập nhật `LogisticsDesktopDB`.
-2. Chạy `Database/SeedData.sql` để thêm dữ liệu demo. Script có thể chạy lại mà không nhân đôi các bản ghi demo.
-3. Chạy `Database/SeedDemoScale.sql` để tạo bộ dữ liệu lớn: tổng cộng khoảng 500 khách hàng, 100 tài xế và 1.000 đơn hàng demo. Mỗi đơn liên kết đến khách hàng và tài xế qua khóa ngoại; lịch sử trạng thái liên kết về đơn hàng. Script có khóa demo ổn định nên có thể chạy lại mà không nhân đôi dữ liệu. Script không tạo thanh toán MoMo giả.
-4. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
+1. Mở `Database/CreateDatabase.sql` trong SQL Server Management Studio và chạy để tạo/cập nhật `LogisticsDesktopDB` cùng các bảng nghiệp vụ hiện tại.
+2. Chạy `Database/SeedData.sql` để thêm dữ liệu cơ bản. Script có thể chạy lại mà không nhân đôi bản ghi demo.
+3. Chạy `Database/SeedDemoScale.sql` nếu cần dữ liệu lớn: khoảng 500 khách hàng, 100 tài xế và 1.000 đơn hàng. Script không tạo thanh toán MoMo giả.
+4. Chạy `Database/SeedInventory.sql` để tạo kho, vật tư và tồn đầu kỳ. Chạy `Database/SeedFleet.sql` sau `SeedDemoScale.sql` để tạo 10 xe demo, tối đa 8 phân công tài xế và lịch bảo trì mẫu.
+5. Chạy `Database/SeedDispatch.sql` sau `SeedFleet.sql` nếu muốn có sẵn một tuyến demo. Script chọn đơn chưa nằm trong tuyến mở, chọn xe/tài xế sẵn sàng, kiểm tra sức chứa và không tạo trùng tuyến khi chạy lại.
+6. Bảng lương tài xế được lưu trong cùng database. Lương kỳ = lương cơ bản + phụ cấp nhiên liệu + số đơn giao thành công trong kỳ × thưởng mỗi đơn. Mở từ menu **Bảng lương tài xế** bằng tài khoản quản trị viên.
+6. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
 
    ```text
    Server=localhost\SQLEXPRESS;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;
    ```
 
-5. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
+7. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
+
+### Cập nhật database đã có dữ liệu
+
+`Database/CreateDatabase.sql` là script khởi tạo/cập nhật đầy đủ cho phiên bản hiện tại. Với database cũ cần giữ dữ liệu, chạy những migration còn thiếu trong `Database/Migrations` theo thứ tự phụ thuộc: `20261214_AddPackagesAndOrderDetails.sql`, `20261214_AddUserAccounts.sql`, `20261214_AddInventory.sql`, `20261214_AddFleetManagement.sql`, `20261214_AddDispatchRoutes.sql`, rồi `20261214_AddDriverPayroll.sql`. Các script migration nhắm tới database duy nhất `LogisticsDesktopDB`; kiểm tra database đích trước khi chạy. Chỉ chạy lại các script seed khi cần thêm hoặc cập nhật dữ liệu demo.
 
 ## Thanh toán QR MoMo (Sandbox)
 
@@ -62,13 +69,22 @@ WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm packag
 
 ## Các project
 
-- **LogisticsDesktop.GUI**: các Windows Form và điều hướng; gọi BLL, không chứa câu lệnh SQL.
-- **LogisticsDesktop.BLL**: kiểm tra dữ liệu đầu vào và điều phối các thao tác nghiệp vụ qua repository.
-- **LogisticsDesktop.DAL**: kết nối SQL Server bằng ADO.NET `Microsoft.Data.SqlClient`; tất cả truy vấn đều dùng tham số.
-- **LogisticsDesktop.DTO**: mô hình `Customer`, `Order`, `Driver`, `OrderStatusHistory`, `Payment` và trạng thái đơn hàng/thanh toán.
+- **LogisticsDesktop.GUI**: các Windows Form cho khách hàng, đơn hàng, tài xế, kho, đội xe, điều phối, báo cáo và thanh toán; Form gọi BLL, không chứa câu lệnh SQL.
+- **LogisticsDesktop.BLL**: kiểm tra dữ liệu, phân quyền và điều phối các thao tác nghiệp vụ qua repository.
+- **LogisticsDesktop.DAL**: kết nối SQL Server bằng ADO.NET `Microsoft.Data.SqlClient`; truy vấn dùng tham số và các thao tác nhiều bảng được gói trong transaction.
+- **LogisticsDesktop.DTO**: mô hình logistics, thanh toán, kho, phương tiện, phân công, tuyến giao và các lớp OOP `Person`/`Staff` cùng các lớp nhân sự chuyên biệt.
 - **Database**: script tạo/cập nhật database, bảng, khóa và dữ liệu demo.
 
 Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
+
+## Kho, đội xe và điều phối
+
+- **Quản lý kho** ghi nhận vật tư, tồn kho theo kho và lịch sử nhập/xuất. Số dư được cập nhật cùng giao dịch với phiếu kho.
+- **Đội xe** quản lý phương tiện, lịch sử phân công tài xế và bảo trì. Không thể thu hồi phân công khi xe/tài xế còn tuyến đã lên kế hoạch hoặc đang chạy.
+- **Điều phối và theo dõi** cho phép lập tuyến từ các đơn đủ điều kiện, chọn một phân công xe/tài xế đang hiệu lực và sắp thứ tự điểm giao. Trọng lượng kiện được cộng để kiểm tra tải trọng xe trước khi lưu tuyến. Khi bắt đầu tuyến, đơn được chuyển sang `InTransit`; kết quả giao thành công cập nhật đơn, kiện và lịch sử trạng thái trong cùng transaction.
+- Trạng thái kiện hiển thị bằng tiếng Việt; khi xe khởi hành, kiện chuyển sang đang giao. Giao thất bại được lưu trên kiện và tuyến để có thể điều phối lại.
+- Tài khoản tài xế chỉ xem tuyến gắn với hồ sơ của mình và cập nhật tiến độ tuyến đó. Quản trị viên/điều phối viên lập và quản lý tuyến.
+- Không xóa đơn đã có lịch sử tuyến để giữ quan hệ khóa ngoại và dữ liệu đối chiếu. Không đổi trạng thái hoặc tài xế của đơn khi điểm giao còn mở; hãy hoàn tất hoặc hủy tuyến trước.
 
 ## Báo cáo nghiệp vụ
 

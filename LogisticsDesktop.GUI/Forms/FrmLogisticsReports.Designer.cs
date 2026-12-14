@@ -139,7 +139,7 @@ partial class FrmLogisticsReports
         btnLoad.BackColor = Color.FromArgb(41, 128, 185);
         btnLoad.FlatStyle = FlatStyle.Flat;
         btnLoad.ForeColor = Color.White;
-        btnLoad.Location = new Point(996, 137);
+        btnLoad.Location = new System.Drawing.Point(627, 137);
         btnLoad.Name = "btnLoad";
         btnLoad.Size = new Size(135, 36);
         btnLoad.TabIndex = 9;
@@ -150,7 +150,7 @@ partial class FrmLogisticsReports
         // btnExport
         //
         btnExport.Enabled = false;
-        btnExport.Location = new Point(1142, 137);
+        btnExport.Location = new System.Drawing.Point(794, 137);
         btnExport.Name = "btnExport";
         btnExport.Size = new Size(140, 36);
         btnExport.TabIndex = 10;
@@ -161,7 +161,7 @@ partial class FrmLogisticsReports
         // btnViewRdlc
         //
         btnViewRdlc.Enabled = false;
-        btnViewRdlc.Location = new Point(846, 137);
+        btnViewRdlc.Location = new System.Drawing.Point(454, 137);
         btnViewRdlc.Name = "btnViewRdlc";
         btnViewRdlc.Size = new Size(140, 36);
         btnViewRdlc.TabIndex = 11;
@@ -194,14 +194,14 @@ partial class FrmLogisticsReports
         dgvReport.ReadOnly = true;
         dgvReport.RowHeadersVisible = false;
         dgvReport.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvReport.Size = new Size(1260, 536);
+        dgvReport.Size = new System.Drawing.Size(997, 536);
         dgvReport.TabIndex = 12;
         //
         // FrmLogisticsReports
         //
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1320, 800);
+        ClientSize = new System.Drawing.Size(959, 800);
         Controls.Add(dgvReport);
         Controls.Add(lblSummary);
         Controls.Add(btnExport);

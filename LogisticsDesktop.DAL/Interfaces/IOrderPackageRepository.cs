@@ -4,6 +4,8 @@ namespace LogisticsDesktop.DAL.Interfaces;
 
 public interface IOrderPackageRepository
 {
+    bool HasOpenRoute(int orderId);
+
     IReadOnlyList<Package> GetPackages(int orderId);
 
     IReadOnlyList<OrderDetail> GetDetails(int orderId);

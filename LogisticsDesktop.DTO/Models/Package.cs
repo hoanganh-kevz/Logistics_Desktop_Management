@@ -38,6 +38,24 @@ public sealed class Package
     public decimal PhysicalVolumeM3 => LengthCm * WidthCm * HeightCm / 1_000_000m;
 
     public string Dimensions => $"{LengthCm:0.###} × {WidthCm:0.###} × {HeightCm:0.###} cm";
+
+    public string StatusName => Status switch
+    {
+        PackageStatus.Created => "Mới tạo",
+        PackageStatus.WaitingPickup => "Chờ lấy hàng",
+        PackageStatus.PickedUp => "Đã lấy hàng",
+        PackageStatus.InWarehouse => "Đang ở kho",
+        PackageStatus.Sorting => "Đang phân loại",
+        PackageStatus.OutForDelivery => "Đang giao đến khách",
+        PackageStatus.InTransit => "Đang vận chuyển",
+        PackageStatus.Delivered => "Đã giao",
+        PackageStatus.DeliveryFailed => "Giao thất bại",
+        PackageStatus.Returning => "Đang hoàn hàng",
+        PackageStatus.Returned => "Đã hoàn hàng",
+        PackageStatus.Lost => "Thất lạc",
+        PackageStatus.Damaged => "Hư hỏng",
+        _ => Status.ToString()
+    };
 }
 
 public enum PackageStatus

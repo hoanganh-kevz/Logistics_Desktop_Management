@@ -70,7 +70,7 @@ public partial class FrmOrderPackages : Form
             package.IsFragile ? "Có" : "Không",
             package.DeclaredValue,
             package.ItemCategory,
-            package.Status.ToString())).ToList();
+            package.StatusName)).ToList();
 
         dgvPackages.DataSource = rows;
         SetHeader(dgvPackages, nameof(PackageGridRow.Id), "Mã");

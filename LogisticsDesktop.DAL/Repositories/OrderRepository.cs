@@ -160,19 +160,37 @@ public sealed class OrderRepository : IOrderRepository
         using var transaction = connection.BeginTransaction();
 
         const string previousStatusSql = """
-            SELECT Status
+            SELECT Status, DriverID
             FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK)
             WHERE OrderID = @OrderID;
             """;
         using var previousStatusCommand = new SqlCommand(previousStatusSql, connection, transaction);
         previousStatusCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = order.Id;
-        var previousStatusValue = previousStatusCommand.ExecuteScalar();
-        if (previousStatusValue is not string previousStatusText)
+        OrderStatus previousStatus;
+        int? previousDriverId;
+        using (var reader = previousStatusCommand.ExecuteReader())
         {
-            throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {order.Id}.");
+            if (!reader.Read())
+                throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {order.Id}.");
+            previousStatus = ParseStatus(reader.GetString(0));
+            previousDriverId = reader.IsDBNull(1) ? null : reader.GetInt32(1);
         }
 
-        var previousStatus = ParseStatus(previousStatusText);
+        const string activeRouteSql = """
+            SELECT COUNT(1)
+            FROM dbo.RouteStops WITH (UPDLOCK, HOLDLOCK)
+            WHERE OrderID = @OrderID AND IsOpen = 1;
+            """;
+        using (var routeCommand = new SqlCommand(activeRouteSql, connection, transaction))
+        {
+            routeCommand.Parameters.Add("@OrderID", SqlDbType.Int).Value = order.Id;
+            if (Convert.ToInt32(routeCommand.ExecuteScalar()) > 0 &&
+                (previousStatus != order.Status || previousDriverId != order.DriverId))
+            {
+                throw new InvalidOperationException(
+                    "Đơn đang nằm trong tuyến chưa hoàn tất. Hãy cập nhật tiến độ hoặc hủy tuyến trước khi đổi trạng thái/tài xế.");
+            }
+        }
 
         // Đơn hàng đã giữ khóa cập nhật; việc kiểm tra trong cùng transaction ngăn đổi phí
         // đúng lúc một yêu cầu MoMo đang được tạo ở máy khác.
@@ -236,6 +254,14 @@ public sealed class OrderRepository : IOrderRepository
             {
                 throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {orderId}.");
             }
+        }
+
+        const string routeHistorySql = "SELECT COUNT(1) FROM dbo.RouteStops WITH (UPDLOCK, HOLDLOCK) WHERE OrderID = @OrderID;";
+        using (var routeHistory = new SqlCommand(routeHistorySql, connection, transaction))
+        {
+            routeHistory.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
+            if (Convert.ToInt32(routeHistory.ExecuteScalar()) > 0)
+                throw new InvalidOperationException("Không thể xóa đơn đã có lịch sử điều phối; dữ liệu này được giữ để đối chiếu tuyến giao.");
         }
 
         const string activePaymentSql = """

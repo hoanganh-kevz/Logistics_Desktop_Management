@@ -26,6 +26,13 @@ public static class ServiceFactory
         return new DriverService(driverRepository);
     }
 
+    public static IDriverPayrollService CreateDriverPayrollService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var payrollRepository = new DriverPayrollRepository(connectionFactory);
+        return new DriverPayrollService(payrollRepository);
+    }
+
     public static IReportService CreateReportService()
     {
         var connectionFactory = new DbConnectionFactory();
@@ -46,6 +53,27 @@ public static class ServiceFactory
         var orderRepository = new OrderRepository(connectionFactory);
         var packageRepository = new OrderPackageRepository(connectionFactory);
         return new OrderPackageService(packageRepository, orderRepository);
+    }
+
+    public static IInventoryService CreateInventoryService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var inventoryRepository = new InventoryRepository(connectionFactory);
+        return new InventoryService(inventoryRepository);
+    }
+
+    public static IFleetService CreateFleetService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var fleetRepository = new FleetRepository(connectionFactory);
+        return new FleetService(fleetRepository);
+    }
+
+    public static IDispatchService CreateDispatchService()
+    {
+        var connectionFactory = new DbConnectionFactory();
+        var dispatchRepository = new DispatchRepository(connectionFactory);
+        return new DispatchService(dispatchRepository);
     }
 
     public static IShippingFeeCalculator CreateShippingFeeCalculator() => new ShippingFeeCalculator();

@@ -20,7 +20,8 @@ public sealed class DriverRepository : IDriverRepository
     public IReadOnlyList<Driver> GetAll()
     {
         const string sql = """
-            SELECT DriverID, FullName, PhoneNumber, LicenseNumber, IsActive
+            SELECT DriverID, FullName, PhoneNumber, LicenseNumber, IsActive,
+                   BaseSalary, FuelAllowance, BonusPerDelivery
             FROM dbo.Drivers
             ORDER BY FullName;
             """;
@@ -50,7 +51,8 @@ public sealed class DriverRepository : IDriverRepository
         }
 
         const string sql = """
-            SELECT DriverID, FullName, PhoneNumber, LicenseNumber, IsActive
+            SELECT DriverID, FullName, PhoneNumber, LicenseNumber, IsActive,
+                   BaseSalary, FuelAllowance, BonusPerDelivery
             FROM dbo.Drivers
             WHERE FullName LIKE @Keyword
                OR PhoneNumber LIKE @Keyword
@@ -121,24 +123,49 @@ public sealed class DriverRepository : IDriverRepository
             """;
 
         using var connection = _connectionFactory.CreateConnection();
-        using var command = new SqlCommand(sql, connection);
-
-        AddDriverParameters(command, driver);
-
-        command.Parameters.Add("@DriverID", SqlDbType.Int)
-            .Value = driver.Id;
-
         connection.Open();
+        using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-        if (command.ExecuteNonQuery() == 0)
+        try
         {
-            throw new KeyNotFoundException(
-                $"Không tìm thấy tài xế có mã {driver.Id}.");
+            const string lockDriverSql = "SELECT DriverID FROM dbo.Drivers WITH (UPDLOCK, HOLDLOCK) WHERE DriverID = @DriverID;";
+            using (var lockDriver = new SqlCommand(lockDriverSql, connection, transaction))
+            {
+                lockDriver.Parameters.Add("@DriverID", SqlDbType.Int).Value = driver.Id;
+                if (lockDriver.ExecuteScalar() is null)
+                    throw new KeyNotFoundException($"Không tìm thấy tài xế có mã {driver.Id}.");
+            }
+
+            if (!driver.IsActive)
+            {
+                const string activeAssignmentSql = """
+                    SELECT COUNT(1)
+                    FROM dbo.DriverVehicleAssignments WITH (UPDLOCK, HOLDLOCK)
+                    WHERE DriverID = @DriverID AND ReleasedAt IS NULL;
+                    """;
+                using var activeAssignment = new SqlCommand(activeAssignmentSql, connection, transaction);
+                activeAssignment.Parameters.Add("@DriverID", SqlDbType.Int).Value = driver.Id;
+                if (Convert.ToInt32(activeAssignment.ExecuteScalar()) > 0)
+                    throw new InvalidOperationException("Hãy thu hồi phân công xe trước khi ngừng hoạt động tài xế.");
+            }
+
+            using var command = new SqlCommand(sql, connection, transaction);
+            AddDriverParameters(command, driver);
+            command.Parameters.Add("@DriverID", SqlDbType.Int).Value = driver.Id;
+            command.ExecuteNonQuery();
+            transaction.Commit();
+        }
+        catch
+        {
+            transaction.Rollback();
+            throw;
         }
     }
 
     public void Delete(int driverId)
     {
+        EnsureDriverHasNoReferences(driverId);
+
         const string sql = """
             DELETE FROM dbo.Drivers
             WHERE DriverID = @DriverID;
@@ -156,6 +183,27 @@ public sealed class DriverRepository : IDriverRepository
         {
             throw new KeyNotFoundException(
                 $"Không tìm thấy tài xế có mã {driverId}.");
+        }
+    }
+
+    private void EnsureDriverHasNoReferences(int driverId)
+    {
+        const string sql = """
+            SELECT
+                (SELECT COUNT(1) FROM dbo.Orders WHERE DriverID = @DriverID) +
+                (SELECT COUNT(1) FROM dbo.UserAccounts WHERE DriverID = @DriverID) +
+                (SELECT COUNT(1) FROM dbo.DriverVehicleAssignments WHERE DriverID = @DriverID);
+            """;
+
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.Add("@DriverID", SqlDbType.Int).Value = driverId;
+        connection.Open();
+
+        if (Convert.ToInt32(command.ExecuteScalar()) > 0)
+        {
+            throw new InvalidOperationException(
+                "Tài xế đã liên kết với đơn hàng, tài khoản hoặc lịch sử phân công. Hãy ngừng hoạt động thay vì xóa để giữ dữ liệu lịch sử.");
         }
     }
 
@@ -229,7 +277,10 @@ public sealed class DriverRepository : IDriverRepository
             FullName = reader.GetString(reader.GetOrdinal("FullName")),
             PhoneNumber = reader.GetString(reader.GetOrdinal("PhoneNumber")),
             LicenseNumber = reader.GetString(reader.GetOrdinal("LicenseNumber")),
-            IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive"))
+            IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive")),
+            BaseSalary = reader.GetDecimal(reader.GetOrdinal("BaseSalary")),
+            FuelAllowance = reader.GetDecimal(reader.GetOrdinal("FuelAllowance")),
+            BonusPerDelivery = reader.GetDecimal(reader.GetOrdinal("BonusPerDelivery"))
         };
     }
 }
