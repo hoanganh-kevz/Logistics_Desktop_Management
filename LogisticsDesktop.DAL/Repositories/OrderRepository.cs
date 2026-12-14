@@ -49,6 +49,62 @@ public sealed class OrderRepository : IOrderRepository
         return orders.AsReadOnly();
     }
 
+    public IReadOnlyList<Order> GetPage(string? keyword, int offset, int pageSize)
+    {
+        ValidatePaging(offset, pageSize);
+        const string filter = """
+            WHERE @Keyword = N'' OR o.OrderCode LIKE @Pattern OR c.CustomerName LIKE @Pattern
+                OR o.RecipientName LIKE @Pattern OR o.RecipientPhone LIKE @Pattern
+                OR o.DeliveryAddress LIKE @Pattern OR o.Status LIKE @Pattern
+                OR d.FullName LIKE @Pattern
+            """;
+
+        var normalizedKeyword = NormalizeSearchKeyword(keyword);
+        var orders = new List<Order>();
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(
+            $"""
+            {SelectColumns}
+            {filter}
+            ORDER BY o.OrderDate DESC, o.OrderID DESC
+            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
+            """,
+            connection);
+        AddOrderSearchParameters(command, normalizedKeyword);
+        command.Parameters.Add("@Offset", SqlDbType.Int).Value = offset;
+        command.Parameters.Add("@PageSize", SqlDbType.Int).Value = pageSize;
+        connection.Open();
+
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            orders.Add(MapOrder(reader));
+        }
+
+        return orders.AsReadOnly();
+    }
+
+    public int GetCount(string? keyword)
+    {
+        const string sql = """
+            SELECT COUNT(1)
+            FROM dbo.Orders AS o
+            INNER JOIN dbo.Customers AS c ON c.CustomerID = o.CustomerID
+            LEFT JOIN dbo.Drivers AS d ON d.DriverID = o.DriverID
+            WHERE @Keyword = N'' OR o.OrderCode LIKE @Pattern OR c.CustomerName LIKE @Pattern
+                OR o.RecipientName LIKE @Pattern OR o.RecipientPhone LIKE @Pattern
+                OR o.DeliveryAddress LIKE @Pattern OR o.Status LIKE @Pattern
+                OR d.FullName LIKE @Pattern;
+            """;
+
+        var normalizedKeyword = NormalizeSearchKeyword(keyword);
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        AddOrderSearchParameters(command, normalizedKeyword);
+        connection.Open();
+        return Convert.ToInt32(command.ExecuteScalar());
+    }
+
     /// <summary>Lấy riêng một đơn để BLL không phải tải toàn bộ danh sách khi bắt đầu thanh toán.</summary>
     public Order? GetById(int orderId)
     {
@@ -68,15 +124,15 @@ public sealed class OrderRepository : IOrderRepository
         }
 
         const string filter = """
-            WHERE o.OrderCode LIKE @Keyword OR c.CustomerName LIKE @Keyword
-                OR o.RecipientName LIKE @Keyword OR o.RecipientPhone LIKE @Keyword
-                OR o.DeliveryAddress LIKE @Keyword OR o.Status LIKE @Keyword
-                OR d.FullName LIKE @Keyword
+            WHERE @Keyword = N'' OR o.OrderCode LIKE @Pattern OR c.CustomerName LIKE @Pattern
+                OR o.RecipientName LIKE @Pattern OR o.RecipientPhone LIKE @Pattern
+                OR o.DeliveryAddress LIKE @Pattern OR o.Status LIKE @Pattern
+                OR d.FullName LIKE @Pattern
             """;
         var orders = new List<Order>();
         using var connection = _connectionFactory.CreateConnection();
         using var command = new SqlCommand($"{SelectColumns} {filter} ORDER BY o.OrderDate DESC, o.OrderID DESC;", connection);
-        command.Parameters.Add("@Keyword", SqlDbType.NVarChar, 255).Value = $"%{keyword.Trim()}%";
+        AddOrderSearchParameters(command, NormalizeSearchKeyword(keyword));
         connection.Open();
 
         using var reader = command.ExecuteReader();
@@ -383,6 +439,36 @@ public sealed class OrderRepository : IOrderRepository
         shippingFeeParameter.Value = order.ShippingFee;
         command.Parameters.Add("@Status", SqlDbType.NVarChar, 20).Value = order.Status.ToString();
         command.Parameters.Add("@ServiceType", SqlDbType.NVarChar, 20).Value = order.ServiceType.ToString();
+    }
+
+    private static void AddOrderSearchParameters(SqlCommand command, string keyword)
+    {
+        command.Parameters.Add("@Keyword", SqlDbType.NVarChar, 255).Value = keyword;
+        command.Parameters.Add("@Pattern", SqlDbType.NVarChar, 257).Value = $"%{keyword}%";
+    }
+
+    private static string NormalizeSearchKeyword(string? keyword)
+    {
+        var normalizedKeyword = keyword?.Trim() ?? string.Empty;
+        if (normalizedKeyword.Length > 255)
+        {
+            throw new ArgumentOutOfRangeException(nameof(keyword), "Từ khóa tìm kiếm không được vượt quá 255 ký tự.");
+        }
+
+        return normalizedKeyword;
+    }
+
+    private static void ValidatePaging(int offset, int pageSize)
+    {
+        if (offset < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(offset), "Offset không được âm.");
+        }
+
+        if (pageSize is < 1 or > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(pageSize), "Kích thước trang phải từ 1 đến 100 bản ghi.");
+        }
     }
 
     private static Order MapOrder(SqlDataReader reader)

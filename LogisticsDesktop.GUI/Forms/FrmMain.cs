@@ -1,89 +1,55 @@
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.BLL.Services;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.GUI.Composition;
 
 namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmMain : Form
 {
-    private readonly ICustomerService _customerService;
-    private readonly IOrderService _orderService;
-    private readonly IPaymentService _paymentService;
-    private readonly IDriverService _driverService;
-    private readonly IInventoryService _inventoryService;
-    private readonly IFleetService _fleetService;
-    private readonly IDispatchService _dispatchService;
-    private readonly IDriverPayrollService _driverPayrollService;
-    private readonly IReportService _reportService;
+    private readonly ICustomerService _customerService = null!;
+    private readonly IOrderService _orderService = null!;
+    private readonly IPaymentService _paymentService = null!;
+    private readonly IDriverService _driverService = null!;
+    private readonly IInventoryService _inventoryService = null!;
+    private readonly IFleetService _fleetService = null!;
+    private readonly IDispatchService _dispatchService = null!;
+    private readonly IDriverPayrollService _driverPayrollService = null!;
+    private readonly IReportService _reportService = null!;
+    private readonly IOrderPackageService _orderPackageService = null!;
+    private readonly IShippingFeeCalculator _shippingFeeCalculator = null!;
     private readonly UserAccount _currentUser;
-    private readonly IUserAccountService? _userAccountService;
+    private readonly IUserAccountService? _userAccountService = null;
 
     public FrmMain()
-        : this(ServiceFactory.CreateServices(), ServiceFactory.CreateDriverService())
-    {
-    }
-
-    private FrmMain(
-        (ICustomerService CustomerService, IOrderService OrderService, IPaymentService PaymentService) services,
-        IDriverService driverService)
-        : this(services.CustomerService, services.OrderService, services.PaymentService, driverService)
-    {
-    }
-
-    public FrmMain(ICustomerService customerService, IOrderService orderService, IDriverService driverService)
-        : this(customerService, orderService, ServiceFactory.CreateServices().PaymentService, driverService)
-    {
-    }
-
-    public FrmMain(ICustomerService customerService, IOrderService orderService, IPaymentService paymentService, IDriverService driverService)
-        : this(customerService, orderService, paymentService, driverService, ServiceFactory.CreateReportService())
-    {
-    }
-
-    public FrmMain(
-        ICustomerService customerService,
-        IOrderService orderService,
-        IPaymentService paymentService,
-        IDriverService driverService,
-        IReportService reportService)
-        : this(
-            new UserAccount
-            {
-                Id = 1,
-                Username = "designer",
-                DisplayName = "Quản trị viên",
-                Role = UserRole.Administrator
-            },
-            null,
-            customerService,
-            orderService,
-            paymentService,
-            driverService,
-            reportService)
-    {
-    }
-
-    public FrmMain(
-        UserAccount currentUser,
-        IUserAccountService? userAccountService,
-        ICustomerService customerService,
-        IOrderService orderService,
-        IPaymentService paymentService,
-        IDriverService driverService,
-        IReportService reportService)
     {
         InitializeComponent();
+        _currentUser = new UserAccount
+        {
+            Id = 1,
+            Username = "designer",
+            DisplayName = "Quản trị viên",
+            Role = UserRole.Administrator
+        };
+    }
+
+    internal FrmMain(UserAccount currentUser, ApplicationServices services)
+        : this()
+    {
         _currentUser = currentUser ?? throw new ArgumentNullException(nameof(currentUser));
-        _userAccountService = userAccountService;
-        _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
-        _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
-        _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
-        _driverService = driverService ?? throw new ArgumentNullException(nameof(driverService));
-        _inventoryService = ServiceFactory.CreateInventoryService();
-        _fleetService = ServiceFactory.CreateFleetService();
-        _dispatchService = ServiceFactory.CreateDispatchService();
-        _driverPayrollService = ServiceFactory.CreateDriverPayrollService();
-        _reportService = reportService ?? throw new ArgumentNullException(nameof(reportService));
+        ArgumentNullException.ThrowIfNull(services);
+        _userAccountService = services.UserAccountService;
+        _customerService = services.CustomerService;
+        _orderService = services.OrderService;
+        _paymentService = services.PaymentService;
+        _driverService = services.DriverService;
+        _inventoryService = services.InventoryService;
+        _fleetService = services.FleetService;
+        _dispatchService = services.DispatchService;
+        _driverPayrollService = services.DriverPayrollService;
+        _reportService = services.ReportService;
+        _orderPackageService = services.OrderPackageService;
+        _shippingFeeCalculator = services.ShippingFeeCalculator;
 
         lblSubtitle.Text = $"Xin chào {_currentUser.DisplayName} · {GetRoleName(_currentUser.Role)}";
         ApplyPermissions();
@@ -108,7 +74,13 @@ public partial class FrmMain : Form
         if (!EnsurePermission(AppPermission.ManageOrders)) return;
         try
         {
-            using var form = new FrmOrder(_customerService, _orderService, _paymentService, _driverService);
+            using var form = new FrmOrder(
+                _customerService,
+                _orderService,
+                _paymentService,
+                _driverService,
+                _orderPackageService,
+                _shippingFeeCalculator);
             form.ShowDialog(this);
         }
         catch (Exception ex)
@@ -254,7 +226,7 @@ public partial class FrmMain : Form
         btnFleet.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageFleet);
         btnDispatch.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageDispatch) ||
                               AuthorizationService.CanAccess(_currentUser, AppPermission.UpdateRouteProgress);
-        btnDispatch.Text = _currentUser.Role == UserRole.Driver ? "Lộ trình của tôi" : "Điều phối & theo dõi";
+        btnDispatch.Text = _currentUser.Role == UserRole.Driver ? "Lộ trình của tôi" : "Điều phối và theo dõi";
         btnReports.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ViewReports);
         btnPaymentReport.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ReconcilePayments);
         btnPayrollReport.Visible = _currentUser.Role == UserRole.Administrator;

@@ -1,5 +1,4 @@
 using LogisticsDesktop.BLL.Interfaces;
-using LogisticsDesktop.BLL.Services;
 using LogisticsDesktop.DTO.Models;
 using System.ComponentModel;
 
@@ -7,45 +6,21 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmOrder : Form
 {
-    private readonly ICustomerService _customerService;
-    private readonly IOrderService _orderService;
-    private readonly IPaymentService _paymentService;
-    private readonly IDriverService _driverService;
-    private readonly IOrderPackageService _orderPackageService;
-    private readonly IShippingFeeCalculator _shippingFeeCalculator;
+    private const int PageSize = 50;
+    private readonly ICustomerService _customerService = null!;
+    private readonly IOrderService _orderService = null!;
+    private readonly IPaymentService _paymentService = null!;
+    private readonly IDriverService _driverService = null!;
+    private readonly IOrderPackageService _orderPackageService = null!;
+    private readonly IShippingFeeCalculator _shippingFeeCalculator = null!;
     private int? _selectedOrderId;
+    private int _currentPage = 1;
+    private string _currentKeyword = string.Empty;
 
     public FrmOrder()
-        : this(ServiceFactory.CreateServices(), ServiceFactory.CreateDriverService())
     {
-    }
-
-    private FrmOrder(
-        (ICustomerService CustomerService, IOrderService OrderService, IPaymentService PaymentService) services,
-        IDriverService driverService)
-        : this(services.CustomerService, services.OrderService, services.PaymentService, driverService)
-    {
-    }
-
-    public FrmOrder(ICustomerService customerService, IOrderService orderService)
-        : this(customerService, orderService, ServiceFactory.CreateServices().PaymentService,
-            ServiceFactory.CreateDriverService())
-    {
-    }
-
-    public FrmOrder(ICustomerService customerService, IOrderService orderService, IPaymentService paymentService)
-        : this(customerService, orderService, paymentService, ServiceFactory.CreateDriverService())
-    {
-    }
-
-    public FrmOrder(
-        ICustomerService customerService,
-        IOrderService orderService,
-        IPaymentService paymentService,
-        IDriverService driverService)
-        : this(customerService, orderService, paymentService, driverService,
-            ServiceFactory.CreateOrderPackageService(), ServiceFactory.CreateShippingFeeCalculator())
-    {
+        InitializeComponent();
+        Load += FrmOrder_Load;
     }
 
     public FrmOrder(
@@ -55,8 +30,8 @@ public partial class FrmOrder : Form
         IDriverService driverService,
         IOrderPackageService orderPackageService,
         IShippingFeeCalculator shippingFeeCalculator)
+        : this()
     {
-        InitializeComponent();
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
         _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
@@ -67,15 +42,13 @@ public partial class FrmOrder : Form
         {
             ConfigureGrid();
         }
-
-        Load += FrmOrder_Load;
     }
 
     private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
     private void FrmOrder_Load(object? sender, EventArgs e)
     {
-        if (IsDesignTime)
+        if (IsDesignTime || _orderService is null)
         {
             return;
         }
@@ -84,8 +57,8 @@ public partial class FrmOrder : Form
         {
             LoadCustomers();
             LoadShippingServiceTypes();
-            LoadOrders();
             ClearInput();
+            LoadOrders();
         });
     }
 
@@ -107,8 +80,8 @@ public partial class FrmOrder : Form
         RunSafely(() =>
         {
             var orderId = _orderService.Add(order);
-            LoadOrders();
             ClearInput();
+            LoadOrders();
             MessageBox.Show($"Đã thêm đơn hàng {order.OrderCode} (ID: {orderId}).", "Thành công",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         });
@@ -143,8 +116,8 @@ public partial class FrmOrder : Form
         RunSafely(() =>
         {
             _orderService.Update(order, txtGhiChuTrangThai.Text);
-            LoadOrders();
             ClearInput();
+            LoadOrders();
             MessageBox.Show("Đã cập nhật đơn hàng.", "Thành công",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         });
@@ -168,14 +141,19 @@ public partial class FrmOrder : Form
         RunSafely(() =>
         {
             _orderService.Delete(selectedOrder.Id);
-            LoadOrders();
             ClearInput();
+            LoadOrders();
         });
     }
 
     private void btnTimKiem_Click(object? sender, EventArgs e)
     {
-        RunSafely(() => BindOrders(_orderService.Search(txtTimKiem.Text.Trim())));
+        RunSafely(() =>
+        {
+            _currentKeyword = txtTimKiem.Text.Trim();
+            _currentPage = 1;
+            LoadOrders();
+        });
     }
 
     private void btnLamMoi_Click(object? sender, EventArgs e)
@@ -184,10 +162,27 @@ public partial class FrmOrder : Form
         {
             LoadCustomers();
             LoadDrivers();
-            LoadOrders();
             ClearInput();
+            LoadOrders();
             dgvDonHang.ClearSelection();
         });
+    }
+
+    private void btnPreviousOrderPage_Click(object? sender, EventArgs e)
+    {
+        if (_currentPage <= 1)
+        {
+            return;
+        }
+
+        _currentPage--;
+        RunSafely(LoadOrders);
+    }
+
+    private void btnNextOrderPage_Click(object? sender, EventArgs e)
+    {
+        _currentPage++;
+        RunSafely(LoadOrders);
     }
 
     private void btnXemLichSu_Click(object? sender, EventArgs e)
@@ -312,7 +307,7 @@ public partial class FrmOrder : Form
             {
                 btnThanhToanMomo.Text = "Thanh toán MoMo";
                 btnThanhToanMomo.Enabled = true;
-                RunSafely(() => BindOrders(_orderService.Search(txtTimKiem.Text.Trim())));
+                RunSafely(LoadOrders);
             }
         }
     }
@@ -459,7 +454,16 @@ public partial class FrmOrder : Form
         }
     }
 
-    private void LoadOrders() => BindOrders(_orderService.GetAll());
+    private void LoadOrders()
+    {
+        var totalCount = _orderService.GetCount(_currentKeyword);
+        var pageCount = Math.Max(1, (int)Math.Ceiling(totalCount / (double)PageSize));
+        _currentPage = Math.Clamp(_currentPage, 1, pageCount);
+        BindOrders(_orderService.GetPage(_currentKeyword, _currentPage, PageSize));
+        lblOrderPageInfo.Text = $"Trang {_currentPage}/{pageCount} · {totalCount} đơn hàng";
+        btnPreviousOrderPage.Enabled = _currentPage > 1;
+        btnNextOrderPage.Enabled = _currentPage < pageCount;
+    }
 
     private void BindOrders(IReadOnlyList<Order> orders)
     {
@@ -480,6 +484,8 @@ public partial class FrmOrder : Form
         cboTrangThai.SelectedValue = OrderStatus.Pending;
         cboServiceType.SelectedValue = ShippingServiceType.Standard;
         txtTimKiem.Clear();
+        _currentKeyword = string.Empty;
+        _currentPage = 1;
         txtGhiChuTrangThai.Clear();
         dgvDonHang.ClearSelection();
     }

@@ -2,6 +2,28 @@
 
 Ứng dụng Windows Forms quản lý khách hàng và đơn hàng vận chuyển, viết bằng C#/.NET 10 LTS theo kiến trúc GUI – BLL – DAL – DTO.
 
+## Phân chia các lớp
+
+```mermaid
+flowchart LR
+    GUI[GUI · WinForms] --> BLL[BLL · Nghiệp vụ]
+    GUI --> ROOT[Composition root · ServiceFactory] --> DAL
+    BLL --> DAL[DAL · ADO.NET]
+    DAL --> DB[(SQL Server)]
+    GUI -. DTO .-> DTO[DTO dùng chung]
+    BLL -. DTO .-> DTO
+    DAL -. DTO .-> DTO
+```
+
+- `LogisticsDesktop.GUI`: Form thu thập/hiển thị dữ liệu và gọi service của BLL. `Composition/ServiceFactory.cs` là composition root duy nhất, tạo các repository DAL khi ứng dụng khởi động; Form nhận interface qua constructor và không tạo repository.
+- `LogisticsDesktop.BLL`: service, interface service, kiểm tra dữ liệu và quy tắc nghiệp vụ; dùng các hợp đồng repository do DAL cung cấp.
+- `LogisticsDesktop.DAL`: `DbConnectionFactory`, interface/repository ADO.NET và toàn bộ truy vấn tham số hóa.
+- `LogisticsDesktop.DTO`: mô hình nghiệp vụ trong `Models/`, interface dùng chung trong `Interfaces/`, dữ liệu trình bày báo cáo trong `Reports/`.
+
+Danh sách khách hàng và đơn hàng được tìm kiếm, đếm và phân trang ngay trong SQL Server (50 bản ghi mỗi trang); Form không tải toàn bộ lịch sử vào bộ nhớ chỉ để hiển thị một trang.
+
+Lỗi dữ liệu đầu vào được báo từ BLL; lỗi truy xuất được DAL ném lên; GUI hiển thị thông báo phù hợp cho người dùng.
+
 ## Yêu cầu môi trường
 
 - .NET 10 SDK.
@@ -15,14 +37,22 @@
 3. Chạy `Database/SeedDemoScale.sql` nếu cần dữ liệu lớn: khoảng 500 khách hàng, 100 tài xế và 1.000 đơn hàng. Script không tạo thanh toán MoMo giả.
 4. Chạy `Database/SeedInventory.sql` để tạo kho, vật tư và tồn đầu kỳ. Chạy `Database/SeedFleet.sql` sau `SeedDemoScale.sql` để tạo 10 xe demo, tối đa 8 phân công tài xế và lịch bảo trì mẫu.
 5. Chạy `Database/SeedDispatch.sql` sau `SeedFleet.sql` nếu muốn có sẵn một tuyến demo. Script chọn đơn chưa nằm trong tuyến mở, chọn xe/tài xế sẵn sàng, kiểm tra sức chứa và không tạo trùng tuyến khi chạy lại.
-6. Bảng lương tài xế được lưu trong cùng database. Lương kỳ = lương cơ bản + phụ cấp nhiên liệu + số đơn giao thành công trong kỳ × thưởng mỗi đơn. Mở từ menu **Bảng lương tài xế** bằng tài khoản quản trị viên.
-6. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
+6. Bảng lương tài xế được lưu trong cùng database. Lương tháng = lương cơ bản + phụ cấp nhiên liệu + số đơn giao thành công trong tháng × thưởng mỗi đơn. Mở từ menu **Bảng lương tài xế** bằng tài khoản quản trị viên.
+7. Mặc định, ứng dụng dùng Windows Authentication với `(localdb)\MSSQLLocalDB`. Nếu dùng instance khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING`, ví dụ:
 
    ```text
    Server=localhost\SQLEXPRESS;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;
    ```
 
-7. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
+   Nếu LocalDB báo lỗi khởi tạo nhưng máy có SQL Server mặc định, chạy `Database/CreateDatabase.sql` và các script seed trên instance `.`. Sau đó đặt connection string cho tài khoản Windows đang chạy Visual Studio:
+
+   ```powershell
+   [Environment]::SetEnvironmentVariable('LOGISTICS_SQLSERVER_CONNECTION_STRING', 'Server=.;Database=LogisticsDesktopDB;Integrated Security=True;Encrypt=False;TrustServerCertificate=True;', 'User')
+   ```
+
+   Đóng rồi mở lại Visual Studio để ứng dụng nhận biến môi trường mới. `Encrypt=False` chỉ dùng cho SQL Server cục bộ khi cấu hình TLS của máy chưa sẵn sàng; với máy chủ từ xa, cấu hình chứng chỉ TLS hợp lệ.
+
+8. Mở `LogisticsDesktop.slnx` bằng Visual Studio 2026 (18.0+), chọn `LogisticsDesktop.GUI` làm startup project và chạy ứng dụng. Có thể mở từng Form bằng **View Designer** trong Solution Explorer.
 
 ### Cập nhật database đã có dữ liệu
 
@@ -75,7 +105,7 @@ WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm packag
 - **LogisticsDesktop.DTO**: mô hình logistics, thanh toán, kho, phương tiện, phân công, tuyến giao và các lớp OOP `Person`/`Staff` cùng các lớp nhân sự chuyên biệt.
 - **Database**: script tạo/cập nhật database, bảng, khóa và dữ liệu demo.
 
-Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
+Project references: GUI → BLL/DAL/DTO (GUI chỉ dùng DAL trong composition root), BLL → DAL/DTO, DAL → DTO.
 
 ## Kho, đội xe và điều phối
 

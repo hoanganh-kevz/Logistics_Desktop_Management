@@ -1,6 +1,7 @@
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.DTO.Reports;
 using System.ComponentModel.DataAnnotations;
 
 namespace LogisticsDesktop.BLL.Services;

@@ -646,7 +646,7 @@ partial class FrmInventory
         btnMovementRecord.Name = "btnMovementRecord";
         btnMovementRecord.Text = "Ghi phiếu nhập / xuất";
         btnMovementRecord.Click += btnMovementRecord_Click;
-        btnMovementRefresh.Location = new Point(735, 80);
+        btnMovementRefresh.Location = new Point(927, 31);
         btnMovementRefresh.Size = new Size(145, 38);
         btnMovementRefresh.Name = "btnMovementRefresh";
         btnMovementRefresh.Text = "Làm mới lịch sử";

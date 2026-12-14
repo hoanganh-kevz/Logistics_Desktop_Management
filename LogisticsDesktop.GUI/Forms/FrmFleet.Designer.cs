@@ -263,15 +263,15 @@ partial class FrmFleet
         lblVehicleSearch.Text = "Tìm xe theo mã, biển số, tài xế";
         txtVehicleSearch.Location = new Point(205, 7);
         txtVehicleSearch.Name = "txtVehicleSearch";
-        txtVehicleSearch.Size = new Size(360, 30);
-        btnVehicleSearch.Location = new Point(575, 5);
+        txtVehicleSearch.Size = new System.Drawing.Size(367, 25);
+        btnVehicleSearch.Location = new System.Drawing.Point(584, 5);
         btnVehicleSearch.Name = "btnVehicleSearch";
-        btnVehicleSearch.Size = new Size(110, 34);
+        btnVehicleSearch.Size = new System.Drawing.Size(138, 34);
         btnVehicleSearch.Text = "Tìm kiếm";
         btnVehicleSearch.Click += btnVehicleSearch_Click;
-        btnVehicleRefresh.Location = new Point(695, 5);
+        btnVehicleRefresh.Location = new System.Drawing.Point(733, 5);
         btnVehicleRefresh.Name = "btnVehicleRefresh";
-        btnVehicleRefresh.Size = new Size(105, 34);
+        btnVehicleRefresh.Size = new System.Drawing.Size(150, 34);
         btnVehicleRefresh.Text = "Làm mới";
         btnVehicleRefresh.Click += btnVehicleRefresh_Click;
         // Vehicle fields
@@ -293,10 +293,10 @@ partial class FrmFleet
         lblVehicleStatus.Location = new Point(1085, 48); lblVehicleStatus.Name = "lblVehicleStatus"; lblVehicleStatus.Size = new Size(165, 22); lblVehicleStatus.Text = "Trạng thái";
         cboVehicleStatus.DropDownStyle = ComboBoxStyle.DropDownList; cboVehicleStatus.Location = new Point(1085, 72); cboVehicleStatus.Name = "cboVehicleStatus"; cboVehicleStatus.Size = new Size(165, 30);
         lblVehicleNotes.Location = new Point(16, 112); lblVehicleNotes.Name = "lblVehicleNotes"; lblVehicleNotes.Size = new Size(300, 22); lblVehicleNotes.Text = "Ghi chú";
-        txtVehicleNotes.Location = new Point(16, 137); txtVehicleNotes.Name = "txtVehicleNotes"; txtVehicleNotes.Size = new Size(620, 30);
-        btnVehicleAdd.Location = new Point(665, 133); btnVehicleAdd.Name = "btnVehicleAdd"; btnVehicleAdd.Size = new Size(135, 38); btnVehicleAdd.Text = "Thêm phương tiện"; btnVehicleAdd.Click += btnVehicleAdd_Click;
-        btnVehicleUpdate.Location = new Point(811, 133); btnVehicleUpdate.Name = "btnVehicleUpdate"; btnVehicleUpdate.Size = new Size(150, 38); btnVehicleUpdate.Text = "Cập nhật"; btnVehicleUpdate.Click += btnVehicleUpdate_Click;
-        btnVehicleClear.Location = new Point(972, 133); btnVehicleClear.Name = "btnVehicleClear"; btnVehicleClear.Size = new Size(115, 38); btnVehicleClear.Text = "Xóa nhập"; btnVehicleClear.Click += btnVehicleClear_Click;
+        txtVehicleNotes.Location = new Point(16, 137); txtVehicleNotes.Name = "txtVehicleNotes"; txtVehicleNotes.Size = new System.Drawing.Size(556, 25);
+        btnVehicleAdd.Location = new System.Drawing.Point(587, 129); btnVehicleAdd.Name = "btnVehicleAdd"; btnVehicleAdd.Size = new System.Drawing.Size(187, 38); btnVehicleAdd.Text = "Thêm phương tiện"; btnVehicleAdd.Click += btnVehicleAdd_Click;
+        btnVehicleUpdate.Location = new System.Drawing.Point(786, 129); btnVehicleUpdate.Name = "btnVehicleUpdate"; btnVehicleUpdate.Size = new System.Drawing.Size(135, 38); btnVehicleUpdate.Text = "Cập nhật"; btnVehicleUpdate.Click += btnVehicleUpdate_Click;
+        btnVehicleClear.Location = new System.Drawing.Point(933, 129); btnVehicleClear.Name = "btnVehicleClear"; btnVehicleClear.Size = new System.Drawing.Size(140, 38); btnVehicleClear.Text = "Xóa nhập"; btnVehicleClear.Click += btnVehicleClear_Click;
         dgvVehicles.AllowUserToAddRows = false; dgvVehicles.AllowUserToDeleteRows = false; dgvVehicles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvVehicles.BackgroundColor = Color.White; dgvVehicles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvVehicles.Columns.AddRange(new DataGridViewColumn[] { colVehicleId, colVehicleCode, colLicensePlate, colVehicleType, colMakeModel, colCapacity, colOdometer, colVehicleStatus, colCurrentDriver });

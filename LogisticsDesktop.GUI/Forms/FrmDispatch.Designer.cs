@@ -209,14 +209,14 @@ partial class FrmDispatch
         splitPlan.Panel1.Controls.Add(panelCandidateSearch);
         splitPlan.Panel1.Controls.Add(lblCandidateTitle);
         splitPlan.Panel1.Controls.Add(btnAddStop);
-        splitPlan.Panel1MinSize = 390;
+        splitPlan.Panel1MinSize = 480;
         splitPlan.Panel2.Controls.Add(dgvPlannedStops);
         splitPlan.Panel2.Controls.Add(panelPlannedActions);
         splitPlan.Panel2.Controls.Add(panelRouteSetup);
         splitPlan.Panel2.Controls.Add(lblPlannedTitle);
-        splitPlan.Panel2MinSize = 390;
+        splitPlan.Panel2MinSize = 480;
         splitPlan.Size = new Size(1256, 756);
-        splitPlan.SplitterDistance = 610;
+        splitPlan.SplitterDistance = 628;
         splitPlan.TabIndex = 0;
         // 
         // lblCandidateTitle
@@ -436,9 +436,9 @@ partial class FrmDispatch
         // btnRemoveStop
         // 
         btnRemoveStop.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnRemoveStop.Location = new Point(431, 13);
+        btnRemoveStop.Location = new Point(286, 13);
         btnRemoveStop.Name = "btnRemoveStop";
-        btnRemoveStop.Size = new Size(199, 32);
+        btnRemoveStop.Size = new Size(170, 32);
         btnRemoveStop.TabIndex = 0;
         btnRemoveStop.Text = "Bỏ đơn khỏi tuyến";
         btnRemoveStop.UseVisualStyleBackColor = true;
@@ -662,18 +662,18 @@ partial class FrmDispatch
         // 
         // DataGridView columns
         // 
-        colCandidateCode.HeaderText = "Mã đơn"; colCandidateCode.Name = "colCandidateCode"; colCandidateCode.ReadOnly = true; colCandidateCode.FillWeight = 75F;
-        colCandidateCustomer.HeaderText = "Khách hàng"; colCandidateCustomer.Name = "colCandidateCustomer"; colCandidateCustomer.ReadOnly = true; colCandidateCustomer.FillWeight = 105F;
-        colCandidateRecipient.HeaderText = "Người nhận"; colCandidateRecipient.Name = "colCandidateRecipient"; colCandidateRecipient.ReadOnly = true; colCandidateRecipient.FillWeight = 100F;
-        colCandidatePhone.HeaderText = "SĐT"; colCandidatePhone.Name = "colCandidatePhone"; colCandidatePhone.ReadOnly = true; colCandidatePhone.FillWeight = 75F;
-        colCandidateAddress.HeaderText = "Địa chỉ"; colCandidateAddress.Name = "colCandidateAddress"; colCandidateAddress.ReadOnly = true; colCandidateAddress.FillWeight = 145F;
-        colCandidateWeight.HeaderText = "Tải (kg)"; colCandidateWeight.Name = "colCandidateWeight"; colCandidateWeight.ReadOnly = true; colCandidateWeight.FillWeight = 60F; colCandidateWeight.DefaultCellStyle.Format = "N2";
-        colCandidateStatus.HeaderText = "Trạng thái"; colCandidateStatus.Name = "colCandidateStatus"; colCandidateStatus.ReadOnly = true; colCandidateStatus.FillWeight = 85F;
-        colPlannedSequence.HeaderText = "Thứ tự"; colPlannedSequence.Name = "colPlannedSequence"; colPlannedSequence.ReadOnly = true; colPlannedSequence.FillWeight = 50F;
-        colPlannedCode.HeaderText = "Mã đơn"; colPlannedCode.Name = "colPlannedCode"; colPlannedCode.ReadOnly = true; colPlannedCode.FillWeight = 75F;
-        colPlannedRecipient.HeaderText = "Người nhận"; colPlannedRecipient.Name = "colPlannedRecipient"; colPlannedRecipient.ReadOnly = true; colPlannedRecipient.FillWeight = 90F;
-        colPlannedAddress.HeaderText = "Địa chỉ giao"; colPlannedAddress.Name = "colPlannedAddress"; colPlannedAddress.ReadOnly = true; colPlannedAddress.FillWeight = 150F;
-        colPlannedStatus.HeaderText = "Trạng thái"; colPlannedStatus.Name = "colPlannedStatus"; colPlannedStatus.ReadOnly = true; colPlannedStatus.FillWeight = 80F;
+        colCandidateCode.HeaderText = "Mã đơn"; colCandidateCode.Name = "colCandidateCode"; colCandidateCode.ReadOnly = true; colCandidateCode.FillWeight = 75F; colCandidateCode.MinimumWidth = 72;
+        colCandidateCustomer.HeaderText = "Khách hàng"; colCandidateCustomer.Name = "colCandidateCustomer"; colCandidateCustomer.ReadOnly = true; colCandidateCustomer.FillWeight = 105F; colCandidateCustomer.MinimumWidth = 72;
+        colCandidateRecipient.HeaderText = "Người nhận"; colCandidateRecipient.Name = "colCandidateRecipient"; colCandidateRecipient.ReadOnly = true; colCandidateRecipient.FillWeight = 100F; colCandidateRecipient.MinimumWidth = 75;
+        colCandidatePhone.HeaderText = "SĐT"; colCandidatePhone.Name = "colCandidatePhone"; colCandidatePhone.ReadOnly = true; colCandidatePhone.FillWeight = 75F; colCandidatePhone.MinimumWidth = 58;
+        colCandidateAddress.HeaderText = "Địa chỉ"; colCandidateAddress.Name = "colCandidateAddress"; colCandidateAddress.ReadOnly = true; colCandidateAddress.FillWeight = 145F; colCandidateAddress.MinimumWidth = 85;
+        colCandidateWeight.HeaderText = "Tải (kg)"; colCandidateWeight.Name = "colCandidateWeight"; colCandidateWeight.ReadOnly = true; colCandidateWeight.FillWeight = 60F; colCandidateWeight.MinimumWidth = 52; colCandidateWeight.DefaultCellStyle.Format = "N2";
+        colCandidateStatus.HeaderText = "Trạng thái"; colCandidateStatus.Name = "colCandidateStatus"; colCandidateStatus.ReadOnly = true; colCandidateStatus.FillWeight = 85F; colCandidateStatus.MinimumWidth = 66;
+        colPlannedSequence.HeaderText = "Thứ tự"; colPlannedSequence.Name = "colPlannedSequence"; colPlannedSequence.ReadOnly = true; colPlannedSequence.FillWeight = 50F; colPlannedSequence.MinimumWidth = 48;
+        colPlannedCode.HeaderText = "Mã đơn"; colPlannedCode.Name = "colPlannedCode"; colPlannedCode.ReadOnly = true; colPlannedCode.FillWeight = 75F; colPlannedCode.MinimumWidth = 62;
+        colPlannedRecipient.HeaderText = "Người nhận"; colPlannedRecipient.Name = "colPlannedRecipient"; colPlannedRecipient.ReadOnly = true; colPlannedRecipient.FillWeight = 90F; colPlannedRecipient.MinimumWidth = 75;
+        colPlannedAddress.HeaderText = "Địa chỉ giao"; colPlannedAddress.Name = "colPlannedAddress"; colPlannedAddress.ReadOnly = true; colPlannedAddress.FillWeight = 150F; colPlannedAddress.MinimumWidth = 100;
+        colPlannedStatus.HeaderText = "Trạng thái"; colPlannedStatus.Name = "colPlannedStatus"; colPlannedStatus.ReadOnly = true; colPlannedStatus.FillWeight = 80F; colPlannedStatus.MinimumWidth = 65;
         colRouteCode.HeaderText = "Mã tuyến"; colRouteCode.Name = "colRouteCode"; colRouteCode.ReadOnly = true; colRouteCode.FillWeight = 85F;
         colRouteDriver.HeaderText = "Tài xế"; colRouteDriver.Name = "colRouteDriver"; colRouteDriver.ReadOnly = true; colRouteDriver.FillWeight = 105F;
         colRouteVehicle.HeaderText = "Mã xe"; colRouteVehicle.Name = "colRouteVehicle"; colRouteVehicle.ReadOnly = true; colRouteVehicle.FillWeight = 70F;

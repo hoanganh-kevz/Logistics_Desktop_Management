@@ -373,6 +373,7 @@ public partial class FrmDispatch : Form
         grid.MultiSelect = false;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
         grid.BackgroundColor = Color.White;
         grid.RowHeadersVisible = false;
     }
@@ -413,4 +414,8 @@ public partial class FrmDispatch : Form
     private sealed record PlannedOrderRow(
         int SequenceNumber, int OrderId, string OrderCode,
         string RecipientName, string DeliveryAddress, string StatusName);
+
+    private void dgvPlannedStops_CellContentClick(object sender, System.Windows.Forms.DataGridViewCellEventArgs e)
+    {
+    }
 }

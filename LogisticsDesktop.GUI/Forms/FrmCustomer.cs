@@ -1,5 +1,4 @@
 using LogisticsDesktop.BLL.Interfaces;
-using LogisticsDesktop.BLL.Services;
 using LogisticsDesktop.DTO.Models;
 using System.ComponentModel;
 
@@ -7,25 +6,28 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmCustomer : Form
 {
-    private readonly ICustomerService _customerService;
+    private const int PageSize = 50;
+    private readonly ICustomerService _customerService = null!;
+    private int _currentPage = 1;
+    private string _currentKeyword = string.Empty;
 
     public FrmCustomer()
-        : this(ServiceFactory.CreateServices().CustomerService)
     {
+        InitializeComponent();
+        ConfigureGrid();
     }
 
     public FrmCustomer(ICustomerService customerService)
+        : this()
     {
-        InitializeComponent();
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
-        ConfigureGrid();
     }
 
     private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
     private void FrmCustomer_Load(object? sender, EventArgs e)
     {
-        if (IsDesignTime)
+        if (IsDesignTime || _customerService is null)
         {
             return;
         }
@@ -47,6 +49,7 @@ public partial class FrmCustomer : Form
 
         RunSafely(() =>
         {
+            _currentPage = 1;
             var customerId = _customerService.Add(customer);
             LoadCustomers();
             ClearInputs();
@@ -72,6 +75,7 @@ public partial class FrmCustomer : Form
 
         RunSafely(() =>
         {
+            _currentPage = 1;
             _customerService.Update(customer);
             LoadCustomers();
             ClearInputs();
@@ -99,6 +103,7 @@ public partial class FrmCustomer : Form
         RunSafely(() =>
         {
             _customerService.Delete(customerId);
+            _currentPage = 1;
             LoadCustomers();
             ClearInputs();
         });
@@ -106,7 +111,12 @@ public partial class FrmCustomer : Form
 
     private void btnSearch_Click(object? sender, EventArgs e)
     {
-        RunSafely(() => BindCustomers(_customerService.Search(txtSearch.Text.Trim())));
+        RunSafely(() =>
+        {
+            _currentKeyword = txtSearch.Text.Trim();
+            _currentPage = 1;
+            LoadCustomers();
+        });
     }
 
     private void txtSearch_KeyDown(object? sender, KeyEventArgs e)
@@ -125,10 +135,29 @@ public partial class FrmCustomer : Form
         RunSafely(() =>
         {
             txtSearch.Clear();
+            _currentKeyword = string.Empty;
+            _currentPage = 1;
             LoadCustomers();
             dgvCustomers.ClearSelection();
             ClearInputs();
         });
+    }
+
+    private void btnPreviousPage_Click(object? sender, EventArgs e)
+    {
+        if (_currentPage <= 1)
+        {
+            return;
+        }
+
+        _currentPage--;
+        RunSafely(LoadCustomers);
+    }
+
+    private void btnNextPage_Click(object? sender, EventArgs e)
+    {
+        _currentPage++;
+        RunSafely(LoadCustomers);
     }
 
     private void dgvCustomers_CellClick(object? sender, DataGridViewCellEventArgs e)
@@ -172,7 +201,16 @@ public partial class FrmCustomer : Form
         colAddress.DataPropertyName = nameof(Customer.Address);
     }
 
-    private void LoadCustomers() => BindCustomers(_customerService.GetAll());
+    private void LoadCustomers()
+    {
+        var totalCount = _customerService.GetCount(_currentKeyword);
+        var pageCount = Math.Max(1, (int)Math.Ceiling(totalCount / (double)PageSize));
+        _currentPage = Math.Clamp(_currentPage, 1, pageCount);
+        BindCustomers(_customerService.GetPage(_currentKeyword, _currentPage, PageSize));
+        lblPageInfo.Text = $"Trang {_currentPage}/{pageCount} · {totalCount} khách hàng";
+        btnPreviousPage.Enabled = _currentPage > 1;
+        btnNextPage.Enabled = _currentPage < pageCount;
+    }
 
     private void BindCustomers(IReadOnlyList<Customer> customers)
     {

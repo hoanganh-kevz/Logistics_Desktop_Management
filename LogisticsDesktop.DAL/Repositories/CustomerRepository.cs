@@ -33,6 +33,53 @@ public sealed class CustomerRepository : ICustomerRepository
         return customers.AsReadOnly();
     }
 
+    public IReadOnlyList<Customer> GetPage(string? keyword, int offset, int pageSize)
+    {
+        ValidatePaging(offset, pageSize);
+        const string sql = """
+            SELECT CustomerID, CustomerName, Phone, Email, Address
+            FROM dbo.Customers
+            WHERE @Keyword = N'' OR CustomerName LIKE @Pattern OR Phone LIKE @Pattern
+               OR Email LIKE @Pattern OR Address LIKE @Pattern
+            ORDER BY CustomerName, CustomerID
+            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
+            """;
+
+        var normalizedKeyword = NormalizeSearchKeyword(keyword);
+        var customers = new List<Customer>();
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        AddCustomerSearchParameters(command, normalizedKeyword);
+        command.Parameters.Add("@Offset", SqlDbType.Int).Value = offset;
+        command.Parameters.Add("@PageSize", SqlDbType.Int).Value = pageSize;
+        connection.Open();
+
+        using var reader = command.ExecuteReader();
+        while (reader.Read())
+        {
+            customers.Add(MapCustomer(reader));
+        }
+
+        return customers.AsReadOnly();
+    }
+
+    public int GetCount(string? keyword)
+    {
+        const string sql = """
+            SELECT COUNT(1)
+            FROM dbo.Customers
+            WHERE @Keyword = N'' OR CustomerName LIKE @Pattern OR Phone LIKE @Pattern
+               OR Email LIKE @Pattern OR Address LIKE @Pattern;
+            """;
+
+        var normalizedKeyword = NormalizeSearchKeyword(keyword);
+        using var connection = _connectionFactory.CreateConnection();
+        using var command = new SqlCommand(sql, connection);
+        AddCustomerSearchParameters(command, normalizedKeyword);
+        connection.Open();
+        return Convert.ToInt32(command.ExecuteScalar());
+    }
+
     public IReadOnlyList<Customer> Search(string keyword)
     {
         if (string.IsNullOrWhiteSpace(keyword))
@@ -43,14 +90,15 @@ public sealed class CustomerRepository : ICustomerRepository
         const string sql = """
             SELECT CustomerID, CustomerName, Phone, Email, Address
             FROM dbo.Customers
-            WHERE CustomerName LIKE @Keyword OR Phone LIKE @Keyword OR Email LIKE @Keyword OR Address LIKE @Keyword
-            ORDER BY CustomerName;
+            WHERE @Keyword = N'' OR CustomerName LIKE @Pattern OR Phone LIKE @Pattern
+               OR Email LIKE @Pattern OR Address LIKE @Pattern
+            ORDER BY CustomerName, CustomerID;
             """;
         var customers = new List<Customer>();
 
         using var connection = _connectionFactory.CreateConnection();
         using var command = new SqlCommand(sql, connection);
-        command.Parameters.Add("@Keyword", SqlDbType.NVarChar, 255).Value = $"%{keyword.Trim()}%";
+        AddCustomerSearchParameters(command, NormalizeSearchKeyword(keyword));
         connection.Open();
 
         using var reader = command.ExecuteReader();
@@ -120,6 +168,36 @@ public sealed class CustomerRepository : ICustomerRepository
         command.Parameters.Add("@Email", SqlDbType.NVarChar, 254).Value =
             string.IsNullOrWhiteSpace(customer.Email) ? DBNull.Value : customer.Email.Trim();
         command.Parameters.Add("@Address", SqlDbType.NVarChar, 255).Value = customer.Address.Trim();
+    }
+
+    private static void AddCustomerSearchParameters(SqlCommand command, string keyword)
+    {
+        command.Parameters.Add("@Keyword", SqlDbType.NVarChar, 255).Value = keyword;
+        command.Parameters.Add("@Pattern", SqlDbType.NVarChar, 257).Value = $"%{keyword}%";
+    }
+
+    private static string NormalizeSearchKeyword(string? keyword)
+    {
+        var normalizedKeyword = keyword?.Trim() ?? string.Empty;
+        if (normalizedKeyword.Length > 255)
+        {
+            throw new ArgumentOutOfRangeException(nameof(keyword), "Từ khóa tìm kiếm không được vượt quá 255 ký tự.");
+        }
+
+        return normalizedKeyword;
+    }
+
+    private static void ValidatePaging(int offset, int pageSize)
+    {
+        if (offset < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(offset), "Offset không được âm.");
+        }
+
+        if (pageSize is < 1 or > 100)
+        {
+            throw new ArgumentOutOfRangeException(nameof(pageSize), "Kích thước trang phải từ 1 đến 100 bản ghi.");
+        }
     }
 
     private static Customer MapCustomer(SqlDataReader reader)

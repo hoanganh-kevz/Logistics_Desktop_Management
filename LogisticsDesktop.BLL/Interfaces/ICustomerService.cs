@@ -9,6 +9,10 @@ public interface ICustomerService
 
     IReadOnlyList<Customer> GetAll();
 
+    IReadOnlyList<Customer> GetPage(string? keyword, int pageNumber, int pageSize);
+
+    int GetCount(string? keyword);
+
     IReadOnlyList<Customer> Search(string keyword);
 
     int Add(Customer customer);

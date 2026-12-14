@@ -34,31 +34,39 @@ public partial class FrmLogin : Form
             _initialSetup = _userAccountService.RequiresInitialAdministrator();
             lblDisplayName.Visible = _initialSetup;
             txtDisplayName.Visible = _initialSetup;
-            lblConfirmPassword.Visible = _initialSetup;
-            txtConfirmPassword.Visible = _initialSetup;
+            linkForgotPassword.Visible = !_initialSetup;
             lblMode.Text = _initialSetup
                 ? "Thiết lập tài khoản quản trị đầu tiên"
                 : "Đăng nhập để tiếp tục";
             btnPrimary.Text = _initialSetup ? "Tạo quản trị viên" : "Đăng nhập";
-            if (!_initialSetup)
+            if (_initialSetup)
             {
-                lblUsername.Location = new Point(50, 128);
-                txtUsername.Location = new Point(50, 152);
-                lblPassword.Location = new Point(50, 193);
-                txtPassword.Location = new Point(50, 217);
-                lblMessage.Location = new Point(50, 260);
-                btnPrimary.Location = new Point(50, 345);
-                btnCancel.Location = new Point(318, 345);
-                ClientSize = new Size(510, 410);
+                lblUsername.Location = new Point(50, 193);
+                txtUsername.Location = new Point(50, 217);
+                lblPassword.Location = new Point(50, 258);
+                txtPassword.Location = new Point(50, 282);
+                lblMessage.Location = new Point(50, 323);
+                btnPrimary.Location = new Point(50, 382);
+                ClientSize = new Size(510, 445);
+                txtDisplayName.TabIndex = 0;
+                txtUsername.TabIndex = 1;
+                txtPassword.TabIndex = 2;
+                btnPrimary.TabIndex = 3;
             }
             AcceptButton = btnPrimary;
             (_initialSetup ? txtDisplayName : txtUsername).Focus();
         }
         catch (Exception ex)
         {
-            lblMode.Text = "Chưa thiết lập được cơ sở dữ liệu";
-            lblMessage.Text = $"Hãy chạy Database/Migrations/20261214_AddUserAccounts.sql trên SQL Server rồi mở lại ứng dụng.\n{ex.Message}";
+            lblMode.Text = "Không thể truy cập cơ sở dữ liệu";
+            lblMessage.Text = "Kiểm tra kết nối SQL Server và mở lại ứng dụng.";
             btnPrimary.Enabled = false;
+            MessageBox.Show(
+                this,
+                ex.Message,
+                "Chi tiết lỗi cơ sở dữ liệu",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
         }
     }
 
@@ -75,12 +83,6 @@ public partial class FrmLogin : Form
         {
             if (_initialSetup)
             {
-                if (!string.Equals(txtPassword.Text, txtConfirmPassword.Text, StringComparison.Ordinal))
-                {
-                    lblMessage.Text = "Mật khẩu xác nhận không khớp.";
-                    return;
-                }
-
                 AuthenticatedUser = _userAccountService.CreateInitialAdministrator(
                     txtUsername.Text,
                     txtDisplayName.Text,
@@ -112,9 +114,13 @@ public partial class FrmLogin : Form
         }
     }
 
-    private void btnCancel_Click(object? sender, EventArgs e)
+    private void linkForgotPassword_LinkClicked(object? sender, LinkLabelLinkClickedEventArgs e)
     {
-        DialogResult = DialogResult.Cancel;
-        Close();
+        MessageBox.Show(
+            this,
+            "Vui lòng liên hệ quản trị viên để đặt lại mật khẩu. Quản trị viên có thể mở mục Quản lý tài khoản và cấp mật khẩu tạm; hệ thống sẽ yêu cầu đổi mật khẩu ở lần đăng nhập kế tiếp.",
+            "Quên mật khẩu",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);
     }
 }

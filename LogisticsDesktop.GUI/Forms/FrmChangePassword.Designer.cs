@@ -163,7 +163,15 @@ partial class FrmChangePassword
         Controls.Add(lblCurrentPassword);
         Controls.Add(lblInformation);
         Controls.Add(lblTitle);
-        FormBorderStyle = FormBorderStyle.FixedDialog;
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MinimumSize = new Size(482, 480);
+        lblInformation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtCurrentPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtNewPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtConfirmPassword.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        lblMessage.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         MaximizeBox = false;
         MinimizeBox = false;
         Name = "FrmChangePassword";

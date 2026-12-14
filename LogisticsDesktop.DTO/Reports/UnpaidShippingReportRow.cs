@@ -1,4 +1,6 @@
-namespace LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.DTO.Models;
+
+namespace LogisticsDesktop.DTO.Reports;
 
 public sealed class UnpaidShippingReportRow
 {

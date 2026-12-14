@@ -129,8 +129,12 @@ partial class FrmPayment
         Controls.Add(lblSoTien);
         Controls.Add(lblMaDon);
         Controls.Add(lblTitle);
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = false;
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MinimumSize = new Size(500, 620);
+        picQr.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        lblTrangThai.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        btnKiemTra.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnMoTrangThanhToan.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         MinimizeBox = false;
         Name = "FrmPayment";
         StartPosition = FormStartPosition.CenterParent;

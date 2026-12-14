@@ -6,6 +6,10 @@ public interface ICustomerRepository
 {
     IReadOnlyList<Customer> GetAll();
 
+    IReadOnlyList<Customer> GetPage(string? keyword, int offset, int pageSize);
+
+    int GetCount(string? keyword);
+
     IReadOnlyList<Customer> Search(string keyword);
 
     int Add(Customer customer);

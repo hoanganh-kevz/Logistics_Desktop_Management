@@ -1,4 +1,4 @@
-using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.DTO.Reports;
 
 namespace LogisticsDesktop.BLL.Interfaces;
 

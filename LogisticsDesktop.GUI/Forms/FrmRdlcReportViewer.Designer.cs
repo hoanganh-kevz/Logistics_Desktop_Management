@@ -10,6 +10,13 @@ partial class FrmRdlcReportViewer
     private Label lblDesignerTitle = null!;
     private Label lblDesignerPeriod = null!;
     private DataGridView dgvDesignerPreview = null!;
+    private DataGridViewTextBoxColumn colPreview1 = null!;
+    private DataGridViewTextBoxColumn colPreview2 = null!;
+    private DataGridViewTextBoxColumn colPreview3 = null!;
+    private DataGridViewTextBoxColumn colPreview4 = null!;
+    private DataGridViewTextBoxColumn colPreview5 = null!;
+    private DataGridViewTextBoxColumn colPreview6 = null!;
+    private DataGridViewTextBoxColumn colPreview7 = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -29,6 +36,13 @@ partial class FrmRdlcReportViewer
         lblDesignerTitle = new Label();
         lblDesignerPeriod = new Label();
         dgvDesignerPreview = new DataGridView();
+        colPreview1 = new DataGridViewTextBoxColumn();
+        colPreview2 = new DataGridViewTextBoxColumn();
+        colPreview3 = new DataGridViewTextBoxColumn();
+        colPreview4 = new DataGridViewTextBoxColumn();
+        colPreview5 = new DataGridViewTextBoxColumn();
+        colPreview6 = new DataGridViewTextBoxColumn();
+        colPreview7 = new DataGridViewTextBoxColumn();
         ((System.ComponentModel.ISupportInitialize)dgvDesignerPreview).BeginInit();
         pnlDesignerPreview.SuspendLayout();
         SuspendLayout();
@@ -86,21 +100,43 @@ partial class FrmRdlcReportViewer
         dgvDesignerPreview.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvDesignerPreview.BackgroundColor = Color.White;
         dgvDesignerPreview.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvDesignerPreview.Columns.AddRange(
-            new DataGridViewTextBoxColumn { HeaderText = "Cột 1", Name = "colPreview1" },
-            new DataGridViewTextBoxColumn { HeaderText = "Cột 2", Name = "colPreview2" },
-            new DataGridViewTextBoxColumn { HeaderText = "Cột 3", Name = "colPreview3" },
-            new DataGridViewTextBoxColumn { HeaderText = "Cột 4", Name = "colPreview4" },
-            new DataGridViewTextBoxColumn { HeaderText = "Cột 5", Name = "colPreview5" },
-            new DataGridViewTextBoxColumn { HeaderText = "Cột 6", Name = "colPreview6" },
-            new DataGridViewTextBoxColumn { HeaderText = "Cột 7", Name = "colPreview7" });
+        dgvDesignerPreview.Columns.AddRange(new DataGridViewColumn[]
+        {
+            colPreview1,
+            colPreview2,
+            colPreview3,
+            colPreview4,
+            colPreview5,
+            colPreview6,
+            colPreview7
+        });
         dgvDesignerPreview.Location = new Point(24, 116);
         dgvDesignerPreview.Name = "dgvDesignerPreview";
         dgvDesignerPreview.ReadOnly = true;
         dgvDesignerPreview.RowHeadersVisible = false;
         dgvDesignerPreview.Size = new Size(1052, 560);
         dgvDesignerPreview.TabIndex = 2;
-        dgvDesignerPreview.Rows.Add("Dữ liệu mẫu", "", "", "", "", "", "");
+        colPreview1.HeaderText = "Cột 1";
+        colPreview1.Name = "colPreview1";
+        colPreview1.ReadOnly = true;
+        colPreview2.HeaderText = "Cột 2";
+        colPreview2.Name = "colPreview2";
+        colPreview2.ReadOnly = true;
+        colPreview3.HeaderText = "Cột 3";
+        colPreview3.Name = "colPreview3";
+        colPreview3.ReadOnly = true;
+        colPreview4.HeaderText = "Cột 4";
+        colPreview4.Name = "colPreview4";
+        colPreview4.ReadOnly = true;
+        colPreview5.HeaderText = "Cột 5";
+        colPreview5.Name = "colPreview5";
+        colPreview5.ReadOnly = true;
+        colPreview6.HeaderText = "Cột 6";
+        colPreview6.Name = "colPreview6";
+        colPreview6.ReadOnly = true;
+        colPreview7.HeaderText = "Cột 7";
+        colPreview7.Name = "colPreview7";
+        colPreview7.ReadOnly = true;
         //
         // FrmRdlcReportViewer
         //

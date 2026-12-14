@@ -1,5 +1,6 @@
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.DTO.Reports;
 using System.ComponentModel;
 using System.Text;
 

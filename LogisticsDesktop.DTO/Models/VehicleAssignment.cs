@@ -33,7 +33,7 @@ public sealed class VehicleAssignment
 
     public string ReleaseNote { get; set; } = string.Empty;
 
-    public string DisplayName => $"{VehicleCode} · {LicensePlate} — {DriverName} · tải {CapacityKg:N0} kg";
+    public string DisplayName => $"{VehicleCode} · {LicensePlate} · {DriverName} · tải {CapacityKg:N0} kg";
 
     public bool IsActive => ReleasedAt is null;
 

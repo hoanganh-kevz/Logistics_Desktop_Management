@@ -168,9 +168,9 @@ partial class FrmUserManagement
         //
         // btnToggleActive
         //
-        btnToggleActive.Location = new Point(18, 486);
+        btnToggleActive.Location = new Point(22, 486);
         btnToggleActive.Name = "btnToggleActive";
-        btnToggleActive.Size = new Size(245, 42);
+        btnToggleActive.Size = new Size(238, 42);
         btnToggleActive.TabIndex = 7;
         btnToggleActive.Text = "Khóa / mở tài khoản đã chọn";
         btnToggleActive.UseVisualStyleBackColor = true;
@@ -178,9 +178,9 @@ partial class FrmUserManagement
         //
         // btnResetPassword
         //
-        btnResetPassword.Location = new System.Drawing.Point(317, 486);
+        btnResetPassword.Location = new System.Drawing.Point(272, 486);
         btnResetPassword.Name = "btnResetPassword";
-        btnResetPassword.Size = new Size(225, 42);
+        btnResetPassword.Size = new Size(238, 42);
         btnResetPassword.TabIndex = 8;
         btnResetPassword.Text = "Đặt lại mật khẩu đã chọn";
         btnResetPassword.UseVisualStyleBackColor = true;
@@ -188,9 +188,9 @@ partial class FrmUserManagement
         //
         // btnRefresh
         //
-        btnRefresh.Location = new System.Drawing.Point(562, 486);
+        btnRefresh.Location = new System.Drawing.Point(522, 486);
         btnRefresh.Name = "btnRefresh";
-        btnRefresh.Size = new System.Drawing.Size(180, 42);
+        btnRefresh.Size = new System.Drawing.Size(150, 42);
         btnRefresh.TabIndex = 9;
         btnRefresh.Text = "Làm mới";
         btnRefresh.UseVisualStyleBackColor = true;
@@ -232,6 +232,22 @@ partial class FrmUserManagement
         Name = "FrmUserManagement";
         StartPosition = FormStartPosition.CenterParent;
         Text = "Quản lý tài khoản";
+        dgvAccounts.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        lblUsername.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        txtUsername.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        lblDisplayName.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        txtDisplayName.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        lblRole.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        cboRole.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        lblTemporaryPassword.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        txtTemporaryPassword.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnCreate.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnToggleActive.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnResetPassword.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnRefresh.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        lblDriver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        cboDriver.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        btnClose.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         ((System.ComponentModel.ISupportInitialize)dgvAccounts).EndInit();
         ResumeLayout(false);
         PerformLayout();

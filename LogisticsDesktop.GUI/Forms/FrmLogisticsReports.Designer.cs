@@ -139,7 +139,7 @@ partial class FrmLogisticsReports
         btnLoad.BackColor = Color.FromArgb(41, 128, 185);
         btnLoad.FlatStyle = FlatStyle.Flat;
         btnLoad.ForeColor = Color.White;
-        btnLoad.Location = new System.Drawing.Point(627, 137);
+        btnLoad.Location = new System.Drawing.Point(454, 137);
         btnLoad.Name = "btnLoad";
         btnLoad.Size = new Size(135, 36);
         btnLoad.TabIndex = 9;
@@ -161,7 +161,7 @@ partial class FrmLogisticsReports
         // btnViewRdlc
         //
         btnViewRdlc.Enabled = false;
-        btnViewRdlc.Location = new System.Drawing.Point(454, 137);
+        btnViewRdlc.Location = new System.Drawing.Point(621, 137);
         btnViewRdlc.Name = "btnViewRdlc";
         btnViewRdlc.Size = new Size(140, 36);
         btnViewRdlc.TabIndex = 11;

@@ -1,5 +1,5 @@
 using LogisticsDesktop.BLL.Interfaces;
-using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.DTO.Reports;
 
 namespace LogisticsDesktop.GUI.Forms;
 

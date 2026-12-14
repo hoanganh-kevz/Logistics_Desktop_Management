@@ -11,6 +11,8 @@ public sealed class CustomerService : ICustomerService
     // Định nghĩa các hằng số để giới hạn độ dài của các trường thông tin khách hàng.
     private const int MaxNameLength = 100;
     private const int MaxAddressLength = 250;
+    private const int MaxSearchLength = 255;
+    private const int MaxPageSize = 100;
 
     // Repository cung cấp các thao tác truy cập dữ liệu khách hàng.
     private readonly ICustomerRepository _customerRepository;
@@ -24,8 +26,18 @@ public sealed class CustomerService : ICustomerService
     // Lấy danh sách tất cả khách hàng từ cơ sở dữ liệu thông qua repository.
     public IReadOnlyList<Customer> GetAll() => _customerRepository.GetAll();
 
+    public IReadOnlyList<Customer> GetPage(string? keyword, int pageNumber, int pageSize)
+    {
+        ValidatePaging(pageNumber, pageSize);
+        var normalizedKeyword = NormalizeSearchKeyword(keyword);
+        var offset = checked((pageNumber - 1) * pageSize);
+        return _customerRepository.GetPage(normalizedKeyword, offset, pageSize);
+    }
+
+    public int GetCount(string? keyword) => _customerRepository.GetCount(NormalizeSearchKeyword(keyword));
+
     // Tìm kiếm khách hàng dựa trên từ khóa. Nếu từ khóa là null, sẽ được thay thế bằng chuỗi rỗng để tránh lỗi.
-    public IReadOnlyList<Customer> Search(string keyword) => _customerRepository.Search(keyword ?? string.Empty);
+    public IReadOnlyList<Customer> Search(string keyword) => _customerRepository.Search(NormalizeSearchKeyword(keyword));
 
     // Thêm khách hàng sau khi kiểm tra dữ liệu đầu vào.
     public int Add(Customer customer)
@@ -110,6 +122,30 @@ public sealed class CustomerService : ICustomerService
         }
 
         return errors.AsReadOnly();
+    }
+
+    private static string NormalizeSearchKeyword(string? keyword)
+    {
+        var normalizedKeyword = keyword?.Trim() ?? string.Empty;
+        if (normalizedKeyword.Length > MaxSearchLength)
+        {
+            throw new ValidationException($"Từ khóa tìm kiếm không được vượt quá {MaxSearchLength} ký tự.");
+        }
+
+        return normalizedKeyword;
+    }
+
+    private static void ValidatePaging(int pageNumber, int pageSize)
+    {
+        if (pageNumber < 1)
+        {
+            throw new ValidationException("Số trang phải lớn hơn hoặc bằng 1.");
+        }
+
+        if (pageSize is < 1 or > MaxPageSize)
+        {
+            throw new ValidationException($"Kích thước trang phải từ 1 đến {MaxPageSize} bản ghi.");
+        }
     }
 
     // Đảm bảo rằng thông tin khách hàng hợp lệ. Nếu không hợp lệ, sẽ ném ra ValidationException với danh sách lỗi.

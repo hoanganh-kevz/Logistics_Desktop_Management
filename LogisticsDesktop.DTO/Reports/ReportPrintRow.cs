@@ -1,4 +1,4 @@
-namespace LogisticsDesktop.DTO.Models;
+namespace LogisticsDesktop.DTO.Reports;
 
 /// <summary>Dữ liệu dạng cột để gắn vào DataSet của báo cáo RDLC dùng chung.</summary>
 public sealed record ReportPrintRow(

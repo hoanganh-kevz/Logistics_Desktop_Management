@@ -11,6 +11,8 @@ public sealed class OrderService : IOrderService
     // Định nghĩa các hằng số để giới hạn độ dài của các trường thông tin đơn hàng.
     private const int MaxOrderCodeLength = 50;
     private const int MaxAddressLength = 250;
+    private const int MaxSearchLength = 255;
+    private const int MaxPageSize = 100;
 
     // Repository cung cấp các thao tác truy cập dữ liệu đơn hàng.
     private readonly IOrderRepository _orderRepository;
@@ -41,8 +43,18 @@ public sealed class OrderService : IOrderService
     // Lấy danh sách tất cả đơn hàng từ cơ sở dữ liệu thông qua repository.
     public IReadOnlyList<Order> GetAll() => _orderRepository.GetAll();
 
+    public IReadOnlyList<Order> GetPage(string? keyword, int pageNumber, int pageSize)
+    {
+        ValidatePaging(pageNumber, pageSize);
+        var normalizedKeyword = NormalizeSearchKeyword(keyword);
+        var offset = checked((pageNumber - 1) * pageSize);
+        return _orderRepository.GetPage(normalizedKeyword, offset, pageSize);
+    }
+
+    public int GetCount(string? keyword) => _orderRepository.GetCount(NormalizeSearchKeyword(keyword));
+
     // Tìm kiếm đơn hàng dựa trên từ khóa. Nếu từ khóa là null, sẽ được thay thế bằng chuỗi rỗng để tránh lỗi.
-    public IReadOnlyList<Order> Search(string keyword) => _orderRepository.Search(keyword ?? string.Empty);
+    public IReadOnlyList<Order> Search(string keyword) => _orderRepository.Search(NormalizeSearchKeyword(keyword));
 
     // Thêm đơn hàng sau khi kiểm tra dữ liệu đầu vào.
     public int Add(Order order)
@@ -232,6 +244,30 @@ public sealed class OrderService : IOrderService
         if (errors.Count > 0)
         {
             throw new ValidationException(string.Join(Environment.NewLine, errors));
+        }
+    }
+
+    private static string NormalizeSearchKeyword(string? keyword)
+    {
+        var normalizedKeyword = keyword?.Trim() ?? string.Empty;
+        if (normalizedKeyword.Length > MaxSearchLength)
+        {
+            throw new ValidationException($"Từ khóa tìm kiếm không được vượt quá {MaxSearchLength} ký tự.");
+        }
+
+        return normalizedKeyword;
+    }
+
+    private static void ValidatePaging(int pageNumber, int pageSize)
+    {
+        if (pageNumber < 1)
+        {
+            throw new ValidationException("Số trang phải lớn hơn hoặc bằng 1.");
+        }
+
+        if (pageSize is < 1 or > MaxPageSize)
+        {
+            throw new ValidationException($"Kích thước trang phải từ 1 đến {MaxPageSize} bản ghi.");
         }
     }
 }

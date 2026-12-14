@@ -1,4 +1,4 @@
-namespace LogisticsDesktop.DTO.Models;
+namespace LogisticsDesktop.DTO.Reports;
 
 /// <summary>Kết quả tính lương tài xế cho một kỳ báo cáo.</summary>
 public sealed class DriverPayrollRow

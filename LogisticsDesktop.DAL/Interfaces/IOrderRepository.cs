@@ -6,6 +6,10 @@ public interface IOrderRepository
 {
     IReadOnlyList<Order> GetAll();
 
+    IReadOnlyList<Order> GetPage(string? keyword, int offset, int pageSize);
+
+    int GetCount(string? keyword);
+
     Order? GetById(int orderId);
 
     IReadOnlyList<Order> Search(string keyword);

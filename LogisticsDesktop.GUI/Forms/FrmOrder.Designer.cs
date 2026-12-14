@@ -36,6 +36,10 @@ partial class FrmOrder
     private TextBox txtGhiChuTrangThai = null!;
     private TextBox txtTimKiem = null!;
     private DataGridView dgvDonHang = null!;
+    private Panel pnlOrderPaging = null!;
+    private Button btnPreviousOrderPage = null!;
+    private Label lblOrderPageInfo = null!;
+    private Button btnNextOrderPage = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -84,6 +88,10 @@ partial class FrmOrder
         lblGhiChuTrangThai = new Label();
         txtGhiChuTrangThai = new TextBox();
         dgvDonHang = new DataGridView();
+        pnlOrderPaging = new Panel();
+        btnPreviousOrderPage = new Button();
+        lblOrderPageInfo = new Label();
+        btnNextOrderPage = new Button();
         colMaVanDon = new DataGridViewTextBoxColumn();
         colKhachHang = new DataGridViewTextBoxColumn();
         colNguoiNhan = new DataGridViewTextBoxColumn();
@@ -436,7 +444,7 @@ partial class FrmOrder
         txtTimKiem.MaxLength = 100;
         txtTimKiem.Name = "txtTimKiem";
         txtTimKiem.PlaceholderText = "Mã đơn, khách hàng, người nhận...";
-        txtTimKiem.Size = new System.Drawing.Size(425, 23);
+        txtTimKiem.Size = new System.Drawing.Size(431, 23);
         txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtTimKiem.TabIndex = 15;
         // 
@@ -456,7 +464,7 @@ partial class FrmOrder
         // btnLamMoi
         // 
         btnLamMoi.Font = new Font("Segoe UI", 9F);
-        btnLamMoi.Location = new Point(336, 282);
+        btnLamMoi.Location = new System.Drawing.Point(340, 282);
         btnLamMoi.Margin = new Padding(6);
         btnLamMoi.Name = "btnLamMoi";
         btnLamMoi.Size = new Size(94, 36);
@@ -468,10 +476,10 @@ partial class FrmOrder
         // btnXemLichSu
         //
         btnXemLichSu.Font = new Font("Segoe UI", 9F);
-        btnXemLichSu.Location = new Point(24, 322);
+        btnXemLichSu.Location = new Point(24, 358);
         btnXemLichSu.Margin = new Padding(6);
         btnXemLichSu.Name = "btnXemLichSu";
-        btnXemLichSu.Size = new Size(160, 30);
+        btnXemLichSu.Size = new System.Drawing.Size(180, 32);
         btnXemLichSu.TabIndex = 18;
         btnXemLichSu.Text = "Lịch sử trạng thái";
         btnXemLichSu.UseVisualStyleBackColor = true;
@@ -481,7 +489,7 @@ partial class FrmOrder
         //
         lblGhiChuTrangThai.AutoSize = true;
         lblGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
-        lblGhiChuTrangThai.Location = new Point(210, 328);
+        lblGhiChuTrangThai.Location = new System.Drawing.Point(232, 330);
         lblGhiChuTrangThai.Name = "lblGhiChuTrangThai";
         lblGhiChuTrangThai.Size = new Size(148, 15);
         lblGhiChuTrangThai.TabIndex = 19;
@@ -491,11 +499,11 @@ partial class FrmOrder
         //
         txtGhiChuTrangThai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
-        txtGhiChuTrangThai.Location = new Point(370, 324);
+        txtGhiChuTrangThai.Location = new System.Drawing.Point(470, 324);
         txtGhiChuTrangThai.MaxLength = 500;
         txtGhiChuTrangThai.Name = "txtGhiChuTrangThai";
         txtGhiChuTrangThai.PlaceholderText = "Ghi chú lưu cùng lịch sử khi đổi trạng thái";
-        txtGhiChuTrangThai.Size = new Size(689, 23);
+        txtGhiChuTrangThai.Size = new System.Drawing.Size(589, 23);
         txtGhiChuTrangThai.TabIndex = 20;
         //
         // btnThanhToanMomo
@@ -504,9 +512,9 @@ partial class FrmOrder
         btnThanhToanMomo.FlatStyle = FlatStyle.Flat;
         btnThanhToanMomo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         btnThanhToanMomo.ForeColor = Color.White;
-        btnThanhToanMomo.Location = new Point(24, 358);
+        btnThanhToanMomo.Location = new Point(216, 358);
         btnThanhToanMomo.Name = "btnThanhToanMomo";
-        btnThanhToanMomo.Size = new Size(190, 30);
+        btnThanhToanMomo.Size = new Size(180, 32);
         btnThanhToanMomo.TabIndex = 21;
         btnThanhToanMomo.Text = "Thanh toán MoMo";
         btnThanhToanMomo.UseVisualStyleBackColor = false;
@@ -514,9 +522,9 @@ partial class FrmOrder
         //
         // btnManagePackages
         //
-        btnManagePackages.Location = new Point(232, 358);
+        btnManagePackages.Location = new Point(408, 358);
         btnManagePackages.Name = "btnManagePackages";
-        btnManagePackages.Size = new Size(180, 30);
+        btnManagePackages.Size = new Size(180, 32);
         btnManagePackages.TabIndex = 27;
         btnManagePackages.Text = "Kiện hàng / hàng hóa";
         btnManagePackages.UseVisualStyleBackColor = true;
@@ -539,10 +547,53 @@ partial class FrmOrder
         dgvDonHang.RowHeadersVisible = false;
         dgvDonHang.RowHeadersWidth = 82;
         dgvDonHang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvDonHang.Size = new Size(1080, 180);
+        dgvDonHang.Size = new Size(1080, 170);
         dgvDonHang.TabIndex = 2;
         dgvDonHang.CellClick += dgvDonHang_CellClick;
         dgvDonHang.CellFormatting += dgvDonHang_CellFormatting;
+        //
+        // pnlOrderPaging
+        //
+        pnlOrderPaging.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        pnlOrderPaging.Controls.Add(btnPreviousOrderPage);
+        pnlOrderPaging.Controls.Add(lblOrderPageInfo);
+        pnlOrderPaging.Controls.Add(btnNextOrderPage);
+        pnlOrderPaging.Location = new Point(20, 680);
+        pnlOrderPaging.Name = "pnlOrderPaging";
+        pnlOrderPaging.Size = new Size(1080, 30);
+        pnlOrderPaging.TabIndex = 3;
+        //
+        // btnPreviousOrderPage
+        //
+        btnPreviousOrderPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnPreviousOrderPage.Location = new Point(890, 0);
+        btnPreviousOrderPage.Name = "btnPreviousOrderPage";
+        btnPreviousOrderPage.Size = new Size(80, 28);
+        btnPreviousOrderPage.TabIndex = 0;
+        btnPreviousOrderPage.Text = "Trước";
+        btnPreviousOrderPage.UseVisualStyleBackColor = true;
+        btnPreviousOrderPage.Click += btnPreviousOrderPage_Click;
+        //
+        // lblOrderPageInfo
+        //
+        lblOrderPageInfo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        lblOrderPageInfo.Location = new Point(690, 0);
+        lblOrderPageInfo.Name = "lblOrderPageInfo";
+        lblOrderPageInfo.Size = new Size(190, 28);
+        lblOrderPageInfo.TabIndex = 1;
+        lblOrderPageInfo.Text = "Trang 1/1 · 0 đơn hàng";
+        lblOrderPageInfo.TextAlign = ContentAlignment.MiddleRight;
+        //
+        // btnNextOrderPage
+        //
+        btnNextOrderPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnNextOrderPage.Location = new Point(980, 0);
+        btnNextOrderPage.Name = "btnNextOrderPage";
+        btnNextOrderPage.Size = new Size(80, 28);
+        btnNextOrderPage.TabIndex = 2;
+        btnNextOrderPage.Text = "Sau";
+        btnNextOrderPage.UseVisualStyleBackColor = true;
+        btnNextOrderPage.Click += btnNextOrderPage_Click;
         // 
         // colMaVanDon
         // 
@@ -647,6 +698,7 @@ partial class FrmOrder
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(1120, 720);
+        Controls.Add(pnlOrderPaging);
         Controls.Add(dgvDonHang);
         Controls.Add(grpThongTin);
         Controls.Add(lblTitle);

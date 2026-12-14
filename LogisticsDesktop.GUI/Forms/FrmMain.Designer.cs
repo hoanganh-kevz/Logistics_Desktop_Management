@@ -133,7 +133,7 @@ partial class FrmMain
         btnDispatch.Padding = new Padding(5, 0, 0, 0);
         btnDispatch.Size = new Size(250, 50);
         btnDispatch.TabIndex = 11;
-        btnDispatch.Text = "Điều phối & theo dõi";
+        btnDispatch.Text = "Điều phối và theo dõi";
         btnDispatch.TextAlign = ContentAlignment.MiddleLeft;
         btnDispatch.UseVisualStyleBackColor = false;
         btnDispatch.Click += btnDispatch_Click;
@@ -382,7 +382,7 @@ partial class FrmMain
         Controls.Add(panelSidebar);
         Controls.Add(panelHeader);
         Margin = new Padding(3, 4, 3, 4);
-        MinimumSize = new Size(1255, 918);
+        MinimumSize = new Size(1050, 780);
         Name = "FrmMain";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Logistics Desktop - Trang chủ";

@@ -11,6 +11,10 @@ public interface IOrderService
 
     IReadOnlyList<Order> GetAll();
 
+    IReadOnlyList<Order> GetPage(string? keyword, int pageNumber, int pageSize);
+
+    int GetCount(string? keyword);
+
     IReadOnlyList<Order> Search(string keyword);
 
     IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId);

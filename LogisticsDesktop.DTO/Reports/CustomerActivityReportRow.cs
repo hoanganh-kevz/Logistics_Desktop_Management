@@ -1,4 +1,4 @@
-namespace LogisticsDesktop.DTO.Models;
+namespace LogisticsDesktop.DTO.Reports;
 
 public sealed class CustomerActivityReportRow
 {

@@ -1,4 +1,4 @@
-using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.DTO.Reports;
 using Microsoft.Reporting.WinForms;
 using System.ComponentModel;
 using System.Data;
@@ -19,6 +19,10 @@ public partial class FrmRdlcReportViewer : Form
     public FrmRdlcReportViewer()
     {
         InitializeComponent();
+        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+        {
+            dgvDesignerPreview.Rows.Add("Mẫu dữ liệu", "Đơn hàng", "Khách hàng", "Đã giao", "14/12/2026", "12.000", "Ghi chú");
+        }
     }
 
     public FrmRdlcReportViewer(
@@ -45,7 +49,6 @@ public partial class FrmRdlcReportViewer : Form
             return;
         }
 
-        pnlDesignerPreview.Visible = false;
         if (_rows is null || _headers is null || _reportTitle is null)
         {
             return;
@@ -87,9 +90,11 @@ public partial class FrmRdlcReportViewer : Form
                 new ReportParameter("Header7", GetHeader(6))
             });
             reportViewer.RefreshReport();
+            pnlDesignerPreview.Visible = false;
         }
         catch (Exception exception)
         {
+            pnlDesignerPreview.Visible = true;
             MessageBox.Show(this, $"Không thể tạo báo cáo RDLC.\n\nChi tiết: {exception.Message}",
                 "Lỗi báo cáo", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }

@@ -49,6 +49,10 @@
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnSearch = new System.Windows.Forms.Button();
             this.dgvCustomers = new System.Windows.Forms.DataGridView();
+            this.pnlPaging = new System.Windows.Forms.Panel();
+            this.btnPreviousPage = new System.Windows.Forms.Button();
+            this.lblPageInfo = new System.Windows.Forms.Label();
+            this.btnNextPage = new System.Windows.Forms.Button();
             this.colCustomerId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colFullName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colPhone = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -58,6 +62,7 @@
             this.grpCustomerInfo.SuspendLayout();
             this.pnlActions.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
+            this.pnlPaging.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlHeader
@@ -350,9 +355,52 @@
             this.dgvCustomers.ReadOnly = true;
             this.dgvCustomers.RowHeadersVisible = false;
             this.dgvCustomers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCustomers.Size = new System.Drawing.Size(960, 330);
+            this.dgvCustomers.Size = new System.Drawing.Size(960, 290);
             this.dgvCustomers.TabIndex = 3;
             this.dgvCustomers.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCustomers_CellClick);
+            //
+            // pnlPaging
+            //
+            this.pnlPaging.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlPaging.Controls.Add(this.btnPreviousPage);
+            this.pnlPaging.Controls.Add(this.lblPageInfo);
+            this.pnlPaging.Controls.Add(this.btnNextPage);
+            this.pnlPaging.Location = new System.Drawing.Point(20, 610);
+            this.pnlPaging.Name = "pnlPaging";
+            this.pnlPaging.Size = new System.Drawing.Size(960, 30);
+            this.pnlPaging.TabIndex = 4;
+            //
+            // btnPreviousPage
+            //
+            this.btnPreviousPage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPreviousPage.Location = new System.Drawing.Point(790, 0);
+            this.btnPreviousPage.Name = "btnPreviousPage";
+            this.btnPreviousPage.Size = new System.Drawing.Size(80, 28);
+            this.btnPreviousPage.TabIndex = 0;
+            this.btnPreviousPage.Text = "Trước";
+            this.btnPreviousPage.UseVisualStyleBackColor = true;
+            this.btnPreviousPage.Click += new System.EventHandler(this.btnPreviousPage_Click);
+            //
+            // lblPageInfo
+            //
+            this.lblPageInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblPageInfo.Location = new System.Drawing.Point(565, 0);
+            this.lblPageInfo.Name = "lblPageInfo";
+            this.lblPageInfo.Size = new System.Drawing.Size(215, 28);
+            this.lblPageInfo.TabIndex = 1;
+            this.lblPageInfo.Text = "Trang 1/1 · 0 khách hàng";
+            this.lblPageInfo.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            //
+            // btnNextPage
+            //
+            this.btnNextPage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnNextPage.Location = new System.Drawing.Point(880, 0);
+            this.btnNextPage.Name = "btnNextPage";
+            this.btnNextPage.Size = new System.Drawing.Size(80, 28);
+            this.btnNextPage.TabIndex = 2;
+            this.btnNextPage.Text = "Sau";
+            this.btnNextPage.UseVisualStyleBackColor = true;
+            this.btnNextPage.Click += new System.EventHandler(this.btnNextPage_Click);
             // 
             // colCustomerId
             // 
@@ -396,6 +444,7 @@
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1000, 660);
             this.Controls.Add(this.dgvCustomers);
+            this.Controls.Add(this.pnlPaging);
             this.Controls.Add(this.pnlActions);
             this.Controls.Add(this.grpCustomerInfo);
             this.Controls.Add(this.pnlHeader);
@@ -410,6 +459,7 @@
             this.pnlActions.ResumeLayout(false);
             this.pnlActions.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).EndInit();
+            this.pnlPaging.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -438,6 +488,10 @@
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.DataGridView dgvCustomers;
+        private System.Windows.Forms.Panel pnlPaging;
+        private System.Windows.Forms.Button btnPreviousPage;
+        private System.Windows.Forms.Label lblPageInfo;
+        private System.Windows.Forms.Button btnNextPage;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCustomerId;
         private System.Windows.Forms.DataGridViewTextBoxColumn colFullName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colPhone;

@@ -3,9 +3,9 @@ GO
 
 SET NOCOUNT ON;
 
--- Run CreateDatabase.sql and SeedData.sql first. This script adds 497 customers,
--- 98 drivers and 997 orders to the three named sample customers/drivers/orders,
--- resulting in approximately 500 customers, 100 drivers and 1,000 sample orders.
+-- Run CreateDatabase.sql and SeedData.sql first. This script adds 47 customers,
+-- 48 drivers and 97 orders to the three named sample customers/drivers/orders,
+-- resulting in approximately 50 customers, 50 drivers and 100 sample orders.
 -- Stable demo keys make the script safe to run more than once.
 
 DECLARE @Surnames TABLE (SequenceNumber INT PRIMARY KEY, NameValue NVARCHAR(30) NOT NULL);
@@ -47,7 +47,7 @@ VALUES
 ),
 Numbered AS
 (
-    SELECT TOP (497)
+    SELECT TOP (47)
         ROW_NUMBER() OVER (ORDER BY digit1.NumberValue, digit2.NumberValue, digit3.NumberValue) AS SequenceNumber
     FROM Digits AS digit1
     CROSS JOIN Digits AS digit2
@@ -82,7 +82,7 @@ DECLARE @DriverName NVARCHAR(100);
 DECLARE @DriverPhone NVARCHAR(20);
 DECLARE @DriverLicense NVARCHAR(50);
 
-WHILE @DriverNumber <= 100
+WHILE @DriverNumber <= 50
 BEGIN
     SET @DriverSuffix = RIGHT(N'0000' + CONVERT(NVARCHAR(4), @DriverNumber), 4);
     SET @DriverName = CONCAT(N'Tài xế Demo ', RIGHT(N'000' + CONVERT(NVARCHAR(3), @DriverNumber), 3));
@@ -122,9 +122,9 @@ SELECT
     customer.Address
 FROM dbo.Customers AS customer
 WHERE customer.Email LIKE N'demo.customer.[0-9][0-9][0-9][0-9]@example.test'
-  AND TRY_CONVERT(INT, SUBSTRING(customer.Email, 15, 4)) BETWEEN 1 AND 497;
+  AND TRY_CONVERT(INT, SUBSTRING(customer.Email, 15, 4)) BETWEEN 1 AND 47;
 
-IF (SELECT COUNT(*) FROM @BulkCustomers) < 497
+IF (SELECT COUNT(*) FROM @BulkCustomers) < 47
 BEGIN
     ;THROW 50001, 'Bulk demo customers are incomplete. Re-run SeedDemoScale.sql.', 1;
 END;
@@ -136,9 +136,9 @@ SELECT
     driver.DriverID
 FROM dbo.Drivers AS driver
 WHERE driver.LicenseNumber LIKE N'DL-DEMO-[0-9][0-9][0-9][0-9]'
-  AND TRY_CONVERT(INT, SUBSTRING(driver.LicenseNumber, 9, 4)) BETWEEN 3 AND 100;
+  AND TRY_CONVERT(INT, SUBSTRING(driver.LicenseNumber, 9, 4)) BETWEEN 3 AND 50;
 
-IF (SELECT COUNT(*) FROM @BulkDrivers) < 98
+IF (SELECT COUNT(*) FROM @BulkDrivers) < 48
 BEGIN
     ;THROW 50002, 'Bulk demo drivers are incomplete. Re-run SeedDemoScale.sql.', 1;
 END;
@@ -150,7 +150,7 @@ END;
 ),
 Numbered AS
 (
-    SELECT TOP (997)
+    SELECT TOP (97)
         ROW_NUMBER() OVER (ORDER BY digit1.NumberValue, digit2.NumberValue, digit3.NumberValue) AS SequenceNumber
     FROM Digits AS digit1
     CROSS JOIN Digits AS digit2
@@ -179,9 +179,9 @@ CROSS APPLY
     SELECT CONCAT(N'DEMO-BULK-', RIGHT(N'000000' + CONVERT(NVARCHAR(6), numbered.SequenceNumber), 6)) AS OrderCode
 ) AS orderCode
 INNER JOIN @BulkCustomers AS customer
-    ON customer.SequenceNumber = ((numbered.SequenceNumber - 1) % 497) + 1
+    ON customer.SequenceNumber = ((numbered.SequenceNumber - 1) % 47) + 1
 INNER JOIN @BulkDrivers AS driver
-    ON driver.SequenceNumber = ((numbered.SequenceNumber - 1) % 98) + 3
+    ON driver.SequenceNumber = ((numbered.SequenceNumber - 1) % 48) + 3
 INNER JOIN @Addresses AS address
     ON address.SequenceNumber = (numbered.SequenceNumber % 6) + 1
 CROSS APPLY

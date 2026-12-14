@@ -1,6 +1,7 @@
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.DTO.Reports;
 using Microsoft.Data.SqlClient;
 using System.Data;
 
