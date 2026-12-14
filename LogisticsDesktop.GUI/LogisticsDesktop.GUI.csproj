@@ -16,7 +16,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\LogisticsDesktop.BLL\LogisticsDesktop.BLL.csproj" />
-    <ProjectReference Include="..\LogisticsDesktop.DAL\LogisticsDesktop.DAL.csproj" />
     <ProjectReference Include="..\LogisticsDesktop.DTO\LogisticsDesktop.DTO.csproj" />
   </ItemGroup>
 

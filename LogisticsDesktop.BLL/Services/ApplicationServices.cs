@@ -1,11 +1,8 @@
 using LogisticsDesktop.BLL.Interfaces;
 
-namespace LogisticsDesktop.GUI.Composition;
+namespace LogisticsDesktop.BLL.Services;
 
-/// <summary>
-/// Holds the application's BLL services created once at startup and shared with Forms.
-/// </summary>
-internal sealed record ApplicationServices(
+public sealed record ApplicationServices(
     ICustomerService CustomerService,
     IOrderService OrderService,
     IPaymentService PaymentService,

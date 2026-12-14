@@ -7,7 +7,6 @@
 ```mermaid
 flowchart LR
     GUI[GUI · WinForms] --> BLL[BLL · Nghiệp vụ]
-    GUI --> ROOT[Composition root · ServiceFactory] --> DAL
     BLL --> DAL[DAL · ADO.NET]
     DAL --> DB[(SQL Server)]
     GUI -. DTO .-> DTO[DTO dùng chung]
@@ -15,10 +14,19 @@ flowchart LR
     DAL -. DTO .-> DTO
 ```
 
-- `LogisticsDesktop.GUI`: Form thu thập/hiển thị dữ liệu và gọi service của BLL. `Composition/ServiceFactory.cs` là composition root duy nhất, tạo các repository DAL khi ứng dụng khởi động; Form nhận interface qua constructor và không tạo repository.
-- `LogisticsDesktop.BLL`: service, interface service, kiểm tra dữ liệu và quy tắc nghiệp vụ; dùng các hợp đồng repository do DAL cung cấp.
+- `LogisticsDesktop.GUI`: Form thu thập/hiển thị dữ liệu và gọi service của BLL. Form nhận interface qua constructor.
+- `LogisticsDesktop.BLL`: service, interface service, kiểm tra dữ liệu và quy tắc nghiệp vụ; `Services/ServiceFactory.cs` tạo repository và service lúc khởi động.
 - `LogisticsDesktop.DAL`: `DbConnectionFactory`, interface/repository ADO.NET và toàn bộ truy vấn tham số hóa.
 - `LogisticsDesktop.DTO`: mô hình nghiệp vụ trong `Models/`, interface dùng chung trong `Interfaces/`, dữ liệu trình bày báo cáo trong `Reports/`.
+
+## Liên hệ với slide môn học
+
+- Chương 1: Form, control, thuộc tính và sự kiện được thiết kế bằng WinForms Designer.
+- Chương 2: DAL dùng `SqlConnection`, `SqlCommand`, `SqlDataReader` và tham số ADO.NET để làm việc với SQL Server. Dự án dùng `Microsoft.Data.SqlClient`, phiên bản hiện hành của thư viện SQL Client trong ví dụ slide.
+- Chương 3: GUI gọi BLL, BLL gọi DAL, còn DTO mang dữ liệu giữa các lớp. Các Form không chứa câu lệnh SQL.
+- Chương 7: Báo cáo dùng RDLC, DataSet và ReportViewer. Package trong slide dành cho .NET Framework; dự án .NET 10 dùng `ReportViewerCore.WinForms` để hiển thị cùng mẫu RDLC.
+
+MoMo, điều phối tuyến, kho và đội xe là phần mở rộng của đồ án; luồng CRUD khách hàng, tài xế, đơn hàng và báo cáo vẫn có thể được trình bày độc lập theo nội dung môn học.
 
 Danh sách khách hàng và đơn hàng được tìm kiếm, đếm và phân trang ngay trong SQL Server (50 bản ghi mỗi trang); Form không tải toàn bộ lịch sử vào bộ nhớ chỉ để hiển thị một trang.
 
@@ -34,7 +42,7 @@ Lỗi dữ liệu đầu vào được báo từ BLL; lỗi truy xuất được
 
 1. Mở `Database/CreateDatabase.sql` trong SQL Server Management Studio và chạy để tạo/cập nhật `LogisticsDesktopDB` cùng các bảng nghiệp vụ hiện tại.
 2. Chạy `Database/SeedData.sql` để thêm dữ liệu cơ bản. Script có thể chạy lại mà không nhân đôi bản ghi demo.
-3. Chạy `Database/SeedDemoScale.sql` nếu cần dữ liệu lớn: khoảng 500 khách hàng, 100 tài xế và 1.000 đơn hàng. Script không tạo thanh toán MoMo giả.
+3. Chạy `Database/SeedDemoScale.sql` để có dữ liệu thực hành: khoảng 50 khách hàng, 50 tài xế và 100 đơn hàng. Script không tạo thanh toán MoMo giả.
 4. Chạy `Database/SeedInventory.sql` để tạo kho, vật tư và tồn đầu kỳ. Chạy `Database/SeedFleet.sql` sau `SeedDemoScale.sql` để tạo 10 xe demo, tối đa 8 phân công tài xế và lịch bảo trì mẫu.
 5. Chạy `Database/SeedDispatch.sql` sau `SeedFleet.sql` nếu muốn có sẵn một tuyến demo. Script chọn đơn chưa nằm trong tuyến mở, chọn xe/tài xế sẵn sàng, kiểm tra sức chứa và không tạo trùng tuyến khi chạy lại.
 6. Bảng lương tài xế được lưu trong cùng database. Lương tháng = lương cơ bản + phụ cấp nhiên liệu + số đơn giao thành công trong tháng × thưởng mỗi đơn. Mở từ menu **Bảng lương tài xế** bằng tài khoản quản trị viên.
@@ -105,7 +113,7 @@ WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm packag
 - **LogisticsDesktop.DTO**: mô hình logistics, thanh toán, kho, phương tiện, phân công, tuyến giao và các lớp OOP `Person`/`Staff` cùng các lớp nhân sự chuyên biệt.
 - **Database**: script tạo/cập nhật database, bảng, khóa và dữ liệu demo.
 
-Project references: GUI → BLL/DAL/DTO (GUI chỉ dùng DAL trong composition root), BLL → DAL/DTO, DAL → DTO.
+Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
 
 ## Kho, đội xe và điều phối
 

@@ -1,14 +1,9 @@
-using LogisticsDesktop.BLL.Services;
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Repositories;
 
-namespace LogisticsDesktop.GUI.Composition;
+namespace LogisticsDesktop.BLL.Services;
 
-/// <summary>
-/// Composition root: wires concrete ADO.NET repositories to BLL services at application startup.
-/// Forms receive service interfaces and do not construct DAL or BLL implementations.
-/// </summary>
-internal static class ServiceFactory
+public static class ServiceFactory
 {
     public static ApplicationServices CreateApplicationServices()
     {

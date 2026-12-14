@@ -1,5 +1,5 @@
 using LogisticsDesktop.DTO.Models;
-using LogisticsDesktop.GUI.Composition;
+using LogisticsDesktop.BLL.Services;
 
 namespace LogisticsDesktop.GUI;
 
