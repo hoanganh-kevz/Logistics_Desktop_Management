@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="QRCoder" Version="1.9.0" />
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.33" />
   </ItemGroup>
 
   <ItemGroup>
@@ -95,6 +96,18 @@
     </Compile>
     <EmbeddedResource Update="Forms\FrmLogisticsReports.resx">
       <DependentUpon>FrmLogisticsReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="Forms\FrmRdlcReportViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmRdlcReportViewer.Designer.cs">
+      <DependentUpon>FrmRdlcReportViewer.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Forms\FrmRdlcReportViewer.resx">
+      <DependentUpon>FrmRdlcReportViewer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\LogisticsOperations.rdlc">
+      <LogicalName>LogisticsDesktop.GUI.Reports.LogisticsOperations.rdlc</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 </Project>

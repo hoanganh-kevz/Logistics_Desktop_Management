@@ -14,6 +14,7 @@ partial class FrmLogisticsReports
     private DateTimePicker dtpThrough = null!;
     private Label lblKeyword = null!;
     private TextBox txtKeyword = null!;
+    private Button btnViewRdlc = null!;
     private Button btnLoad = null!;
     private Button btnExport = null!;
     private Label lblSummary = null!;
@@ -40,6 +41,7 @@ partial class FrmLogisticsReports
         dtpThrough = new DateTimePicker();
         lblKeyword = new Label();
         txtKeyword = new TextBox();
+        btnViewRdlc = new Button();
         btnLoad = new Button();
         btnExport = new Button();
         lblSummary = new Label();
@@ -137,7 +139,7 @@ partial class FrmLogisticsReports
         btnLoad.BackColor = Color.FromArgb(41, 128, 185);
         btnLoad.FlatStyle = FlatStyle.Flat;
         btnLoad.ForeColor = Color.White;
-        btnLoad.Location = new Point(1000, 91);
+        btnLoad.Location = new Point(996, 137);
         btnLoad.Name = "btnLoad";
         btnLoad.Size = new Size(135, 36);
         btnLoad.TabIndex = 9;
@@ -148,13 +150,24 @@ partial class FrmLogisticsReports
         // btnExport
         //
         btnExport.Enabled = false;
-        btnExport.Location = new Point(1148, 91);
+        btnExport.Location = new Point(1142, 137);
         btnExport.Name = "btnExport";
         btnExport.Size = new Size(140, 36);
         btnExport.TabIndex = 10;
         btnExport.Text = "Xuất CSV";
         btnExport.UseVisualStyleBackColor = true;
         btnExport.Click += btnExport_Click;
+        //
+        // btnViewRdlc
+        //
+        btnViewRdlc.Enabled = false;
+        btnViewRdlc.Location = new Point(846, 137);
+        btnViewRdlc.Name = "btnViewRdlc";
+        btnViewRdlc.Size = new Size(140, 36);
+        btnViewRdlc.TabIndex = 11;
+        btnViewRdlc.Text = "Xem/in RDLC";
+        btnViewRdlc.UseVisualStyleBackColor = true;
+        btnViewRdlc.Click += btnViewRdlc_Click;
         //
         // lblSummary
         //
@@ -193,6 +206,7 @@ partial class FrmLogisticsReports
         Controls.Add(lblSummary);
         Controls.Add(btnExport);
         Controls.Add(btnLoad);
+        Controls.Add(btnViewRdlc);
         Controls.Add(txtKeyword);
         Controls.Add(lblKeyword);
         Controls.Add(dtpThrough);
