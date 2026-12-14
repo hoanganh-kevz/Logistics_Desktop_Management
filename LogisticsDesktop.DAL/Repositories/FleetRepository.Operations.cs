@@ -62,51 +62,10 @@ public sealed partial class FleetRepository
 
         try
         {
-            const string vehicleSql = "SELECT Status FROM dbo.Vehicles WITH (UPDLOCK, HOLDLOCK) WHERE VehicleID = @VehicleID;";
-            using (var vehicleCommand = new SqlCommand(vehicleSql, connection, transaction))
-            {
-                vehicleCommand.Parameters.Add("@VehicleID", SqlDbType.Int).Value = vehicleId;
-                var status = vehicleCommand.ExecuteScalar() as string
-                    ?? throw new KeyNotFoundException($"Không tìm thấy phương tiện có mã {vehicleId}.");
-                if (!string.Equals(status, nameof(VehicleStatus.Available), StringComparison.Ordinal))
-                    throw new InvalidOperationException("Chỉ xe ở trạng thái sẵn sàng mới được phân công.");
-            }
-
-            const string driverSql = "SELECT IsActive FROM dbo.Drivers WITH (UPDLOCK, HOLDLOCK) WHERE DriverID = @DriverID;";
-            using (var driverCommand = new SqlCommand(driverSql, connection, transaction))
-            {
-                driverCommand.Parameters.Add("@DriverID", SqlDbType.Int).Value = driverId;
-                var isActive = driverCommand.ExecuteScalar();
-                if (isActive is null or DBNull)
-                    throw new KeyNotFoundException($"Không tìm thấy tài xế có mã {driverId}.");
-                if (!Convert.ToBoolean(isActive))
-                    throw new InvalidOperationException("Không thể phân công tài xế đã ngừng hoạt động.");
-            }
-
-            const string duplicateSql = """
-                SELECT COUNT(1)
-                FROM dbo.DriverVehicleAssignments WITH (UPDLOCK, HOLDLOCK)
-                WHERE ReleasedAt IS NULL AND (VehicleID = @VehicleID OR DriverID = @DriverID);
-                """;
-            using (var duplicateCommand = new SqlCommand(duplicateSql, connection, transaction))
-            {
-                duplicateCommand.Parameters.Add("@VehicleID", SqlDbType.Int).Value = vehicleId;
-                duplicateCommand.Parameters.Add("@DriverID", SqlDbType.Int).Value = driverId;
-                if (Convert.ToInt32(duplicateCommand.ExecuteScalar()) > 0)
-                    throw new InvalidOperationException("Xe hoặc tài xế đã có một phân công đang hiệu lực.");
-            }
-
-            const string insertSql = """
-                INSERT INTO dbo.DriverVehicleAssignments (VehicleID, DriverID, AssignedBy, AssignmentNote)
-                OUTPUT INSERTED.AssignmentID
-                VALUES (@VehicleID, @DriverID, @AssignedBy, @Note);
-                """;
-            using var insert = new SqlCommand(insertSql, connection, transaction);
-            insert.Parameters.Add("@VehicleID", SqlDbType.Int).Value = vehicleId;
-            insert.Parameters.Add("@DriverID", SqlDbType.Int).Value = driverId;
-            insert.Parameters.Add("@AssignedBy", SqlDbType.NVarChar, 100).Value = assignedBy;
-            insert.Parameters.Add("@Note", SqlDbType.NVarChar, 500).Value = note;
-            var assignmentId = Convert.ToInt32(insert.ExecuteScalar());
+            EnsureVehicleAvailable(connection, transaction, vehicleId);
+            EnsureDriverActive(connection, transaction, driverId);
+            EnsureNoOpenAssignment(connection, transaction, vehicleId, driverId);
+            var assignmentId = InsertAssignment(connection, transaction, vehicleId, driverId, assignedBy, note);
             transaction.Commit();
             return assignmentId;
         }
@@ -125,40 +84,9 @@ public sealed partial class FleetRepository
 
         try
         {
-            const string lockSql = """
-                SELECT AssignmentID FROM dbo.DriverVehicleAssignments WITH (UPDLOCK, HOLDLOCK)
-                WHERE AssignmentID = @AssignmentID AND ReleasedAt IS NULL;
-                """;
-            using (var assignmentLock = new SqlCommand(lockSql, connection, transaction))
-            {
-                assignmentLock.Parameters.Add("@AssignmentID", SqlDbType.Int).Value = assignmentId;
-                if (assignmentLock.ExecuteScalar() is null)
-                    throw new InvalidOperationException("Phân công không tồn tại hoặc đã được thu hồi.");
-            }
-
-            const string activeRouteSql = """
-                SELECT COUNT(1) FROM dbo.DeliveryRoutes WITH (UPDLOCK, HOLDLOCK)
-                WHERE AssignmentID = @AssignmentID AND Status IN (N'Planned', N'InProgress');
-                """;
-            using (var activeRoutes = new SqlCommand(activeRouteSql, connection, transaction))
-            {
-                activeRoutes.Parameters.Add("@AssignmentID", SqlDbType.Int).Value = assignmentId;
-                if (Convert.ToInt32(activeRoutes.ExecuteScalar()) > 0)
-                    throw new InvalidOperationException("Không thể thu hồi xe khi còn tuyến đã lên kế hoạch hoặc đang thực hiện.");
-            }
-
-            const string updateSql = """
-                UPDATE dbo.DriverVehicleAssignments
-                SET ReleasedAt = SYSUTCDATETIME(), ReleasedBy = @ReleasedBy, ReleaseNote = @Note
-                WHERE AssignmentID = @AssignmentID AND ReleasedAt IS NULL;
-                """;
-            using var update = new SqlCommand(updateSql, connection, transaction);
-            update.Parameters.Add("@ReleasedBy", SqlDbType.NVarChar, 100).Value = releasedBy;
-            update.Parameters.Add("@Note", SqlDbType.NVarChar, 500).Value = note;
-            update.Parameters.Add("@AssignmentID", SqlDbType.Int).Value = assignmentId;
-            if (update.ExecuteNonQuery() == 0)
-                throw new InvalidOperationException("Phân công không tồn tại hoặc đã được thu hồi.");
-
+            EnsureActiveAssignment(connection, transaction, assignmentId);
+            EnsureAssignmentHasNoActiveRoutes(connection, transaction, assignmentId);
+            ReleaseAssignmentRow(connection, transaction, assignmentId, releasedBy, note);
             transaction.Commit();
         }
         catch

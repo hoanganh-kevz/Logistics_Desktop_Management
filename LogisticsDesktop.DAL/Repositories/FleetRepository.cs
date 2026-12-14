@@ -64,60 +64,12 @@ public sealed partial class FleetRepository : IFleetRepository
 
         try
         {
-            const string vehicleLockSql = "SELECT OdometerKm FROM dbo.Vehicles WITH (UPDLOCK, HOLDLOCK) WHERE VehicleID = @VehicleID;";
-            decimal currentOdometer;
-            using (var vehicleLock = new SqlCommand(vehicleLockSql, connection, transaction))
-            {
-                vehicleLock.Parameters.Add("@VehicleID", SqlDbType.Int).Value = vehicle.Id;
-                var value = vehicleLock.ExecuteScalar();
-                if (value is null or DBNull)
-                    throw new KeyNotFoundException($"Không tìm thấy phương tiện có mã {vehicle.Id}.");
-                currentOdometer = Convert.ToDecimal(value);
-            }
-
+            var currentOdometer = GetLockedOdometer(connection, transaction, vehicle.Id);
             if (vehicle.OdometerKm < currentOdometer)
                 throw new InvalidOperationException("Số km đã đi không thể thấp hơn số km đã ghi nhận trước đó.");
-
-            const string assignmentSql = """
-                SELECT COUNT(1) FROM dbo.DriverVehicleAssignments WITH (UPDLOCK, HOLDLOCK)
-                WHERE VehicleID = @VehicleID AND ReleasedAt IS NULL;
-                """;
-            using (var assignment = new SqlCommand(assignmentSql, connection, transaction))
-            {
-                assignment.Parameters.Add("@VehicleID", SqlDbType.Int).Value = vehicle.Id;
-                if (Convert.ToInt32(assignment.ExecuteScalar()) > 0 && vehicle.Status != VehicleStatus.Available)
-                    throw new InvalidOperationException("Hãy thu hồi phân công tài xế trước khi đưa xe vào bảo trì hoặc ngừng hoạt động.");
-            }
-
-            const string maintenanceSql = """
-                SELECT COUNT(1) FROM dbo.VehicleMaintenances WITH (UPDLOCK, HOLDLOCK)
-                WHERE VehicleID = @VehicleID AND Status = N'Scheduled';
-                """;
-            using (var maintenance = new SqlCommand(maintenanceSql, connection, transaction))
-            {
-                maintenance.Parameters.Add("@VehicleID", SqlDbType.Int).Value = vehicle.Id;
-                if (Convert.ToInt32(maintenance.ExecuteScalar()) > 0 && vehicle.Status != VehicleStatus.Maintenance)
-                    throw new InvalidOperationException("Xe còn phiếu bảo trì đang chờ. Hãy hoàn tất bảo trì trước khi đổi trạng thái xe.");
-            }
-
-            const string sql = """
-                UPDATE dbo.Vehicles
-                SET VehicleCode = @VehicleCode,
-                    LicensePlate = @LicensePlate,
-                    VehicleType = @VehicleType,
-                    MakeModel = @MakeModel,
-                    CapacityKg = @CapacityKg,
-                    OdometerKm = @OdometerKm,
-                    Status = @Status,
-                    Notes = @Notes
-                WHERE VehicleID = @VehicleID;
-                """;
-            using var command = new SqlCommand(sql, connection, transaction);
-            AddVehicleParameters(command, vehicle);
-            command.Parameters.Add("@VehicleID", SqlDbType.Int).Value = vehicle.Id;
-            if (command.ExecuteNonQuery() == 0)
-                throw new KeyNotFoundException($"Không tìm thấy phương tiện có mã {vehicle.Id}.");
-
+            EnsureAssignmentAllowsVehicleStatus(connection, transaction, vehicle);
+            EnsureMaintenanceAllowsVehicleStatus(connection, transaction, vehicle);
+            UpdateVehicleRow(connection, transaction, vehicle);
             transaction.Commit();
         }
         catch

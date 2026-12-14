@@ -17,53 +17,8 @@ public sealed partial class InventoryRepository
         try
         {
             EnsureActiveWarehouseAndItem(connection, transaction, movement.WarehouseId, movement.ItemId);
-
-            decimal? currentQuantity = GetLockedQuantity(
-                connection, transaction, movement.WarehouseId, movement.ItemId);
-
-            if (currentQuantity is null)
-            {
-                if (movement.Type == InventoryMovementType.Outbound)
-                    throw new InvalidOperationException("Mặt hàng chưa có tồn kho tại kho này, không thể xuất.");
-
-                const string insertStockSql = """
-                    INSERT INTO dbo.WarehouseInventory (WarehouseID, ItemID, Quantity, UpdatedAt)
-                    VALUES (@WarehouseID, @ItemID, @Quantity, SYSUTCDATETIME());
-                    """;
-                using var insertStock = new SqlCommand(insertStockSql, connection, transaction);
-                AddStockParameters(insertStock, movement);
-                insertStock.ExecuteNonQuery();
-            }
-            else
-            {
-                var newQuantity = movement.Type == InventoryMovementType.Inbound
-                    ? currentQuantity.Value + movement.Quantity
-                    : currentQuantity.Value - movement.Quantity;
-
-                if (newQuantity < 0)
-                    throw new InvalidOperationException($"Tồn kho hiện tại chỉ còn {currentQuantity.Value:N3}; không đủ để xuất {movement.Quantity:N3}.");
-
-                const string updateStockSql = """
-                    UPDATE dbo.WarehouseInventory
-                    SET Quantity = @Quantity, UpdatedAt = SYSUTCDATETIME()
-                    WHERE WarehouseID = @WarehouseID AND ItemID = @ItemID;
-                    """;
-                using var updateStock = new SqlCommand(updateStockSql, connection, transaction);
-                AddStockParameters(updateStock, movement, newQuantity);
-                updateStock.ExecuteNonQuery();
-            }
-
-            const string insertMovementSql = """
-                INSERT INTO dbo.InventoryMovements
-                    (ReferenceNumber, WarehouseID, ItemID, MovementType, Quantity, UnitCost, Note, CreatedBy)
-                OUTPUT INSERTED.MovementID
-                VALUES
-                    (@ReferenceNumber, @WarehouseID, @ItemID, @MovementType, @Quantity, @UnitCost, @Note, @CreatedBy);
-                """;
-            using var insertMovement = new SqlCommand(insertMovementSql, connection, transaction);
-            AddMovementParameters(insertMovement, movement);
-            var movementId = Convert.ToInt32(insertMovement.ExecuteScalar());
-
+            UpdateStockQuantity(connection, transaction, movement);
+            var movementId = InsertMovement(connection, transaction, movement);
             transaction.Commit();
             return movementId;
         }
@@ -72,6 +27,63 @@ public sealed partial class InventoryRepository
             transaction.Rollback();
             throw;
         }
+    }
+
+    private static void UpdateStockQuantity(SqlConnection connection, SqlTransaction transaction,
+        InventoryMovement movement)
+    {
+        var current = GetLockedQuantity(connection, transaction, movement.WarehouseId, movement.ItemId);
+        if (current is null)
+        {
+            if (movement.Type == InventoryMovementType.Outbound)
+                throw new InvalidOperationException("Mặt hàng chưa có tồn kho tại kho này, không thể xuất.");
+            InsertStock(connection, transaction, movement);
+            return;
+        }
+
+        var newQuantity = movement.Type == InventoryMovementType.Inbound
+            ? current.Value + movement.Quantity : current.Value - movement.Quantity;
+        if (newQuantity < 0)
+            throw new InvalidOperationException(
+                $"Tồn kho hiện tại chỉ còn {current.Value:N3}; không đủ để xuất {movement.Quantity:N3}.");
+        SetStockQuantity(connection, transaction, movement, newQuantity);
+    }
+
+    private static void InsertStock(SqlConnection connection, SqlTransaction transaction, InventoryMovement movement)
+    {
+        const string sql = """
+            INSERT INTO dbo.WarehouseInventory (WarehouseID, ItemID, Quantity, UpdatedAt)
+            VALUES (@WarehouseID, @ItemID, @Quantity, SYSUTCDATETIME());
+            """;
+        using var command = new SqlCommand(sql, connection, transaction);
+        AddStockParameters(command, movement);
+        command.ExecuteNonQuery();
+    }
+
+    private static void SetStockQuantity(SqlConnection connection, SqlTransaction transaction,
+        InventoryMovement movement, decimal newQuantity)
+    {
+        const string sql = """
+            UPDATE dbo.WarehouseInventory SET Quantity = @Quantity, UpdatedAt = SYSUTCDATETIME()
+            WHERE WarehouseID = @WarehouseID AND ItemID = @ItemID;
+            """;
+        using var command = new SqlCommand(sql, connection, transaction);
+        AddStockParameters(command, movement, newQuantity);
+        command.ExecuteNonQuery();
+    }
+
+    private static int InsertMovement(SqlConnection connection, SqlTransaction transaction, InventoryMovement movement)
+    {
+        const string sql = """
+            INSERT INTO dbo.InventoryMovements
+                (ReferenceNumber, WarehouseID, ItemID, MovementType, Quantity, UnitCost, Note, CreatedBy)
+            OUTPUT INSERTED.MovementID
+            VALUES
+                (@ReferenceNumber, @WarehouseID, @ItemID, @MovementType, @Quantity, @UnitCost, @Note, @CreatedBy);
+            """;
+        using var command = new SqlCommand(sql, connection, transaction);
+        AddMovementParameters(command, movement);
+        return Convert.ToInt32(command.ExecuteScalar());
     }
 
     private static void EnsureActiveWarehouseAndItem(

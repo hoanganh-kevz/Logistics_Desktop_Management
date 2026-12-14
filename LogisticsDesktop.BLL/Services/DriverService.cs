@@ -62,7 +62,15 @@ public sealed class DriverService : IDriverService
             return errors.AsReadOnly();
         }
 
-        var fullName = driver.FullName?.Trim();
+        ValidateName(driver.FullName, errors);
+        ValidatePhone(driver.PhoneNumber, errors);
+        ValidateLicense(driver.LicenseNumber, errors);
+        return errors.AsReadOnly();
+    }
+
+    private static void ValidateName(string? name, List<string> errors)
+    {
+        var fullName = name?.Trim();
         if (string.IsNullOrWhiteSpace(fullName))
         {
             errors.Add("Tên tài xế là bắt buộc.");
@@ -71,8 +79,11 @@ public sealed class DriverService : IDriverService
         {
             errors.Add($"Tên tài xế không được vượt quá {MaxNameLength} ký tự.");
         }
+    }
 
-        var phoneNumber = driver.PhoneNumber?.Trim();
+    private static void ValidatePhone(string? phone, List<string> errors)
+    {
+        var phoneNumber = phone?.Trim();
         if (string.IsNullOrWhiteSpace(phoneNumber))
         {
             errors.Add("Số điện thoại là bắt buộc.");
@@ -95,8 +106,11 @@ public sealed class DriverService : IDriverService
                 errors.Add($"Số điện thoại không được vượt quá {MaxPhoneLength} ký tự.");
             }
         }
+    }
 
-        var licenseNumber = driver.LicenseNumber?.Trim();
+    private static void ValidateLicense(string? license, List<string> errors)
+    {
+        var licenseNumber = license?.Trim();
         if (string.IsNullOrWhiteSpace(licenseNumber))
         {
             errors.Add("Số bằng lái là bắt buộc.");
@@ -105,8 +119,6 @@ public sealed class DriverService : IDriverService
         {
             errors.Add($"Số bằng lái không được vượt quá {MaxLicenseLength} ký tự.");
         }
-
-        return errors.AsReadOnly();
     }
 
     private void EnsureValid(Driver driver)

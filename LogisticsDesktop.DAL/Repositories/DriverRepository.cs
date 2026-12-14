@@ -113,46 +113,16 @@ public sealed partial class DriverRepository : IDriverRepository
             driver.LicenseNumber,
             driver.Id);
 
-        const string sql = """
-            UPDATE dbo.Drivers
-            SET FullName = @FullName,
-                PhoneNumber = @PhoneNumber,
-                LicenseNumber = @LicenseNumber,
-                IsActive = @IsActive
-            WHERE DriverID = @DriverID;
-            """;
-
         using var connection = _connectionFactory.CreateConnection();
         connection.Open();
         using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
         try
         {
-            const string lockDriverSql = "SELECT DriverID FROM dbo.Drivers WITH (UPDLOCK, HOLDLOCK) WHERE DriverID = @DriverID;";
-            using (var lockDriver = new SqlCommand(lockDriverSql, connection, transaction))
-            {
-                lockDriver.Parameters.Add("@DriverID", SqlDbType.Int).Value = driver.Id;
-                if (lockDriver.ExecuteScalar() is null)
-                    throw new KeyNotFoundException($"Không tìm thấy tài xế có mã {driver.Id}.");
-            }
-
+            LockDriverForUpdate(connection, transaction, driver.Id);
             if (!driver.IsActive)
-            {
-                const string activeAssignmentSql = """
-                    SELECT COUNT(1)
-                    FROM dbo.DriverVehicleAssignments WITH (UPDLOCK, HOLDLOCK)
-                    WHERE DriverID = @DriverID AND ReleasedAt IS NULL;
-                    """;
-                using var activeAssignment = new SqlCommand(activeAssignmentSql, connection, transaction);
-                activeAssignment.Parameters.Add("@DriverID", SqlDbType.Int).Value = driver.Id;
-                if (Convert.ToInt32(activeAssignment.ExecuteScalar()) > 0)
-                    throw new InvalidOperationException("Hãy thu hồi phân công xe trước khi ngừng hoạt động tài xế.");
-            }
-
-            using var command = new SqlCommand(sql, connection, transaction);
-            AddDriverParameters(command, driver);
-            command.Parameters.Add("@DriverID", SqlDbType.Int).Value = driver.Id;
-            command.ExecuteNonQuery();
+                EnsureDriverHasNoActiveAssignment(connection, transaction, driver.Id);
+            UpdateDriverRow(connection, transaction, driver);
             transaction.Commit();
         }
         catch

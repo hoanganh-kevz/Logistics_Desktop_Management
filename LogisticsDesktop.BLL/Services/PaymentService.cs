@@ -10,7 +10,7 @@ namespace LogisticsDesktop.BLL.Services;
 /// Điều phối thanh toán: kiểm tra đơn và số tiền, giữ lần thanh toán trong DAL,
 /// gọi MoMo, rồi chỉ cập nhật Paid sau khi API truy vấn xác nhận resultCode thành công.
 /// </summary>
-public sealed class PaymentService : IPaymentService
+public sealed partial class PaymentService : IPaymentService
 {
     private const decimal MinimumMomoAmount = 1_000m;
     private const decimal MaximumMomoAmount = 50_000_000m;
@@ -38,63 +38,10 @@ public sealed class PaymentService : IPaymentService
         ValidateAmount(order.ShippingFee);
         _momoGateway.ValidateConfiguration();
 
-        // Ghi lần thanh toán vào DB trước khi gọi MoMo. Nếu mạng ngắt giữa chừng, lần bấm lại
-        // sẽ dùng lại đúng OrderId/RequestId để MoMo áp dụng cơ chế idempotency.
-        var payment = _paymentRepository.GetOrCreateActive(new Payment
-        {
-            OrderId = order.Id,
-            OrderCode = order.OrderCode,
-            Amount = order.ShippingFee,
-            Status = PaymentStatus.Pending,
-            Provider = "MoMo",
-            MomoOrderId = $"LD{order.Id}-{Guid.NewGuid():N}",
-            RequestId = Guid.NewGuid().ToString("N")
-        });
-        payment.OrderCode = order.OrderCode;
-
+        var payment = CreatePendingPayment(order);
         if (payment.Status == PaymentStatus.Paid || !string.IsNullOrWhiteSpace(payment.QrPayload))
-        {
             return payment;
-        }
-
-        MomoCreateResult createResult;
-        try
-        {
-            createResult = await _momoGateway.CreateQrAsync(payment, cancellationToken);
-        }
-        catch (HttpRequestException)
-        {
-            // Có thể MoMo đã nhận yêu cầu. Giữ mã đã lưu để truy vấn hoặc gửi lại cùng yêu cầu.
-            return GetStoredPayment(order);
-        }
-        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
-        {
-            return GetStoredPayment(order);
-        }
-
-        if (createResult.ResultCode != 0)
-        {
-            if (IsFinalFailure(createResult.ResultCode))
-            {
-                _paymentRepository.UpdateStatus(payment.Id, PaymentStatus.Failed, null, createResult.ResultCode);
-                return GetStoredPayment(order);
-            }
-
-            if (createResult.ResultCode is 40 or 41 or 43 or 7000 or 7002)
-            {
-                return GetStoredPayment(order);
-            }
-
-            throw new InvalidOperationException(
-                $"MoMo không tạo được mã thanh toán (mã {createResult.ResultCode}): {createResult.Message}");
-        }
-
-        _paymentRepository.SaveCheckoutDetails(
-            payment.Id,
-            createResult.QrPayload!,
-            createResult.PayUrl,
-            createResult.ResultCode);
-        return GetStoredPayment(order);
+        return await CompleteQrRequestAsync(order, payment, cancellationToken);
     }
 
     public async Task<Payment> RefreshStatusAsync(
