@@ -22,10 +22,14 @@ Các màn hình quản lý dữ liệu có tìm kiếm, kiểm tra đầu vào v
 - **RDLC và ReportViewerCore.WinForms:** xem và in báo cáo.
 - **GUI – BLL – DAL – DTO:** GUI xử lý tương tác; BLL kiểm tra quy tắc nghiệp vụ; DAL truy cập SQL Server; DTO truyền dữ liệu giữa các lớp.
 
-```text
-LogisticsDesktop.GUI  →  LogisticsDesktop.BLL  →  LogisticsDesktop.DAL  →  SQL Server
-        │                         │                         │
-        └─────────────────────────┴──── LogisticsDesktop.DTO
+```mermaid
+flowchart LR
+    GUI[GUI · WinForms] --> BLL[BLL · Nghiệp vụ]
+    BLL --> DAL[DAL · ADO.NET]
+    DAL --> DB[(SQL Server)]
+    GUI -. DTO .-> DTO[DTO dùng chung]
+    BLL -. DTO .-> DTO
+    DAL -. DTO .-> DTO
 ```
 
 | Thư mục | Vai trò |
