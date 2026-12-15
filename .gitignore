@@ -6,6 +6,8 @@ obj/
 
 # Visual Studio
 .vs/
+.vscode/
+.idea/
 *.suo
 *.user
 *.userosscache
@@ -27,3 +29,12 @@ packages/
 *.log
 *.tmp
 *.temp
+
+# Local test, publish and SQL Server files
+TestResults/
+artifacts/
+publish/
+*.trx
+*.mdf
+*.ldf
+*.bak
