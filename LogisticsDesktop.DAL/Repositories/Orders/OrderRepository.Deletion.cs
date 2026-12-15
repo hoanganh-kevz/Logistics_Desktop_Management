@@ -24,20 +24,6 @@ public sealed partial class OrderRepository
                 "Không thể xóa đơn đã có lịch sử điều phối; dữ liệu này được giữ để đối chiếu tuyến giao.");
     }
 
-    private static void EnsureNoActivePayment(SqlConnection connection, SqlTransaction transaction, int orderId)
-    {
-        const string sql = """
-            SELECT TOP (1) PaymentStatus FROM dbo.Payments
-            WHERE OrderID = @OrderID AND PaymentStatus IN (N'Pending', N'Paid')
-            ORDER BY PaymentID DESC;
-            """;
-        using var command = new SqlCommand(sql, connection, transaction);
-        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
-        if (command.ExecuteScalar() is string)
-            throw new InvalidOperationException(
-                "Không thể xóa đơn đang có giao dịch MoMo chờ xử lý hoặc đã thanh toán.");
-    }
-
     private static void DeleteStatusHistory(SqlConnection connection, SqlTransaction transaction, int orderId)
     {
         const string sql = "DELETE FROM dbo.OrderStatusHistory WHERE OrderID = @OrderID;";

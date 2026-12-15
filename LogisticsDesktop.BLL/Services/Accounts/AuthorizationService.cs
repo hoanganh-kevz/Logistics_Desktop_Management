@@ -8,7 +8,6 @@ public enum AppPermission
     ManageOrders,
     ManageDrivers,
     ViewReports,
-    ReconcilePayments,
     ManageAccounts,
     ManageInventory,
     ManageFleet,

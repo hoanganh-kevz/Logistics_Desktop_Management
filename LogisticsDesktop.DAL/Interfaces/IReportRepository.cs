@@ -16,6 +16,4 @@ public interface IReportRepository
     IReadOnlyList<OrderHistoryReportRow> GetOrderStatusHistory(
         DateTime fromUtc, DateTime untilUtcExclusive, string? keyword);
 
-    IReadOnlyList<UnpaidShippingReportRow> GetUnpaidShippingFees(
-        DateTime fromDate, DateTime throughDate, string? keyword);
 }

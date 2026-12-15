@@ -46,13 +46,6 @@ public sealed class ReportService : IReportService
             fromLocal.ToUniversalTime(), untilLocal.ToUniversalTime(), NormalizeKeyword(keyword));
     }
 
-    public IReadOnlyList<UnpaidShippingReportRow> GetUnpaidShippingFees(
-        DateTime fromDate, DateTime throughDate, string? keyword = null)
-    {
-        ValidateDateRange(fromDate, throughDate);
-        return _reportRepository.GetUnpaidShippingFees(fromDate.Date, throughDate.Date, NormalizeKeyword(keyword));
-    }
-
     private static string? NormalizeKeyword(string? keyword)
     {
         var normalized = keyword?.Trim();

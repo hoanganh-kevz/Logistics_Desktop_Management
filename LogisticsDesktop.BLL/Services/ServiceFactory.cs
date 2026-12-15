@@ -10,7 +10,6 @@ public static class ServiceFactory
         var connectionFactory = new DbConnectionFactory();
         var customerRepository = new CustomerRepository(connectionFactory);
         var orderRepository = new OrderRepository(connectionFactory);
-        var paymentRepository = new PaymentRepository(connectionFactory);
         var driverRepository = new DriverRepository(connectionFactory);
         var inventoryRepository = new InventoryRepository(connectionFactory);
         var fleetRepository = new FleetRepository(connectionFactory);
@@ -22,8 +21,7 @@ public static class ServiceFactory
 
         return new ApplicationServices(
             CustomerService: new CustomerService(customerRepository),
-            OrderService: new OrderService(orderRepository, paymentRepository),
-            PaymentService: new PaymentService(orderRepository, paymentRepository),
+            OrderService: new OrderService(orderRepository),
             DriverService: new DriverService(driverRepository),
             InventoryService: new InventoryService(inventoryRepository),
             FleetService: new FleetService(fleetRepository),

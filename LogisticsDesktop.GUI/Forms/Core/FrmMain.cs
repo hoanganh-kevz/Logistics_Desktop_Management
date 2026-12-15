@@ -8,7 +8,6 @@ public partial class FrmMain : Form
 {
     private readonly ICustomerService _customerService = null!;
     private readonly IOrderService _orderService = null!;
-    private readonly IPaymentService _paymentService = null!;
     private readonly IDriverService _driverService = null!;
     private readonly IInventoryService _inventoryService = null!;
     private readonly IFleetService _fleetService = null!;
@@ -40,7 +39,6 @@ public partial class FrmMain : Form
         _userAccountService = services.UserAccountService;
         _customerService = services.CustomerService;
         _orderService = services.OrderService;
-        _paymentService = services.PaymentService;
         _driverService = services.DriverService;
         _inventoryService = services.InventoryService;
         _fleetService = services.FleetService;
@@ -76,7 +74,6 @@ public partial class FrmMain : Form
             using var form = new FrmOrder(
                 _customerService,
                 _orderService,
-                _paymentService,
                 _driverService,
                 _orderPackageService,
                 _shippingFeeCalculator);

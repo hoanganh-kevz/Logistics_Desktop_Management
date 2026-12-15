@@ -108,8 +108,7 @@ public sealed partial class OrderRepository
             WeightKg = reader.IsDBNull(weightOrdinal) ? null : reader.GetDecimal(weightOrdinal),
             ShippingFee = reader.GetDecimal(reader.GetOrdinal("ShippingFee")),
             ServiceType = ParseServiceType(reader.GetString(reader.GetOrdinal("ServiceType"))),
-            Status = status,
-            PaymentStatus = ParsePaymentStatus(reader.GetString(reader.GetOrdinal("PaymentStatus")))
+            Status = status
         };
     }
 

@@ -70,7 +70,6 @@ public sealed partial class OrderRepository
         using var transaction = connection.BeginTransaction();
         var previous = ReadCurrentOrderState(connection, transaction, order.Id);
         EnsureRouteAllowsUpdate(connection, transaction, order, previous.Status, previous.DriverId);
-        EnsurePaymentAmountMatches(connection, transaction, order);
         UpdateOrderRow(connection, transaction, order);
         SaveStatusChange(connection, transaction, order, previous.Status, statusChangeNote);
         transaction.Commit();

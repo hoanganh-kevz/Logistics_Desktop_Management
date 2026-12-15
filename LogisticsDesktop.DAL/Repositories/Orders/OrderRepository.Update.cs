@@ -39,25 +39,6 @@ public sealed partial class OrderRepository
                 "Đơn đang nằm trong tuyến chưa hoàn tất. Hãy cập nhật tiến độ hoặc hủy tuyến trước khi đổi trạng thái/tài xế.");
     }
 
-    private static void EnsurePaymentAmountMatches(SqlConnection connection, SqlTransaction transaction, Order order)
-    {
-        const string sql = """
-            SELECT TOP (1) PaymentStatus, Amount FROM dbo.Payments
-            WHERE OrderID = @OrderID ORDER BY PaymentID DESC;
-            """;
-        using var command = new SqlCommand(sql, connection, transaction);
-        command.Parameters.Add("@OrderID", SqlDbType.Int).Value = order.Id;
-        using var reader = command.ExecuteReader();
-        if (!reader.Read())
-            return;
-
-        var paymentStatus = reader.GetString(0);
-        var paidAmount = reader.GetDecimal(1);
-        if (paymentStatus is "Pending" or "Paid" && paidAmount != order.ShippingFee)
-            throw new InvalidOperationException(
-                "Không thể đổi phí vận chuyển khi đơn đang có thanh toán MoMo chờ xử lý hoặc đã hoàn tất.");
-    }
-
     private static void UpdateOrderRow(SqlConnection connection, SqlTransaction transaction, Order order)
     {
         const string sql = """

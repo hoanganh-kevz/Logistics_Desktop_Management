@@ -45,6 +45,4 @@ public class Order
 
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
 
-    /// <summary>Trạng thái thanh toán phí vận chuyển gần nhất của đơn hàng.</summary>
-    public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Unpaid;
 }

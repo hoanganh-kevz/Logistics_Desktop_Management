@@ -21,13 +21,6 @@ public partial class FrmMain
         }
     }
 
-    private void btnPaymentReport_Click(object? sender, EventArgs e)
-    {
-        if (!EnsurePermission(AppPermission.ReconcilePayments)) return;
-        using var form = new FrmPaymentReport(_paymentService);
-        form.ShowDialog(this);
-    }
-
     private void btnPayrollReport_Click(object? sender, EventArgs e)
     {
         if (_currentUser.Role != UserRole.Administrator)
@@ -103,7 +96,6 @@ public partial class FrmMain
                               AuthorizationService.CanAccess(_currentUser, AppPermission.UpdateRouteProgress);
         btnDispatch.Text = _currentUser.Role == UserRole.Driver ? "Lộ trình của tôi" : "Điều phối và theo dõi";
         btnReports.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ViewReports);
-        btnPaymentReport.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ReconcilePayments);
         btnPayrollReport.Visible = _currentUser.Role == UserRole.Administrator;
         btnAccounts.Visible = AuthorizationService.CanAccess(_currentUser, AppPermission.ManageAccounts);
 

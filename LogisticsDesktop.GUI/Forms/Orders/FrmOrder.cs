@@ -9,7 +9,6 @@ public partial class FrmOrder : Form
     private const int PageSize = 50;
     private readonly ICustomerService _customerService = null!;
     private readonly IOrderService _orderService = null!;
-    private readonly IPaymentService _paymentService = null!;
     private readonly IDriverService _driverService = null!;
     private readonly IOrderPackageService _orderPackageService = null!;
     private readonly IShippingFeeCalculator _shippingFeeCalculator = null!;
@@ -26,7 +25,6 @@ public partial class FrmOrder : Form
     public FrmOrder(
         ICustomerService customerService,
         IOrderService orderService,
-        IPaymentService paymentService,
         IDriverService driverService,
         IOrderPackageService orderPackageService,
         IShippingFeeCalculator shippingFeeCalculator)
@@ -34,7 +32,6 @@ public partial class FrmOrder : Form
     {
         _customerService = customerService ?? throw new ArgumentNullException(nameof(customerService));
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
-        _paymentService = paymentService ?? throw new ArgumentNullException(nameof(paymentService));
         _driverService = driverService ?? throw new ArgumentNullException(nameof(driverService));
         _orderPackageService = orderPackageService ?? throw new ArgumentNullException(nameof(orderPackageService));
         _shippingFeeCalculator = shippingFeeCalculator ?? throw new ArgumentNullException(nameof(shippingFeeCalculator));

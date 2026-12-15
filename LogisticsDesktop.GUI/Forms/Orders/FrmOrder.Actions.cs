@@ -86,53 +86,6 @@ public partial class FrmOrder
         });
     }
 
-    /// <summary>Mở QR MoMo cho phí vận chuyển của đơn hàng đang chọn.</summary>
-    private async void btnThanhToanMomo_Click(object? sender, EventArgs e)
-    {
-        if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
-        {
-            ShowInputMessage("Chọn đơn hàng cần thanh toán trong danh sách.");
-            return;
-        }
-
-        if (selectedOrder.PaymentStatus == PaymentStatus.Paid)
-        {
-            ShowInputMessage("Đơn hàng này đã thanh toán phí vận chuyển qua MoMo.");
-            return;
-        }
-
-        btnThanhToanMomo.Enabled = false;
-        btnThanhToanMomo.Text = "Đang mở giao dịch...";
-        try
-        {
-            var payment = await _paymentService.CreateOrGetQrPaymentAsync(selectedOrder.Id);
-            if (IsDisposed)
-            {
-                return;
-            }
-
-            using var dialog = new FrmPayment(_paymentService, payment);
-            dialog.ShowDialog(this);
-        }
-        catch (Exception exception)
-        {
-            if (!IsDisposed)
-            {
-                MessageBox.Show(this, exception.Message, "Không thể mở thanh toán MoMo",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-        finally
-        {
-            if (!IsDisposed)
-            {
-                btnThanhToanMomo.Text = "Thanh toán MoMo";
-                btnThanhToanMomo.Enabled = true;
-                RunSafely(LoadOrders);
-            }
-        }
-    }
-
     private void dgvDonHang_CellClick(object? sender, DataGridViewCellEventArgs e)
     {
         if (e.RowIndex < 0 || dgvDonHang.Rows[e.RowIndex].DataBoundItem is not Order order)
@@ -159,21 +112,6 @@ public partial class FrmOrder
 
     private void dgvDonHang_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
     {
-        if (e.ColumnIndex >= 0
-            && dgvDonHang.Columns[e.ColumnIndex].DataPropertyName == nameof(Order.PaymentStatus)
-            && e.Value is PaymentStatus paymentStatus)
-        {
-            e.Value = paymentStatus switch
-            {
-                PaymentStatus.Unpaid => "Chưa thanh toán",
-                PaymentStatus.Pending => "Đang chờ",
-                PaymentStatus.Paid => "Đã thanh toán",
-                PaymentStatus.Failed => "Thất bại",
-                _ => "Không rõ"
-            };
-            e.FormattingApplied = true;
-        }
-
         if (e.ColumnIndex >= 0
             && dgvDonHang.Columns[e.ColumnIndex].DataPropertyName == nameof(Order.ServiceType)
             && e.Value is ShippingServiceType serviceType)

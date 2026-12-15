@@ -26,7 +26,7 @@ flowchart LR
 - Chương 3: GUI gọi BLL, BLL gọi DAL, còn DTO mang dữ liệu giữa các lớp. Các Form không chứa câu lệnh SQL.
 - Chương 7: Báo cáo dùng RDLC, DataSet và ReportViewer. Package trong slide dành cho .NET Framework; dự án .NET 10 dùng `ReportViewerCore.WinForms` để hiển thị cùng mẫu RDLC.
 
-MoMo, điều phối tuyến, kho và đội xe là phần mở rộng của đồ án; luồng CRUD khách hàng, tài xế, đơn hàng và báo cáo vẫn có thể được trình bày độc lập theo nội dung môn học.
+Điều phối tuyến, kho và đội xe là phần mở rộng của đồ án; luồng CRUD khách hàng, tài xế, đơn hàng và báo cáo vẫn có thể được trình bày độc lập theo nội dung môn học.
 
 Danh sách khách hàng và đơn hàng được tìm kiếm, đếm và phân trang ngay trong SQL Server (50 bản ghi mỗi trang); Form không tải toàn bộ lịch sử vào bộ nhớ chỉ để hiển thị một trang.
 
@@ -42,7 +42,7 @@ Lỗi dữ liệu đầu vào được báo từ BLL; lỗi truy xuất được
 
 1. Mở `Database/CreateDatabase.sql` trong SQL Server Management Studio và chạy để tạo/cập nhật `LogisticsDesktopDB` cùng các bảng nghiệp vụ hiện tại.
 2. Chạy `Database/SeedData.sql` để thêm dữ liệu cơ bản. Script có thể chạy lại mà không nhân đôi bản ghi demo.
-3. Chạy `Database/SeedDemoScale.sql` để có dữ liệu thực hành: khoảng 50 khách hàng, 50 tài xế và 100 đơn hàng. Script không tạo thanh toán MoMo giả.
+3. Chạy `Database/SeedDemoScale.sql` để có dữ liệu thực hành: khoảng 50 khách hàng, 50 tài xế và 100 đơn hàng.
 4. Chạy `Database/SeedInventory.sql` để tạo kho, vật tư và tồn đầu kỳ. Chạy `Database/SeedFleet.sql` sau `SeedDemoScale.sql` để tạo 10 xe demo, tối đa 8 phân công tài xế và lịch bảo trì mẫu.
 5. Chạy `Database/SeedDispatch.sql` sau `SeedFleet.sql` nếu muốn có sẵn một tuyến demo. Script chọn đơn chưa nằm trong tuyến mở, chọn xe/tài xế sẵn sàng, kiểm tra sức chứa và không tạo trùng tuyến khi chạy lại.
 6. Bảng lương tài xế được lưu trong cùng database. Lương tháng = lương cơ bản + phụ cấp nhiên liệu + số đơn giao thành công trong tháng × thưởng mỗi đơn. Mở từ menu **Bảng lương tài xế** bằng tài khoản quản trị viên.
@@ -66,39 +66,6 @@ Lỗi dữ liệu đầu vào được báo từ BLL; lỗi truy xuất được
 
 `Database/CreateDatabase.sql` là script khởi tạo/cập nhật đầy đủ cho phiên bản hiện tại. Với database cũ cần giữ dữ liệu, chạy những migration còn thiếu trong `Database/Migrations` theo thứ tự phụ thuộc: `20261214_AddPackagesAndOrderDetails.sql`, `20261214_AddUserAccounts.sql`, `20261214_AddInventory.sql`, `20261214_AddFleetManagement.sql`, `20261214_AddDispatchRoutes.sql`, rồi `20261214_AddDriverPayroll.sql`. Các script migration nhắm tới database duy nhất `LogisticsDesktopDB`; kiểm tra database đích trước khi chạy. Chỉ chạy lại các script seed khi cần thêm hoặc cập nhật dữ liệu demo.
 
-## Thanh toán QR MoMo (Sandbox)
-
-Ứng dụng tạo yêu cầu `captureWallet` cho **phí vận chuyển** của đơn được chọn, hiển thị QR do MoMo trả về và dùng API truy vấn giao dịch để cập nhật trạng thái. Cần chạy lại `Database/CreateDatabase.sql` để tạo bảng `dbo.Payments` trước khi mở màn hình đơn hàng. Cài MoMo Test và dùng tài khoản thử nghiệm MoMo để quét mã.
-
-Nếu màn hình đối soát báo `Invalid object name 'dbo.Payments'`, hãy chạy lại `Database/CreateDatabase.sql` trên đúng database đang dùng. Nếu đặt `LOGISTICS_SQLSERVER_CONNECTION_STRING`, kiểm tra phần `Database=...` vì script mặc định tạo/cập nhật `LogisticsDesktopDB`.
-
-Đặt thông tin Sandbox trong biến môi trường của Windows trước khi chạy ứng dụng; lấy các giá trị từ tài khoản MoMo for Business/Sandbox của nhóm. Không ghi khóa thật vào source code hoặc README:
-
-```powershell
-$env:MOMO_PARTNER_CODE = "<Partner Code Sandbox>"
-$env:MOMO_ACCESS_KEY = "<Access Key Sandbox>"
-$env:MOMO_SECRET_KEY = "<Secret Key Sandbox>"
-# Có thể bỏ qua hai URL này cho bản desktop demo không có máy chủ nhận callback.
-$env:MOMO_REDIRECT_URL = ""
-$env:MOMO_IPN_URL = ""
-# Mặc định là Sandbox; chỉ chuyển sang Production khi tài khoản được MoMo cấp thông tin và quyền tương ứng.
-$env:MOMO_API_BASE_URL = "https://test-payment.momo.vn"
-dotnet run --project LogisticsDesktop.GUI/LogisticsDesktop.GUI.csproj
-```
-
-Sau khi khách quét QR, bấm **Kiểm tra thanh toán** để gọi API truy vấn MoMo. Ứng dụng chỉ ghi nhận **Đã thanh toán** khi API trả về `0`, hoặc `9000` cho giao dịch một bước đang bật `autoCapture`; việc hiển thị hoặc quét QR tự nó không xác nhận đã trả tiền. Nếu yêu cầu tạo QR bị gián đoạn mạng, bấm tạo lại sẽ dùng lại mã yêu cầu đã lưu để tránh tạo giao dịch trùng.
-
-Đây là tích hợp demo desktop với khóa Sandbox đọc từ biến môi trường và cập nhật kết quả thủ công. Không đưa khóa Production vào ứng dụng desktop phân phối cho khách hàng: bản vận hành thật cần backend giữ bí mật, endpoint HTTPS nhận IPN và quyền sử dụng QR Production do MoMo phê duyệt.
-
-### Kịch bản demo và đối soát
-
-1. Chạy lại `Database/CreateDatabase.sql` để bổ sung cột `PaidAt`. Chạy `Database/SeedData.sql` nếu cần dữ liệu demo trong cơ sở dữ liệu thử nghiệm.
-2. Trong **Quản lý đơn hàng**, chọn một đơn chưa thanh toán, bấm **Thanh toán MoMo**, quét mã bằng app MoMo Test rồi bấm **Kiểm tra thanh toán**.
-3. Về trang chính, mở **Đối soát MoMo**. Lọc ngày xác nhận và mã vận đơn. Kiểm tra số giao dịch, tổng phí đã thu và mã giao dịch. Ngày trên báo cáo dùng giờ của máy chạy ứng dụng.
-4. Thử một đơn khác rồi ngắt mạng lúc tạo QR. Sau khi kết nối lại, đóng và mở lại màn hình thanh toán của đơn đó để gửi lại cùng mã yêu cầu. Nếu MoMo xác nhận QR hết hạn, đóng cửa sổ và chọn **Thanh toán MoMo** để tạo yêu cầu mới.
-
-Báo cáo lấy thời điểm ứng dụng xác nhận giao dịch qua MoMo. Giao dịch đã thanh toán ở phiên bản cũ được chuyển thời điểm từ `UpdatedAt` sang `PaidAt` nếu có dữ liệu.
-
 Có thể build solution bằng lệnh `dotnet build LogisticsDesktop.slnx` sau khi cài .NET 10 SDK.
 
 ## Hiển thị tiếng Việt
@@ -107,10 +74,10 @@ WinForms/.NET xử lý chuỗi Unicode sẵn nên không cần cài thêm packag
 
 ## Các project
 
-- **LogisticsDesktop.GUI**: các Windows Form cho khách hàng, đơn hàng, tài xế, kho, đội xe, điều phối, báo cáo và thanh toán; Form gọi BLL, không chứa câu lệnh SQL.
+- **LogisticsDesktop.GUI**: các Windows Form cho khách hàng, đơn hàng, tài xế, kho, đội xe, điều phối, báo cáo; Form gọi BLL, không chứa câu lệnh SQL.
 - **LogisticsDesktop.BLL**: kiểm tra dữ liệu, phân quyền và điều phối các thao tác nghiệp vụ qua repository.
 - **LogisticsDesktop.DAL**: kết nối SQL Server bằng ADO.NET `Microsoft.Data.SqlClient`; truy vấn dùng tham số và các thao tác nhiều bảng được gói trong transaction.
-- **LogisticsDesktop.DTO**: mô hình logistics, thanh toán, kho, phương tiện, phân công, tuyến giao và các lớp OOP `Person`/`Staff` cùng các lớp nhân sự chuyên biệt.
+- **LogisticsDesktop.DTO**: mô hình logistics, kho, phương tiện, phân công, tuyến giao và các lớp OOP `Person`/`Staff` cùng các lớp nhân sự chuyên biệt.
 - **Database**: script tạo/cập nhật database, bảng, khóa và dữ liệu demo.
 
 Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
@@ -126,7 +93,7 @@ Project references: GUI → BLL/DTO, BLL → DAL/DTO, DAL → DTO.
 
 ## Báo cáo nghiệp vụ
 
-Mục **Báo cáo hoạt động** tổng hợp hoạt động khách hàng, khối lượng công việc tài xế, trạng thái đơn hàng, lịch sử đổi trạng thái và phí vận chuyển chưa thu. Các báo cáo nhận khoảng ngày; báo cáo khách hàng, tài xế, lịch sử và phí chưa thu hỗ trợ thêm từ khóa. Người dùng có thể xem/in báo cáo bằng RDLC hoặc xuất kết quả thành CSV mã hóa UTF-8.
+Mục **Báo cáo hoạt động** tổng hợp hoạt động khách hàng, khối lượng công việc tài xế, trạng thái đơn hàng và lịch sử đổi trạng thái. Các báo cáo nhận khoảng ngày; báo cáo khách hàng, tài xế và lịch sử hỗ trợ thêm từ khóa. Người dùng có thể xem/in báo cáo bằng RDLC hoặc xuất kết quả thành CSV mã hóa UTF-8.
 
 Mỗi báo cáo đi qua `IReportService` trong BLL và `IReportRepository` trong DAL. `ReportRepository` dùng ADO.NET với tham số cho bộ lọc ngày và từ khóa; DTO báo cáo chỉ mang dữ liệu từ DAL lên GUI. Khi in, GUI chuyển DTO thành `DataSet` theo schema `LogisticsDesktop.GUI/Reports/LogisticsReportDataSet.xsd`, nạp mẫu `LogisticsOperations.rdlc` vào `LocalReport` và gắn `ReportDataSource`. `ServiceFactory` tập trung khởi tạo các triển khai, còn Form nhận interface qua constructor. Cách này giữ kiến trúc ba lớp và SQL Server/ADO.NET theo yêu cầu đồ án. Lịch sử trạng thái được lưu theo UTC nên bộ lọc và thời điểm hiển thị được đổi theo múi giờ của máy.
 

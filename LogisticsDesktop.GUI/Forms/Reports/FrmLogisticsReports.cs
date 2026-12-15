@@ -156,8 +156,6 @@ public partial class FrmLogisticsReports : Form
                     dtpFrom.Value.Date, dtpThrough.Value.Date),
                 ReportKind.OrderHistory => _reportService.GetOrderStatusHistory(
                     dtpFrom.Value.Date, dtpThrough.Value.Date, txtKeyword.Text),
-                ReportKind.UnpaidShipping => _reportService.GetUnpaidShippingFees(
-                    dtpFrom.Value.Date, dtpThrough.Value.Date, txtKeyword.Text),
                 _ => throw new InvalidOperationException("Loại báo cáo không hợp lệ.")
             };
 
@@ -181,7 +179,6 @@ public partial class FrmLogisticsReports : Form
         DriverWorkload,
         OrderStatus,
         OrderHistory,
-        UnpaidShipping
     }
 
     private sealed record ReportOption(ReportKind Value, string Label);

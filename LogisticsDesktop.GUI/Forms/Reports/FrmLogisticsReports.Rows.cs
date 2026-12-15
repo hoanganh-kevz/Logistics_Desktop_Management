@@ -44,15 +44,6 @@ public partial class FrmLogisticsReports
                     row.ChangedAt.ToString("dd/MM/yyyy HH:mm"),
                     row.Note ?? string.Empty,
                     string.Empty)).ToList(),
-            ReportKind.UnpaidShipping when dataSource is IEnumerable<UnpaidShippingReportRow> rows =>
-                rows.Select(row => new ReportPrintRow(
-                    row.OrderCode,
-                    row.CustomerName,
-                    row.OrderDate.ToString("dd/MM/yyyy HH:mm"),
-                    row.ShippingFee.ToString("N0"),
-                    row.PaymentStatusText,
-                    string.Empty,
-                    string.Empty)).ToList(),
             _ => Array.Empty<ReportPrintRow>()
         };
     }
@@ -75,10 +66,6 @@ public partial class FrmLogisticsReports
         ReportKind.OrderHistory => new[]
         {
             "Mã vận đơn", "Khách hàng", "Trạng thái trước", "Trạng thái mới", "Thời điểm", "Ghi chú", ""
-        },
-        ReportKind.UnpaidShipping => new[]
-        {
-            "Mã vận đơn", "Khách hàng", "Ngày đặt", "Phí cần thu (VNĐ)", "Trạng thái thanh toán", "", ""
         },
         _ => Array.Empty<string>()
     };

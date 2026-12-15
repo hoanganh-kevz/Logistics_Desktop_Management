@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -10,7 +10,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="QRCoder" Version="1.9.0" />
     <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.33" />
   </ItemGroup>
 
@@ -152,26 +151,6 @@
       <DependentUpon>FrmOrderHistory.cs</DependentUpon>
     </EmbeddedResource>
 
-    <Compile Update="Forms\Payments\FrmPayment.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Forms\Payments\FrmPayment.Designer.cs">
-      <DependentUpon>FrmPayment.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Update="Forms\Payments\FrmPayment.resx">
-      <LogicalName>LogisticsDesktop.GUI.Forms.FrmPayment.resources</LogicalName>
-      <DependentUpon>FrmPayment.cs</DependentUpon>
-    </EmbeddedResource>
-    <Compile Update="Forms\Payments\FrmPaymentReport.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="Forms\Payments\FrmPaymentReport.Designer.cs">
-      <DependentUpon>FrmPaymentReport.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Update="Forms\Payments\FrmPaymentReport.resx">
-      <LogicalName>LogisticsDesktop.GUI.Forms.FrmPaymentReport.resources</LogicalName>
-      <DependentUpon>FrmPaymentReport.cs</DependentUpon>
-    </EmbeddedResource>
     <Compile Update="Forms\Reports\FrmPayrollReport.cs">
       <SubType>Form</SubType>
     </Compile>

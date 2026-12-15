@@ -21,8 +21,7 @@ public partial class FrmLogisticsReports
             new ReportOption(ReportKind.CustomerActivity, "Đơn hàng theo khách hàng"),
             new ReportOption(ReportKind.DriverWorkload, "Khối lượng công việc theo tài xế"),
             new ReportOption(ReportKind.OrderStatus, "Đơn hàng theo trạng thái"),
-            new ReportOption(ReportKind.OrderHistory, "Lịch sử thay đổi trạng thái đơn"),
-            new ReportOption(ReportKind.UnpaidShipping, "Đơn hàng còn phí vận chuyển chưa thu")
+            new ReportOption(ReportKind.OrderHistory, "Lịch sử thay đổi trạng thái đơn")
         };
     }
 
@@ -83,35 +82,19 @@ public partial class FrmLogisticsReports
                 lblKeyword.Text = "Đơn/khách:";
                 lblSummary.Text = $"Số lần đổi trạng thái: {dgvReport.Rows.Count:N0}";
                 break;
-            case ReportKind.UnpaidShipping:
-                SetColumn(nameof(UnpaidShippingReportRow.OrderId), "Mã đơn nội bộ", visible: false);
-                SetColumn(nameof(UnpaidShippingReportRow.OrderCode), "Mã vận đơn");
-                SetColumn(nameof(UnpaidShippingReportRow.CustomerName), "Khách hàng");
-                SetColumn(nameof(UnpaidShippingReportRow.OrderDate), "Ngày đặt", "dd/MM/yyyy HH:mm");
-                SetColumn(nameof(UnpaidShippingReportRow.ShippingFee), "Phí cần thu (VNĐ)", "N0");
-                SetColumn(nameof(UnpaidShippingReportRow.PaymentStatus), "Trạng thái thanh toán", visible: false);
-                SetColumn(nameof(UnpaidShippingReportRow.PaymentStatusText), "Trạng thái thanh toán");
-                lblKeyword.Text = "Đơn/khách:";
-                var total = (dgvReport.DataSource as IEnumerable<UnpaidShippingReportRow>)?
-                    .Sum(row => row.ShippingFee) ?? 0m;
-                lblSummary.Text = $"Số đơn còn phí: {dgvReport.Rows.Count:N0}    Tổng phí cần thu: {total:N0} VNĐ";
-                break;
         }
     }
 
     private void UpdateSummary(ReportKind reportKind)
     {
-        if (reportKind != ReportKind.UnpaidShipping)
+        lblSummary.Text = reportKind switch
         {
-            lblSummary.Text = reportKind switch
-            {
-                ReportKind.CustomerActivity => $"Số khách hàng: {dgvReport.Rows.Count:N0}",
-                ReportKind.DriverWorkload => $"Số tài xế: {dgvReport.Rows.Count:N0}",
-                ReportKind.OrderStatus => $"Số nhóm trạng thái: {dgvReport.Rows.Count:N0}",
-                ReportKind.OrderHistory => $"Số lần đổi trạng thái: {dgvReport.Rows.Count:N0}",
-                _ => string.Empty
-            };
-        }
+            ReportKind.CustomerActivity => $"Số khách hàng: {dgvReport.Rows.Count:N0}",
+            ReportKind.DriverWorkload => $"Số tài xế: {dgvReport.Rows.Count:N0}",
+            ReportKind.OrderStatus => $"Số nhóm trạng thái: {dgvReport.Rows.Count:N0}",
+            ReportKind.OrderHistory => $"Số lần đổi trạng thái: {dgvReport.Rows.Count:N0}",
+            _ => string.Empty
+        };
     }
 
     private void SetColumn(string propertyName, string title, string? format = null, bool visible = true)

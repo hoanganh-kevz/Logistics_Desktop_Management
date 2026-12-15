@@ -16,7 +16,6 @@ partial class FrmMain
     private Label lblDescription = null!;
     private Button btnCustomer = null!;
     private Button btnOrder = null!;
-    private Button btnPaymentReport = null!;
     private Button btnPayrollReport = null!;
     private Button btnReports = null!;
     private Button btnAccounts = null!;
@@ -47,7 +46,6 @@ partial class FrmMain
         btnDriver = new Button();
         btnReports = new Button();
         btnPayrollReport = new Button();
-        btnPaymentReport = new Button();
         btnAccounts = new Button();
         btnExit = new Button();
         btnOrder = new Button();
@@ -101,7 +99,6 @@ partial class FrmMain
         // panelSidebar
         //
         panelSidebar.BackColor = Color.FromArgb(239, 243, 248);
-        panelSidebar.Controls.Add(btnPaymentReport);
         panelSidebar.Controls.Add(btnPayrollReport);
         panelSidebar.Controls.Add(btnAccounts);
         panelSidebar.Controls.Add(btnReports);
@@ -183,19 +180,6 @@ partial class FrmMain
         btnDriver.TextAlign = ContentAlignment.MiddleLeft;
         btnDriver.UseVisualStyleBackColor = true;
         btnDriver.Click += btnDriver_Click;
-        //
-        // btnPaymentReport
-        //
-        btnPaymentReport.Dock = DockStyle.Top;
-        btnPaymentReport.Font = new Font("Segoe UI", 10F);
-        btnPaymentReport.Name = "btnPaymentReport";
-        btnPaymentReport.Padding = new Padding(5, 0, 0, 0);
-        btnPaymentReport.Size = new Size(250, 50);
-        btnPaymentReport.TabIndex = 6;
-        btnPaymentReport.Text = "Đối soát MoMo";
-        btnPaymentReport.TextAlign = ContentAlignment.MiddleLeft;
-        btnPaymentReport.UseVisualStyleBackColor = true;
-        btnPaymentReport.Click += btnPaymentReport_Click;
         //
         // btnAccounts
         //

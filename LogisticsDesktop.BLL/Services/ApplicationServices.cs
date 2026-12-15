@@ -5,7 +5,6 @@ namespace LogisticsDesktop.BLL.Services;
 public sealed record ApplicationServices(
     ICustomerService CustomerService,
     IOrderService OrderService,
-    IPaymentService PaymentService,
     IDriverService DriverService,
     IInventoryService InventoryService,
     IFleetService FleetService,

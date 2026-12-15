@@ -29,7 +29,6 @@ partial class FrmOrder
     private Button btnSua = null!;
     private Button btnThem = null!;
     private Button btnXemLichSu = null!;
-    private Button btnThanhToanMomo = null!;
     private Button btnManagePackages = null!;
     private Button btnCalculateFee = null!;
     private Label lblGhiChuTrangThai = null!;
@@ -80,7 +79,6 @@ partial class FrmOrder
         btnTimKiem = new Button();
         btnLamMoi = new Button();
         btnXemLichSu = new Button();
-        btnThanhToanMomo = new Button();
         btnManagePackages = new Button();
         btnCalculateFee = new Button();
         lblServiceType = new Label();
@@ -101,7 +99,6 @@ partial class FrmOrder
         colPhiVanChuyen = new DataGridViewTextBoxColumn();
         colServiceType = new DataGridViewTextBoxColumn();
         colTrangThai = new DataGridViewTextBoxColumn();
-        colTrangThaiThanhToan = new DataGridViewTextBoxColumn();
         colTaiXe = new DataGridViewTextBoxColumn();
         grpThongTin.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)nudPhiVanChuyen).BeginInit();
@@ -154,7 +151,6 @@ partial class FrmOrder
         grpThongTin.Controls.Add(btnXemLichSu);
         grpThongTin.Controls.Add(lblGhiChuTrangThai);
         grpThongTin.Controls.Add(txtGhiChuTrangThai);
-        grpThongTin.Controls.Add(btnThanhToanMomo);
         grpThongTin.Controls.Add(btnManagePackages);
         grpThongTin.Controls.Add(btnCalculateFee);
         grpThongTin.Controls.Add(lblServiceType);
@@ -506,20 +502,6 @@ partial class FrmOrder
         txtGhiChuTrangThai.Size = new System.Drawing.Size(589, 23);
         txtGhiChuTrangThai.TabIndex = 20;
         //
-        // btnThanhToanMomo
-        //
-        btnThanhToanMomo.BackColor = Color.FromArgb(160, 30, 90);
-        btnThanhToanMomo.FlatStyle = FlatStyle.Flat;
-        btnThanhToanMomo.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-        btnThanhToanMomo.ForeColor = Color.White;
-        btnThanhToanMomo.Location = new Point(216, 358);
-        btnThanhToanMomo.Name = "btnThanhToanMomo";
-        btnThanhToanMomo.Size = new Size(180, 32);
-        btnThanhToanMomo.TabIndex = 21;
-        btnThanhToanMomo.Text = "Thanh toán MoMo";
-        btnThanhToanMomo.UseVisualStyleBackColor = false;
-        btnThanhToanMomo.Click += btnThanhToanMomo_Click;
-        //
         // btnManagePackages
         //
         btnManagePackages.Location = new Point(408, 358);
@@ -538,7 +520,7 @@ partial class FrmOrder
         dgvDonHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvDonHang.BackgroundColor = Color.White;
         dgvDonHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colTaiXe, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colServiceType, colPhiVanChuyen, colTrangThai, colTrangThaiThanhToan });
+        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colTaiXe, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colServiceType, colPhiVanChuyen, colTrangThai });
         dgvDonHang.Location = new Point(20, 500);
         dgvDonHang.Margin = new Padding(6);
         dgvDonHang.MultiSelect = false;
@@ -684,14 +666,6 @@ partial class FrmOrder
         colTrangThai.Name = "colTrangThai";
         colTrangThai.ReadOnly = true;
         //
-        // colTrangThaiThanhToan
-        //
-        colTrangThaiThanhToan.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colTrangThaiThanhToan.DataPropertyName = "PaymentStatus";
-        colTrangThaiThanhToan.HeaderText = "Thanh toán";
-        colTrangThaiThanhToan.MinimumWidth = 10;
-        colTrangThaiThanhToan.Name = "colTrangThaiThanhToan";
-        colTrangThaiThanhToan.ReadOnly = true;
         // 
         // FrmOrder
         // 
@@ -728,6 +702,5 @@ partial class FrmOrder
     private DataGridViewTextBoxColumn colPhiVanChuyen = null!;
     private DataGridViewTextBoxColumn colServiceType = null!;
     private DataGridViewTextBoxColumn colTrangThai = null!;
-    private DataGridViewTextBoxColumn colTrangThaiThanhToan = null!;
     private DataGridViewTextBoxColumn colTaiXe = null!;
 }

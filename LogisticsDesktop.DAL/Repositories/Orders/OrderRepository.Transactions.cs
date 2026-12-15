@@ -15,7 +15,6 @@ public sealed partial class OrderRepository
         using var transaction = connection.BeginTransaction();
         LockOrderForDeletion(connection, transaction, orderId);
         EnsureNoRouteHistory(connection, transaction, orderId);
-        EnsureNoActivePayment(connection, transaction, orderId);
         DeleteStatusHistory(connection, transaction, orderId);
         DeleteOrderRow(connection, transaction, orderId);
         transaction.Commit();
@@ -55,16 +54,4 @@ public sealed partial class OrderRepository
 
         return status;
     }
-
-    private static PaymentStatus ParsePaymentStatus(string statusValue)
-    {
-        if (!Enum.TryParse<PaymentStatus>(statusValue, ignoreCase: true, out var status)
-            || !Enum.IsDefined(status))
-        {
-            throw new InvalidOperationException($"Trạng thái thanh toán '{statusValue}' không hợp lệ trong cơ sở dữ liệu.");
-        }
-
-        return status;
-    }
-
 }
