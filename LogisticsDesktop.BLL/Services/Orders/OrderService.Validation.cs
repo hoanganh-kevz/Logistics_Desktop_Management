@@ -6,9 +6,11 @@ namespace LogisticsDesktop.BLL.Services;
 
 public sealed partial class OrderService
 {
+    /// <summary>Trả về lỗi dữ liệu đơn hàng khi chỉnh sửa.</summary>
     public IReadOnlyList<string> Validate(Order? order)
         => Validate(order, requireOrderCode: true);
 
+    /// <summary>Kiểm tra các điều kiện riêng trước khi tạo đơn hàng mới.</summary>
     public IReadOnlyList<string> ValidateForCreate(Order? order)
         => Validate(order, requireOrderCode: false);
 

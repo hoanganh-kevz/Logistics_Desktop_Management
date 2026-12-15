@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class OrderRepository
 {
+    /// <summary>Xóa đơn hàng theo mã khi các ràng buộc cho phép.</summary>
     public void Delete(int orderId)
     {
         using var connection = _connectionFactory.CreateConnection();

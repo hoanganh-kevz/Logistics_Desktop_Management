@@ -5,7 +5,9 @@ namespace LogisticsDesktop.DTO.Interfaces;
 /// </summary>
 public interface ISalaryCalculable
 {
+    /// <summary>Tính lương theo cách triển khai của từng loại nhân sự.</summary>
     decimal CalculateSalary();
 
+    /// <summary>Trả về diễn giải các thành phần của tiền lương.</summary>
     string GetSalaryBreakdown();
 }

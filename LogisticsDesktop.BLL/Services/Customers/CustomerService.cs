@@ -19,8 +19,10 @@ public sealed class CustomerService : ICustomerService
         _customerRepository = customerRepository ?? throw new ArgumentNullException(nameof(customerRepository));
     }
 
+    /// <summary>Lấy toàn bộ khách hàng để tra cứu.</summary>
     public IReadOnlyList<Customer> GetAll() => _customerRepository.GetAll();
 
+    /// <summary>Lấy trang khách hàng theo từ khóa; pageNumber bắt đầu từ 1.</summary>
     public IReadOnlyList<Customer> GetPage(string? keyword, int pageNumber, int pageSize)
     {
         ValidatePaging(pageNumber, pageSize);
@@ -29,16 +31,20 @@ public sealed class CustomerService : ICustomerService
         return _customerRepository.GetPage(normalizedKeyword, offset, pageSize);
     }
 
+    /// <summary>Đếm bản ghi khớp từ khóa để tính số trang.</summary>
     public int GetCount(string? keyword) => _customerRepository.GetCount(NormalizeSearchKeyword(keyword));
 
+    /// <summary>Tìm khách hàng theo từ khóa.</summary>
     public IReadOnlyList<Customer> Search(string keyword) => _customerRepository.Search(NormalizeSearchKeyword(keyword));
 
+    /// <summary>Kiểm tra rồi tạo khách hàng mới; trả về mã được cấp.</summary>
     public int Add(Customer customer)
     {
         EnsureValid(customer);
         return _customerRepository.Add(customer);
     }
 
+    /// <summary>Kiểm tra rồi cập nhật khách hàng.</summary>
     public void Update(Customer customer)
     {
         EnsureValid(customer);
@@ -50,6 +56,7 @@ public sealed class CustomerService : ICustomerService
         _customerRepository.Update(customer);
     }
 
+    /// <summary>Xóa khách hàng theo mã khi các ràng buộc cho phép.</summary>
     public void Delete(int customerId)
     {
         if (customerId <= 0)
@@ -60,6 +67,7 @@ public sealed class CustomerService : ICustomerService
         _customerRepository.Delete(customerId);
     }
 
+    /// <summary>Trả về lỗi dữ liệu khách hàng để Form hiển thị trước khi lưu.</summary>
     public IReadOnlyList<string> Validate(Customer? customer)
     {
         var errors = new List<string>();

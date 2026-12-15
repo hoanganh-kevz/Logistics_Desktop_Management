@@ -17,6 +17,7 @@ public sealed partial class ReportRepository : IReportRepository
             ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Tổng hợp hoạt động đặt đơn theo khách hàng trong khoảng ngày.</summary>
     public IReadOnlyList<CustomerActivityReportRow> GetCustomerActivity(
         DateTime fromDate, DateTime throughDate, string? keyword)
     {
@@ -63,6 +64,7 @@ public sealed partial class ReportRepository : IReportRepository
         return rows.AsReadOnly();
     }
 
+    /// <summary>Tổng hợp khối lượng đơn được giao cho tài xế trong khoảng ngày.</summary>
     public IReadOnlyList<DriverWorkloadReportRow> GetDriverWorkload(
         DateTime fromDate, DateTime throughDate, string? keyword)
     {
@@ -106,6 +108,7 @@ public sealed partial class ReportRepository : IReportRepository
         return rows.AsReadOnly();
     }
 
+    /// <summary>Đếm đơn và tổng hợp phí vận chuyển theo trạng thái.</summary>
     public IReadOnlyList<OrderStatusReportRow> GetOrderStatusSummary(
         DateTime fromDate, DateTime throughDate)
     {

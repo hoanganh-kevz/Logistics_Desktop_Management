@@ -6,6 +6,7 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmFleet
 {
+    /// <summary>Ghi lịch bảo trì mới cho xe.</summary>
     private void btnMaintenanceAdd_Click(object? sender, EventArgs e)
     {
         var maintenance = BuildMaintenance();
@@ -21,6 +22,7 @@ public partial class FrmFleet
         });
     }
 
+    /// <summary>Đánh dấu đợt bảo trì hoàn tất.</summary>
     private void btnMaintenanceComplete_Click(object? sender, EventArgs e)
     {
         if (!_selectedMaintenanceId.HasValue)
@@ -39,8 +41,10 @@ public partial class FrmFleet
         });
     }
 
+    /// <summary>Tải lại danh sách bảo trì.</summary>
     private void btnMaintenanceRefresh_Click(object? sender, EventArgs e) => RunSafely(LoadMaintenance);
 
+    /// <summary>Lọc lịch bảo trì theo xe được chọn.</summary>
     private void cboMaintenanceVehicle_SelectedIndexChanged(object? sender, EventArgs e)
     {
         if (!IsDesignTime && _fleetService is not null) RunSafely(LoadMaintenance);

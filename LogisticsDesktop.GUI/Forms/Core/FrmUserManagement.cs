@@ -26,6 +26,7 @@ public partial class FrmUserManagement : Form
         _requester = requester ?? throw new ArgumentNullException(nameof(requester));
     }
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình tài khoản.</summary>
     private void FrmUserManagement_Load(object? sender, EventArgs e)
     {
         if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime ||
@@ -89,8 +90,10 @@ public partial class FrmUserManagement : Form
         cboDriver.Visible = isDriverRole;
     }
 
+    /// <summary>Cập nhật các trường nhập theo vai trò tài khoản.</summary>
     private void cboRole_SelectedIndexChanged(object? sender, EventArgs e) => UpdateDriverSelector();
 
+    /// <summary>Tạo tài khoản từ thông tin đã nhập.</summary>
     private void btnCreate_Click(object? sender, EventArgs e)
     {
         try

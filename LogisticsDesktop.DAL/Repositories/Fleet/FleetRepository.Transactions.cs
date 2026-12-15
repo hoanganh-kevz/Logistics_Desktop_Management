@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class FleetRepository
 {
+    /// <summary>Lấy lịch bảo trì, có thể lọc theo xe.</summary>
     public IReadOnlyList<VehicleMaintenance> GetMaintenance(int? vehicleId = null)
     {
         const string sql = """
@@ -51,6 +52,7 @@ public sealed partial class FleetRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Ghi đợt bảo trì mới và trả về mã được cấp.</summary>
     public int AddMaintenance(VehicleMaintenance maintenance)
     {
         using var connection = _connectionFactory.CreateConnection();

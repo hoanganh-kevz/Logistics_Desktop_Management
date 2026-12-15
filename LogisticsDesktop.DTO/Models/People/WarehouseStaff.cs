@@ -14,6 +14,7 @@ public sealed class WarehouseStaff : Staff
 
     public decimal HeavyDutyAllowance { get; set; }
 
+    /// <summary>Cộng lương cơ bản, phụ cấp ca và phụ cấp công việc nặng.</summary>
     public override decimal CalculateSalary() => BaseSalary + ShiftAllowance + HeavyDutyAllowance;
 
     public override string GetSalaryBreakdown() =>

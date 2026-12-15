@@ -7,6 +7,7 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmDispatch
 {
+    /// <summary>Hủy tuyến đang chọn và nạp lại danh sách.</summary>
     private void btnCancelRoute_Click(object? sender, EventArgs e)
     {
         if (SelectedRoute is not { } route) return;
@@ -23,6 +24,7 @@ public partial class FrmDispatch
         });
     }
 
+    /// <summary>Đánh dấu điểm giao đã bắt đầu xử lý.</summary>
     private void btnBeginStop_Click(object? sender, EventArgs e)
     {
         if (SelectedStop is not { } stop) return;
@@ -33,8 +35,10 @@ public partial class FrmDispatch
         });
     }
 
+    /// <summary>Ghi nhận giao hàng thành công.</summary>
     private void btnDeliverStop_Click(object? sender, EventArgs e) => CompleteSelectedStop(DeliveryStopStatus.Delivered);
 
+    /// <summary>Ghi nhận giao hàng thất bại cùng ghi chú.</summary>
     private void btnFailStop_Click(object? sender, EventArgs e) => CompleteSelectedStop(DeliveryStopStatus.Failed);
 
     private void CompleteSelectedStop(DeliveryStopStatus status)
@@ -83,6 +87,7 @@ public partial class FrmDispatch
         UpdateRouteLoadSummary();
     }
 
+    /// <summary>Cập nhật thông tin tuyến khi chọn phân công xe khác.</summary>
     private void cboAssignments_SelectedIndexChanged(object? sender, EventArgs e) => UpdateRouteLoadSummary();
 
     private void LoadRoutes(int? preferredRouteId = null)

@@ -16,6 +16,7 @@ public sealed class DriverPayrollRepository : IDriverPayrollRepository
             ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy thông tin tài xế và số đơn giao thành công trong khoảng UTC.</summary>
     public IReadOnlyList<Driver> GetDriversForPayroll(DateTime fromUtc, DateTime untilUtcExclusive)
     {
         const string sql = """

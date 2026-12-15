@@ -15,6 +15,7 @@ public sealed class DriverPayrollService : IDriverPayrollService
             ?? throw new ArgumentNullException(nameof(payrollRepository));
     }
 
+    /// <summary>Tính bảng lương tài xế của tháng được chọn.</summary>
     public IReadOnlyList<DriverPayrollRow> GetPayroll(DateTime month)
     {
         if (month == DateTime.MinValue ||

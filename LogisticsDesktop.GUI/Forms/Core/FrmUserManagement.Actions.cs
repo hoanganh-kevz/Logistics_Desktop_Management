@@ -6,6 +6,7 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmUserManagement
 {
+    /// <summary>Đổi trạng thái hoạt động của tài khoản được chọn.</summary>
     private void btnToggleActive_Click(object? sender, EventArgs e)
     {
         if (GetSelectedRow() is not AccountGridRow row)
@@ -31,6 +32,7 @@ public partial class FrmUserManagement
         }
     }
 
+    /// <summary>Đặt lại mật khẩu tạm cho tài khoản được chọn.</summary>
     private void btnResetPassword_Click(object? sender, EventArgs e)
     {
         if (GetSelectedRow() is not AccountGridRow row)
@@ -61,6 +63,7 @@ public partial class FrmUserManagement
         }
     }
 
+    /// <summary>Tải lại danh sách tài xế và tài khoản.</summary>
     private void btnRefresh_Click(object? sender, EventArgs e)
     {
         try

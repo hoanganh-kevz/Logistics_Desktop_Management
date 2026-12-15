@@ -22,6 +22,7 @@ public partial class FrmLogin : Form
 
     public UserAccount? AuthenticatedUser { get; private set; }
 
+    /// <summary>Kiểm tra hệ thống và chọn chế độ đăng nhập hoặc tạo quản trị viên đầu tiên.</summary>
     private void FrmLogin_Load(object? sender, EventArgs e)
     {
         if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime || _userAccountService is null)
@@ -70,6 +71,7 @@ public partial class FrmLogin : Form
         }
     }
 
+    /// <summary>Đăng nhập hoặc tạo quản trị viên đầu tiên theo chế độ hiện tại.</summary>
     private void btnPrimary_Click(object? sender, EventArgs e)
     {
         lblMessage.Text = string.Empty;

@@ -15,9 +15,11 @@ public sealed class InventoryService : IInventoryService
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
+    /// <summary>Lấy danh sách kho; activeOnly chỉ lấy kho đang hoạt động.</summary>
     public IReadOnlyList<Warehouse> GetWarehouses(bool activeOnly = false) =>
         _repository.GetWarehouses(activeOnly);
 
+    /// <summary>Tạo kho và trả về mã được cấp.</summary>
     public int AddWarehouse(Warehouse warehouse)
     {
         EnsureValid(ValidateWarehouse(warehouse));
@@ -27,6 +29,7 @@ public sealed class InventoryService : IInventoryService
         return _repository.AddWarehouse(warehouse);
     }
 
+    /// <summary>Cập nhật thông tin kho.</summary>
     public void UpdateWarehouse(Warehouse warehouse)
     {
         EnsureValid(ValidateWarehouse(warehouse));
@@ -39,6 +42,7 @@ public sealed class InventoryService : IInventoryService
         _repository.UpdateWarehouse(warehouse);
     }
 
+    /// <summary>Kiểm tra thông tin kho trước khi lưu.</summary>
     public IReadOnlyList<string> ValidateWarehouse(Warehouse? warehouse)
     {
         var errors = new List<string>();
@@ -55,9 +59,11 @@ public sealed class InventoryService : IInventoryService
         return errors.AsReadOnly();
     }
 
+    /// <summary>Lấy mặt hàng theo từ khóa và trạng thái hoạt động.</summary>
     public IReadOnlyList<InventoryItem> GetItems(string? keyword = null, bool activeOnly = false) =>
         _repository.GetItems(keyword, activeOnly);
 
+    /// <summary>Tạo mặt hàng và trả về mã được cấp.</summary>
     public int AddItem(InventoryItem item)
     {
         EnsureValid(ValidateItem(item));
@@ -65,6 +71,7 @@ public sealed class InventoryService : IInventoryService
         return _repository.AddItem(item);
     }
 
+    /// <summary>Cập nhật thông tin mặt hàng.</summary>
     public void UpdateItem(InventoryItem item)
     {
         EnsureValid(ValidateItem(item));
@@ -75,6 +82,7 @@ public sealed class InventoryService : IInventoryService
         _repository.UpdateItem(item);
     }
 
+    /// <summary>Kiểm tra thông tin mặt hàng trước khi lưu.</summary>
     public IReadOnlyList<string> ValidateItem(InventoryItem? item)
     {
         var errors = new List<string>();
@@ -97,6 +105,7 @@ public sealed class InventoryService : IInventoryService
         return errors.AsReadOnly();
     }
 
+    /// <summary>Lấy số dư tồn kho của một kho theo từ khóa mặt hàng.</summary>
     public IReadOnlyList<InventoryBalance> GetBalances(int warehouseId, string? keyword = null)
     {
         if (warehouseId <= 0)
@@ -104,6 +113,7 @@ public sealed class InventoryService : IInventoryService
         return _repository.GetBalances(warehouseId, keyword);
     }
 
+    /// <summary>Lấy lịch sử nhập xuất, có thể lọc theo kho và mặt hàng.</summary>
     public IReadOnlyList<InventoryMovement> GetMovements(int? warehouseId = null, int? itemId = null)
     {
         if (warehouseId is <= 0 || itemId is <= 0)
@@ -111,6 +121,7 @@ public sealed class InventoryService : IInventoryService
         return _repository.GetMovements(warehouseId, itemId);
     }
 
+    /// <summary>Ghi phiếu nhập xuất và cập nhật số dư tồn kho.</summary>
     public int RecordMovement(InventoryMovement movement)
     {
         EnsureValid(ValidateMovement(movement));
@@ -120,6 +131,7 @@ public sealed class InventoryService : IInventoryService
         return _repository.RecordMovement(movement);
     }
 
+    /// <summary>Kiểm tra phiếu nhập xuất và số lượng trước khi ghi.</summary>
     public IReadOnlyList<string> ValidateMovement(InventoryMovement? movement)
     {
         var errors = new List<string>();

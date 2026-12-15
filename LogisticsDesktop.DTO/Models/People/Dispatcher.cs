@@ -12,6 +12,7 @@ public sealed class Dispatcher : Staff
 
     public decimal KpiBonus { get; set; }
 
+    /// <summary>Cộng lương cơ bản, phụ cấp khu vực và thưởng KPI.</summary>
     public override decimal CalculateSalary() => BaseSalary + RegionAllowance + KpiBonus;
 
     public override string GetSalaryBreakdown() =>

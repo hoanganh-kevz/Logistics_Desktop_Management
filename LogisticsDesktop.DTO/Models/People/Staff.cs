@@ -31,6 +31,7 @@ public abstract class Staff : Person, ISalaryCalculable
         set => WorkStatus = value ? WorkStatus.Active : WorkStatus.Resigned;
     }
 
+    /// <summary>Tính số năm làm việc tròn tại ngày tham chiếu.</summary>
     public int YearsOfService(DateTime? referenceDate = null)
     {
         var date = (referenceDate ?? DateTime.Today).Date;
@@ -43,14 +44,19 @@ public abstract class Staff : Person, ISalaryCalculable
         return Math.Max(years, 0);
     }
 
+    /// <summary>Chuyển nhân viên sang trạng thái nghỉ phép.</summary>
     public void TakeLeave() => WorkStatus = WorkStatus.OnLeave;
 
+    /// <summary>Đánh dấu nhân viên đã quay lại làm việc.</summary>
     public void ReturnToWork() => WorkStatus = WorkStatus.Active;
 
+    /// <summary>Đánh dấu nhân viên đã nghỉ việc.</summary>
     public void Resign() => WorkStatus = WorkStatus.Resigned;
 
+    /// <summary>Yêu cầu từng vai trò tự tính lương theo phụ cấp và thưởng của mình.</summary>
     public abstract decimal CalculateSalary();
 
+    /// <summary>Tạo diễn giải lương cơ bản; lớp con có thể bổ sung phụ cấp và thưởng.</summary>
     public virtual string GetSalaryBreakdown() =>
         $"{FullName}: lương cơ bản {BaseSalary:N0} VNĐ; tổng {CalculateSalary():N0} VNĐ.";
 }

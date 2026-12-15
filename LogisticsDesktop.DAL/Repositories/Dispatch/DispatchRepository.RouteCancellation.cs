@@ -6,6 +6,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class DispatchRepository
 {
+    /// <summary>Hủy tuyến khi các ràng buộc nghiệp vụ cho phép.</summary>
     public void CancelRoute(int routeId, string cancelledBy, string note)
     {
         using var connection = _connectionFactory.CreateConnection();

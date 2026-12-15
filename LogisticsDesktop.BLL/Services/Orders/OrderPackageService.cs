@@ -16,18 +16,21 @@ public sealed class OrderPackageService : IOrderPackageService
         _orderRepository = orderRepository ?? throw new ArgumentNullException(nameof(orderRepository));
     }
 
+    /// <summary>Lấy các kiện thuộc một đơn hàng.</summary>
     public IReadOnlyList<Package> GetPackages(int orderId)
     {
         EnsureOrderId(orderId);
         return _packageRepository.GetPackages(orderId);
     }
 
+    /// <summary>Lấy các dòng hàng hóa thuộc một đơn hàng.</summary>
     public IReadOnlyList<OrderDetail> GetDetails(int orderId)
     {
         EnsureOrderId(orderId);
         return _packageRepository.GetDetails(orderId);
     }
 
+    /// <summary>Thêm kiện vào đơn và trả về mã kiện.</summary>
     public int AddPackage(Package package)
     {
         ValidatePackage(package);
@@ -35,6 +38,7 @@ public sealed class OrderPackageService : IOrderPackageService
         return _packageRepository.AddPackage(package);
     }
 
+    /// <summary>Cập nhật thông tin kiện.</summary>
     public void UpdatePackage(Package package)
     {
         ValidatePackage(package);
@@ -47,6 +51,7 @@ public sealed class OrderPackageService : IOrderPackageService
         _packageRepository.UpdatePackage(package);
     }
 
+    /// <summary>Xóa kiện khỏi đơn nếu các ràng buộc cho phép.</summary>
     public void DeletePackage(int orderId, int packageId)
     {
         EnsureOrderEditable(orderId);
@@ -58,6 +63,7 @@ public sealed class OrderPackageService : IOrderPackageService
         _packageRepository.DeletePackage(orderId, packageId);
     }
 
+    /// <summary>Thêm dòng hàng hóa vào đơn và trả về mã mới.</summary>
     public int AddDetail(OrderDetail detail)
     {
         ValidateDetail(detail);
@@ -65,6 +71,7 @@ public sealed class OrderPackageService : IOrderPackageService
         return _packageRepository.AddDetail(detail);
     }
 
+    /// <summary>Cập nhật dòng hàng hóa của đơn.</summary>
     public void UpdateDetail(OrderDetail detail)
     {
         ValidateDetail(detail);
@@ -77,6 +84,7 @@ public sealed class OrderPackageService : IOrderPackageService
         _packageRepository.UpdateDetail(detail);
     }
 
+    /// <summary>Xóa dòng hàng hóa khỏi đơn.</summary>
     public void DeleteDetail(int orderId, int detailId)
     {
         EnsureOrderEditable(orderId);

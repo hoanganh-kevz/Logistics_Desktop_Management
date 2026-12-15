@@ -6,6 +6,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class FleetRepository
 {
+    /// <summary>Đánh dấu đợt bảo trì đã hoàn tất.</summary>
     public void CompleteMaintenance(int maintenanceId)
     {
         using var connection = _connectionFactory.CreateConnection();

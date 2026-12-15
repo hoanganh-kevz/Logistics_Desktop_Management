@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class InventoryRepository
 {
+    /// <summary>Lấy số dư tồn kho của một kho theo từ khóa mặt hàng.</summary>
     public IReadOnlyList<InventoryBalance> GetBalances(int warehouseId, string? keyword = null)
     {
         const string sql = """
@@ -51,6 +52,7 @@ public sealed partial class InventoryRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Lấy lịch sử nhập xuất, có thể lọc theo kho và mặt hàng.</summary>
     public IReadOnlyList<InventoryMovement> GetMovements(int? warehouseId = null, int? itemId = null)
     {
         const string sql = """

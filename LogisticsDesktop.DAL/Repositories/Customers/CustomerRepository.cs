@@ -15,6 +15,7 @@ public sealed partial class CustomerRepository : ICustomerRepository
         _connectionFactory = connectionFactory ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy toàn bộ khách hàng để tra cứu.</summary>
     public IReadOnlyList<Customer> GetAll()
     {
         const string sql = "SELECT CustomerID, CustomerName, Phone, Email, Address FROM dbo.Customers ORDER BY CustomerName;";
@@ -33,6 +34,7 @@ public sealed partial class CustomerRepository : ICustomerRepository
         return customers.AsReadOnly();
     }
 
+    /// <summary>Truy vấn trang khách hàng theo từ khóa; offset là số dòng bỏ qua.</summary>
     public IReadOnlyList<Customer> GetPage(string? keyword, int offset, int pageSize)
     {
         ValidatePaging(offset, pageSize);
@@ -63,6 +65,7 @@ public sealed partial class CustomerRepository : ICustomerRepository
         return customers.AsReadOnly();
     }
 
+    /// <summary>Đếm bản ghi khớp từ khóa để tính số trang.</summary>
     public int GetCount(string? keyword)
     {
         const string sql = """
@@ -80,6 +83,7 @@ public sealed partial class CustomerRepository : ICustomerRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Tìm khách hàng theo từ khóa.</summary>
     public IReadOnlyList<Customer> Search(string keyword)
     {
         if (string.IsNullOrWhiteSpace(keyword))

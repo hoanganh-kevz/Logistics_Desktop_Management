@@ -28,6 +28,7 @@ public partial class FrmDriver : Form
     private IDriverService Service =>
         _driverService ?? throw new InvalidOperationException("FrmDriver chưa được cung cấp IDriverService.");
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình tài xế.</summary>
     private void FrmDriver_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime)
@@ -48,6 +49,7 @@ public partial class FrmDriver : Form
         });
     }
 
+    /// <summary>Đọc Form, gọi service thêm tài xế và tải lại danh sách.</summary>
     private void btnAdd_Click(object? sender, EventArgs e)
     {
         var driver = BuildDriver();
@@ -66,6 +68,7 @@ public partial class FrmDriver : Form
         });
     }
 
+    /// <summary>Cập nhật tài xế đang chọn sau khi kiểm tra đầu vào.</summary>
     private void btnEdit_Click(object? sender, EventArgs e)
     {
         if (!int.TryParse(txtDriverId.Text, out var driverId) || driverId <= 0)
@@ -91,6 +94,7 @@ public partial class FrmDriver : Form
         });
     }
 
+    /// <summary>Xóa tài xế đang chọn sau khi xác nhận.</summary>
     private void btnDelete_Click(object? sender, EventArgs e)
     {
         if (!int.TryParse(txtDriverId.Text, out var driverId) || driverId <= 0)
@@ -117,6 +121,7 @@ public partial class FrmDriver : Form
         });
     }
 
+    /// <summary>Tìm tài xế theo từ khóa đang nhập.</summary>
     private void btnSearch_Click(object? sender, EventArgs e)
     {
         RunSafely(() => BindDrivers(Service.Search(txtSearch.Text.Trim())));
@@ -133,6 +138,7 @@ public partial class FrmDriver : Form
         btnSearch.PerformClick();
     }
 
+    /// <summary>Xóa bộ lọc và tải lại danh sách tài xế.</summary>
     private void btnRefresh_Click(object? sender, EventArgs e)
     {
         RunSafely(() =>

@@ -15,6 +15,7 @@ public sealed partial class DispatchRepository : IDispatchRepository
         _connectionFactory = connectionFactory ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy những đơn đủ điều kiện đưa vào tuyến giao.</summary>
     public IReadOnlyList<DispatchOrderCandidate> GetDispatchableOrders(string? keyword = null)
     {
         const string sql = """
@@ -69,6 +70,7 @@ public sealed partial class DispatchRepository : IDispatchRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Lấy danh sách tuyến; bộ lọc tài xế hoặc quyền người dùng được áp dụng nếu có.</summary>
     public IReadOnlyList<DeliveryRoute> GetRoutes(int? driverId = null)
     {
         const string sql = """

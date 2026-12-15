@@ -25,6 +25,7 @@ public partial class FrmChangePassword : Form
         ControlBox = !forced;
     }
 
+    /// <summary>Kiểm tra và gửi yêu cầu đổi mật khẩu.</summary>
     private void btnSave_Click(object? sender, EventArgs e)
     {
         if (_userAccountService is null || _user is null)
@@ -53,6 +54,7 @@ public partial class FrmChangePassword : Form
         }
     }
 
+    /// <summary>Đóng màn hình đổi mật khẩu.</summary>
     private void btnCancel_Click(object? sender, EventArgs e)
     {
         DialogResult = DialogResult.Cancel;

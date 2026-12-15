@@ -19,6 +19,7 @@ public abstract class Person
 
     public Gender Gender { get; set; } = Gender.Unspecified;
 
+    /// <summary>Tính tuổi tại ngày tham chiếu; trả về null khi chưa có ngày sinh.</summary>
     public int? GetAge(DateTime? referenceDate = null)
     {
         if (BirthDate is not DateTime birthDate)
@@ -36,6 +37,7 @@ public abstract class Person
         return age;
     }
 
+    /// <summary>Chuẩn hóa và cập nhật số điện thoại, email, địa chỉ.</summary>
     public void UpdateContact(string phoneNumber, string? email, string address)
     {
         PhoneNumber = phoneNumber?.Trim() ?? string.Empty;

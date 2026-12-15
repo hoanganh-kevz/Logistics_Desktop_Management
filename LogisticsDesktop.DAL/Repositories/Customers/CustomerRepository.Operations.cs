@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class CustomerRepository
 {
+    /// <summary>Lưu khách hàng mới; trả về mã được cấp.</summary>
     public int Add(Customer customer)
     {
         const string sql = """
@@ -24,6 +25,7 @@ public sealed partial class CustomerRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Cập nhật khách hàng.</summary>
     public void Update(Customer customer)
     {
         const string sql = """
@@ -44,6 +46,7 @@ public sealed partial class CustomerRepository
         }
     }
 
+    /// <summary>Xóa khách hàng theo mã khi các ràng buộc cho phép.</summary>
     public void Delete(int customerId)
     {
         const string sql = "DELETE FROM dbo.Customers WHERE CustomerID = @CustomerID;";

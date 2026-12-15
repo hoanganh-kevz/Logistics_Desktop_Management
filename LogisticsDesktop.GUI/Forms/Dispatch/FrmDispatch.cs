@@ -46,6 +46,7 @@ public partial class FrmDispatch : Form
     private bool CanTrack => _currentUser is not null &&
                              AuthorizationService.CanAccess(_currentUser, AppPermission.UpdateRouteProgress);
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình điều phối.</summary>
     private void FrmDispatch_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime || _dispatchService is null || _fleetService is null || _currentUser is null) return;
@@ -59,6 +60,7 @@ public partial class FrmDispatch : Form
         RunSafely(LoadData);
     }
 
+    /// <summary>Tìm các đơn đủ điều kiện đưa vào tuyến.</summary>
     private void btnSearchOrders_Click(object? sender, EventArgs e) => RunSafely(LoadCandidates);
 
     private void txtOrderSearch_KeyDown(object? sender, KeyEventArgs e)
@@ -68,6 +70,7 @@ public partial class FrmDispatch : Form
         btnSearchOrders.PerformClick();
     }
 
+    /// <summary>Thêm đơn được chọn vào tuyến đang soạn.</summary>
     private void btnAddStop_Click(object? sender, EventArgs e)
     {
         if (dgvCandidates.CurrentRow?.DataBoundItem is not DispatchOrderCandidate candidate) return;
@@ -81,6 +84,7 @@ public partial class FrmDispatch : Form
         BindPlannedOrders();
     }
 
+    /// <summary>Bỏ đơn được chọn khỏi tuyến đang soạn.</summary>
     private void btnRemoveStop_Click(object? sender, EventArgs e)
     {
         if (dgvPlannedStops.CurrentRow?.DataBoundItem is not PlannedOrderRow row) return;
@@ -88,10 +92,13 @@ public partial class FrmDispatch : Form
         BindPlannedOrders();
     }
 
+    /// <summary>Đưa điểm giao lên trước một vị trí.</summary>
     private void btnMoveStopUp_Click(object? sender, EventArgs e) => MovePlannedStop(-1);
 
+    /// <summary>Đưa điểm giao xuống sau một vị trí.</summary>
     private void btnMoveStopDown_Click(object? sender, EventArgs e) => MovePlannedStop(1);
 
+    /// <summary>Kiểm tra dữ liệu và tạo tuyến giao.</summary>
     private void btnCreateRoute_Click(object? sender, EventArgs e)
     {
         var assignmentId = SelectedId(cboAssignments);
@@ -113,6 +120,7 @@ public partial class FrmDispatch : Form
         });
     }
 
+    /// <summary>Tải lại danh sách tuyến và điểm giao.</summary>
     private void btnRefreshRoutes_Click(object? sender, EventArgs e) => RunSafely(() => LoadRoutes());
 
     private void dgvRoutes_CellClick(object? sender, DataGridViewCellEventArgs e)
@@ -129,6 +137,7 @@ public partial class FrmDispatch : Form
 
     private void dgvStops_CellClick(object? sender, DataGridViewCellEventArgs e) => UpdateTrackingButtons();
 
+    /// <summary>Bắt đầu tuyến đang chọn.</summary>
     private void btnStartRoute_Click(object? sender, EventArgs e)
     {
         if (SelectedRoute is not { } route) return;

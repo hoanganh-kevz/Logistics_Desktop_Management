@@ -15,8 +15,10 @@ public sealed class FleetService : IFleetService
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
+    /// <summary>Lấy danh sách xe, có thể lọc theo từ khóa.</summary>
     public IReadOnlyList<Vehicle> GetVehicles(string? keyword = null) => _repository.GetVehicles(keyword);
 
+    /// <summary>Tạo xe mới và trả về mã được cấp.</summary>
     public int AddVehicle(Vehicle vehicle)
     {
         EnsureValid(ValidateVehicle(vehicle));
@@ -24,6 +26,7 @@ public sealed class FleetService : IFleetService
         return _repository.AddVehicle(vehicle);
     }
 
+    /// <summary>Cập nhật thông tin phương tiện.</summary>
     public void UpdateVehicle(Vehicle vehicle)
     {
         EnsureValid(ValidateVehicle(vehicle));
@@ -34,6 +37,7 @@ public sealed class FleetService : IFleetService
         _repository.UpdateVehicle(vehicle);
     }
 
+    /// <summary>Kiểm tra dữ liệu phương tiện trước khi lưu.</summary>
     public IReadOnlyList<string> ValidateVehicle(Vehicle? vehicle)
     {
         var errors = new List<string>();
@@ -68,9 +72,11 @@ public sealed class FleetService : IFleetService
         return errors.AsReadOnly();
     }
 
+    /// <summary>Lấy phân công xe và tài xế; activeOnly chỉ lấy phân công còn hiệu lực.</summary>
     public IReadOnlyList<VehicleAssignment> GetAssignments(bool activeOnly = false) =>
         _repository.GetAssignments(activeOnly);
 
+    /// <summary>Kiểm tra xe và tài xế có thể được phân công.</summary>
     public IReadOnlyList<string> ValidateAssignment(int vehicleId, int driverId, string? assignedBy, string? note)
     {
         var errors = new List<string>();
@@ -82,12 +88,14 @@ public sealed class FleetService : IFleetService
         return errors.AsReadOnly();
     }
 
+    /// <summary>Phân công tài xế cho xe và trả về mã phân công.</summary>
     public int AssignDriver(int vehicleId, int driverId, string assignedBy, string? note)
     {
         EnsureValid(ValidateAssignment(vehicleId, driverId, assignedBy, note));
         return _repository.AssignDriver(vehicleId, driverId, assignedBy.Trim(), note?.Trim() ?? string.Empty);
     }
 
+    /// <summary>Thu hồi phân công khi không còn tuyến đang sử dụng.</summary>
     public void ReleaseAssignment(int assignmentId, string releasedBy, string? note)
     {
         if (assignmentId <= 0)
@@ -100,6 +108,7 @@ public sealed class FleetService : IFleetService
         _repository.ReleaseAssignment(assignmentId, releasedBy.Trim(), note?.Trim() ?? string.Empty);
     }
 
+    /// <summary>Lấy lịch bảo trì, có thể lọc theo xe.</summary>
     public IReadOnlyList<VehicleMaintenance> GetMaintenance(int? vehicleId = null)
     {
         if (vehicleId is <= 0)
@@ -107,6 +116,7 @@ public sealed class FleetService : IFleetService
         return _repository.GetMaintenance(vehicleId);
     }
 
+    /// <summary>Ghi đợt bảo trì mới và trả về mã được cấp.</summary>
     public int AddMaintenance(VehicleMaintenance maintenance)
     {
         EnsureValid(ValidateMaintenance(maintenance));
@@ -116,6 +126,7 @@ public sealed class FleetService : IFleetService
         return _repository.AddMaintenance(maintenance);
     }
 
+    /// <summary>Kiểm tra thông tin đợt bảo trì trước khi lưu.</summary>
     public IReadOnlyList<string> ValidateMaintenance(VehicleMaintenance? maintenance)
     {
         var errors = new List<string>();
@@ -144,6 +155,7 @@ public sealed class FleetService : IFleetService
         return errors.AsReadOnly();
     }
 
+    /// <summary>Đánh dấu đợt bảo trì đã hoàn tất.</summary>
     public void CompleteMaintenance(int maintenanceId)
     {
         if (maintenanceId <= 0)

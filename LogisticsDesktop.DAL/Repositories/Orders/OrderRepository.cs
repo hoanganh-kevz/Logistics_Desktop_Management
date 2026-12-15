@@ -25,6 +25,7 @@ public sealed partial class OrderRepository : IOrderRepository
         _connectionFactory = connectionFactory ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy toàn bộ đơn hàng để tra cứu.</summary>
     public IReadOnlyList<Order> GetAll()
     {
         var orders = new List<Order>();
@@ -41,6 +42,7 @@ public sealed partial class OrderRepository : IOrderRepository
         return orders.AsReadOnly();
     }
 
+    /// <summary>Truy vấn trang đơn hàng theo từ khóa; offset là số dòng bỏ qua.</summary>
     public IReadOnlyList<Order> GetPage(string? keyword, int offset, int pageSize)
     {
         ValidatePaging(offset, pageSize);
@@ -76,6 +78,7 @@ public sealed partial class OrderRepository : IOrderRepository
         return orders.AsReadOnly();
     }
 
+    /// <summary>Đếm bản ghi khớp từ khóa để tính số trang.</summary>
     public int GetCount(string? keyword)
     {
         const string sql = """
@@ -97,6 +100,7 @@ public sealed partial class OrderRepository : IOrderRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Lấy một đơn theo mã; trả về null nếu không tìm thấy.</summary>
     public Order? GetById(int orderId)
     {
         using var connection = _connectionFactory.CreateConnection();
@@ -107,6 +111,7 @@ public sealed partial class OrderRepository : IOrderRepository
         return reader.Read() ? MapOrder(reader) : null;
     }
 
+    /// <summary>Tìm đơn hàng theo từ khóa.</summary>
     public IReadOnlyList<Order> Search(string keyword)
     {
         if (string.IsNullOrWhiteSpace(keyword))

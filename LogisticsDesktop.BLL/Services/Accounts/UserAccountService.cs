@@ -23,8 +23,10 @@ public sealed partial class UserAccountService : IUserAccountService
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
+    /// <summary>Kiểm tra hệ thống chưa có tài khoản để mở bước thiết lập đầu tiên.</summary>
     public bool RequiresInitialAdministrator() => _repository.Count() == 0;
 
+    /// <summary>Tạo tài khoản quản trị viên đầu tiên khi bảng tài khoản còn trống.</summary>
     public UserAccount CreateInitialAdministrator(string username, string displayName, string password)
     {
         ValidateIdentity(username, displayName);
@@ -49,6 +51,7 @@ public sealed partial class UserAccountService : IUserAccountService
         }
     }
 
+    /// <summary>Xác thực tài khoản và cập nhật trạng thái đăng nhập.</summary>
     public AuthenticationResult Authenticate(string username, string password)
     {
         var normalizedUsername = username?.Trim() ?? string.Empty;
@@ -87,12 +90,14 @@ public sealed partial class UserAccountService : IUserAccountService
         return new AuthenticationResult(AuthenticationStatus.Succeeded, record.Account);
     }
 
+    /// <summary>Lấy danh sách tài khoản cho người có quyền quản trị.</summary>
     public IReadOnlyList<UserAccount> GetAccounts(UserAccount requester)
     {
         EnsureAdministrator(requester);
         return _repository.GetAll();
     }
 
+    /// <summary>Tạo tài khoản với vai trò và mật khẩu tạm.</summary>
     public UserAccount CreateAccount(
         UserAccount requester,
         string username,
@@ -108,6 +113,7 @@ public sealed partial class UserAccountService : IUserAccountService
         return CreateAccountRecord(username, displayName, temporaryPassword, role, driverId, mustChangePassword: true);
     }
 
+    /// <summary>Kích hoạt hoặc vô hiệu hóa tài khoản.</summary>
     public void SetAccountActive(UserAccount requester, int targetUserId, bool isActive)
     {
         EnsureAdministrator(requester);
@@ -134,6 +140,7 @@ public sealed partial class UserAccountService : IUserAccountService
         _repository.SetActive(targetUserId, isActive);
     }
 
+    /// <summary>Đặt lại mật khẩu tạm cho tài khoản.</summary>
     public void ResetPassword(UserAccount requester, int targetUserId, string temporaryPassword)
     {
         EnsureAdministrator(requester);

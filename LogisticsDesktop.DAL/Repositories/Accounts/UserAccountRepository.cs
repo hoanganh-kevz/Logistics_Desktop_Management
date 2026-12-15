@@ -16,6 +16,7 @@ public sealed partial class UserAccountRepository : IUserAccountRepository
         _connectionFactory = connectionFactory ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Đếm số tài khoản hiện có.</summary>
     public int Count()
     {
         using var connection = _connectionFactory.CreateConnection();
@@ -24,6 +25,7 @@ public sealed partial class UserAccountRepository : IUserAccountRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Lấy thông tin xác thực theo tên đăng nhập.</summary>
     public UserCredentialRecord? GetCredentialByUsername(string username)
     {
         const string sql = """
@@ -43,6 +45,7 @@ public sealed partial class UserAccountRepository : IUserAccountRepository
         return reader.Read() ? MapCredential(reader) : null;
     }
 
+    /// <summary>Lấy thông tin xác thực theo mã tài khoản.</summary>
     public UserCredentialRecord? GetCredentialById(int userId)
     {
         const string sql = """
@@ -62,6 +65,7 @@ public sealed partial class UserAccountRepository : IUserAccountRepository
         return reader.Read() ? MapCredential(reader) : null;
     }
 
+    /// <summary>Lấy toàn bộ tài khoản để tra cứu.</summary>
     public IReadOnlyList<UserAccount> GetAll()
     {
         const string sql = """
@@ -85,6 +89,7 @@ public sealed partial class UserAccountRepository : IUserAccountRepository
         return accounts.AsReadOnly();
     }
 
+    /// <summary>Lưu tài khoản mới; trả về mã được cấp.</summary>
     public UserAccount Add(UserAccount account, byte[] passwordHash, byte[] passwordSalt, int passwordIterations)
     {
         using var connection = _connectionFactory.CreateConnection();
@@ -92,6 +97,7 @@ public sealed partial class UserAccountRepository : IUserAccountRepository
         return InsertAccount(connection, null, account, passwordHash, passwordSalt, passwordIterations);
     }
 
+    /// <summary>Lưu quản trị viên đầu tiên khi chưa có tài khoản.</summary>
     public UserAccount AddInitialAdministrator(UserAccount account, byte[] passwordHash, byte[] passwordSalt, int passwordIterations)
     {
         if (account.Role != UserRole.Administrator || account.DriverId is not null)

@@ -37,20 +37,24 @@ public partial class FrmFleet : Form
     private IDriverService Drivers =>
         _driverService ?? throw new InvalidOperationException("FrmFleet chưa được cung cấp IDriverService.");
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình đội xe.</summary>
     private void FrmFleet_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime || _fleetService is null || _driverService is null) return;
         RunSafely(LoadAllData);
     }
 
+    /// <summary>Tìm phương tiện theo từ khóa.</summary>
     private void btnVehicleSearch_Click(object? sender, EventArgs e) => RunSafely(LoadVehicles);
 
+    /// <summary>Tải lại danh sách phương tiện.</summary>
     private void btnVehicleRefresh_Click(object? sender, EventArgs e)
     {
         txtVehicleSearch.Clear();
         RunSafely(LoadAllData);
     }
 
+    /// <summary>Tạo phương tiện mới từ dữ liệu trên Form.</summary>
     private void btnVehicleAdd_Click(object? sender, EventArgs e)
     {
         var vehicle = BuildVehicle();
@@ -64,6 +68,7 @@ public partial class FrmFleet : Form
         });
     }
 
+    /// <summary>Cập nhật phương tiện đang chọn.</summary>
     private void btnVehicleUpdate_Click(object? sender, EventArgs e)
     {
         if (!int.TryParse(txtVehicleId.Text, out var vehicleId) || vehicleId <= 0)
@@ -84,6 +89,7 @@ public partial class FrmFleet : Form
         });
     }
 
+    /// <summary>Xóa các ô nhập thông tin phương tiện.</summary>
     private void btnVehicleClear_Click(object? sender, EventArgs e) => ClearVehicleInputs();
 
     private void dgvVehicles_CellClick(object? sender, DataGridViewCellEventArgs e)
@@ -100,6 +106,7 @@ public partial class FrmFleet : Form
         txtVehicleNotes.Text = vehicle.Notes;
     }
 
+    /// <summary>Phân công tài xế cho xe đang chọn.</summary>
     private void btnAssignDriver_Click(object? sender, EventArgs e)
     {
         var vehicleId = SelectedId(cboAssignmentVehicle);
@@ -116,6 +123,7 @@ public partial class FrmFleet : Form
         });
     }
 
+    /// <summary>Thu hồi phân công xe và tài xế.</summary>
     private void btnReleaseAssignment_Click(object? sender, EventArgs e)
     {
         if (dgvAssignments.CurrentRow?.DataBoundItem is not VehicleAssignment assignment || !assignment.IsActive)

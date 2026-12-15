@@ -15,6 +15,7 @@ public sealed partial class FleetRepository : IFleetRepository
         _connectionFactory = connectionFactory ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy danh sách xe, có thể lọc theo từ khóa.</summary>
     public IReadOnlyList<Vehicle> GetVehicles(string? keyword = null)
     {
         const string sql = """
@@ -40,6 +41,7 @@ public sealed partial class FleetRepository : IFleetRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Tạo xe mới và trả về mã được cấp.</summary>
     public int AddVehicle(Vehicle vehicle)
     {
         const string sql = """
@@ -56,6 +58,7 @@ public sealed partial class FleetRepository : IFleetRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Cập nhật thông tin phương tiện.</summary>
     public void UpdateVehicle(Vehicle vehicle)
     {
         using var connection = _connectionFactory.CreateConnection();

@@ -6,6 +6,7 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmInventory
 {
+    /// <summary>Kiểm tra và ghi phiếu nhập hoặc xuất kho.</summary>
     private void btnMovementRecord_Click(object? sender, EventArgs e)
     {
         var movement = BuildMovement();
@@ -24,14 +25,17 @@ public partial class FrmInventory
         });
     }
 
+    /// <summary>Tải lại lịch sử nhập xuất.</summary>
     private void btnMovementRefresh_Click(object? sender, EventArgs e) => RunSafely(LoadMovements);
 
+    /// <summary>Cập nhật dữ liệu nhập xuất theo kho được chọn.</summary>
     private void cboMovementWarehouse_SelectedIndexChanged(object? sender, EventArgs e)
     {
         if (!IsDesignTime && _inventoryService is not null && cboMovementWarehouse.SelectedValue is int)
             RunSafely(LoadMovements);
     }
 
+    /// <summary>Điều chỉnh ô nhập theo loại phiếu.</summary>
     private void cboMovementType_SelectedIndexChanged(object? sender, EventArgs e)
     {
         var isInbound = cboMovementType.SelectedValue is InventoryMovementType type &&

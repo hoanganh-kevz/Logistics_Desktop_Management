@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class DispatchRepository
 {
+    /// <summary>Lấy các điểm giao của tuyến; giới hạn theo tài xế nếu có.</summary>
     public IReadOnlyList<DeliveryRouteStop> GetStops(int routeId, int? driverId = null)
     {
         const string sql = """
@@ -58,6 +59,7 @@ public sealed partial class DispatchRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Lập tuyến từ các đơn đã chọn và trả về mã tuyến mới.</summary>
     public int CreateRoute(DeliveryRoute route, IReadOnlyList<int> orderIds)
     {
         using var connection = _connectionFactory.CreateConnection();

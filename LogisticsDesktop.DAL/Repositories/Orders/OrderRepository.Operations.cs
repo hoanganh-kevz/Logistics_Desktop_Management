@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class OrderRepository
 {
+    /// <summary>Lấy các lần thay đổi trạng thái của đơn hàng.</summary>
     public IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId)
     {
         const string sql = """
@@ -32,6 +33,7 @@ public sealed partial class OrderRepository
         return history.AsReadOnly();
     }
 
+    /// <summary>Lưu đơn hàng mới; trả về mã được cấp.</summary>
     public int Add(Order order)
     {
         const string sql = """
@@ -63,6 +65,7 @@ public sealed partial class OrderRepository
         return orderId;
     }
 
+    /// <summary>Cập nhật đơn và lưu lịch sử trạng thái trong cùng giao dịch.</summary>
     public void Update(Order order, string? statusChangeNote = null)
     {
         using var connection = _connectionFactory.CreateConnection();

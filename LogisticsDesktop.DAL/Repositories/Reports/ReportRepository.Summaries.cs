@@ -9,6 +9,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class ReportRepository
 {
+    /// <summary>Truy vấn lịch sử trạng thái trong khoảng UTC nửa mở và theo từ khóa.</summary>
     public IReadOnlyList<OrderHistoryReportRow> GetOrderStatusHistory(
         DateTime fromUtc, DateTime untilUtcExclusive, string? keyword)
     {

@@ -26,6 +26,7 @@ public partial class FrmLogisticsReports : Form
 
     private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình báo cáo hoạt động.</summary>
     private void FrmLogisticsReports_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime)
@@ -46,8 +47,10 @@ public partial class FrmLogisticsReports : Form
         LoadReport();
     }
 
+    /// <summary>Tải dữ liệu báo cáo theo khoảng ngày đã chọn.</summary>
     private void btnLoad_Click(object? sender, EventArgs e) => LoadReport();
 
+    /// <summary>Mở dữ liệu đã tải trong trình xem và in RDLC.</summary>
     private void btnViewRdlc_Click(object? sender, EventArgs e)
     {
         if (_currentReportKind is not ReportKind reportKind
@@ -78,6 +81,7 @@ public partial class FrmLogisticsReports : Form
         LoadReport();
     }
 
+    /// <summary>Xuất dữ liệu báo cáo ra CSV.</summary>
     private void btnExport_Click(object? sender, EventArgs e)
     {
         if (dgvReport.Columns.Count == 0 || dgvReport.Rows.Count == 0)

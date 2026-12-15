@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class FleetRepository
 {
+    /// <summary>Lấy phân công xe và tài xế; activeOnly chỉ lấy phân công còn hiệu lực.</summary>
     public IReadOnlyList<VehicleAssignment> GetAssignments(bool activeOnly = false)
     {
         const string sql = """
@@ -54,6 +55,7 @@ public sealed partial class FleetRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Phân công tài xế cho xe và trả về mã phân công.</summary>
     public int AssignDriver(int vehicleId, int driverId, string assignedBy, string note)
     {
         using var connection = _connectionFactory.CreateConnection();
@@ -76,6 +78,7 @@ public sealed partial class FleetRepository
         }
     }
 
+    /// <summary>Thu hồi phân công khi không còn tuyến đang sử dụng.</summary>
     public void ReleaseAssignment(int assignmentId, string releasedBy, string note)
     {
         using var connection = _connectionFactory.CreateConnection();

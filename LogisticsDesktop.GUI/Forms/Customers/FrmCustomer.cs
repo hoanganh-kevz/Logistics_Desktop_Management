@@ -25,6 +25,7 @@ public partial class FrmCustomer : Form
 
     private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình khách hàng.</summary>
     private void FrmCustomer_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime || _customerService is null)
@@ -39,6 +40,7 @@ public partial class FrmCustomer : Form
         });
     }
 
+    /// <summary>Đọc Form, gọi service thêm khách hàng và tải lại danh sách.</summary>
     private void btnAdd_Click(object? sender, EventArgs e)
     {
         var customer = BuildCustomer();
@@ -58,6 +60,7 @@ public partial class FrmCustomer : Form
         });
     }
 
+    /// <summary>Cập nhật khách hàng đang chọn sau khi kiểm tra đầu vào.</summary>
     private void btnEdit_Click(object? sender, EventArgs e)
     {
         if (!int.TryParse(txtCustomerId.Text, out var customerId) || customerId <= 0)
@@ -84,6 +87,7 @@ public partial class FrmCustomer : Form
         });
     }
 
+    /// <summary>Xóa khách hàng đang chọn sau khi xác nhận.</summary>
     private void btnDelete_Click(object? sender, EventArgs e)
     {
         if (!int.TryParse(txtCustomerId.Text, out var customerId) || customerId <= 0)
@@ -109,6 +113,7 @@ public partial class FrmCustomer : Form
         });
     }
 
+    /// <summary>Tìm khách hàng theo từ khóa đang nhập.</summary>
     private void btnSearch_Click(object? sender, EventArgs e)
     {
         RunSafely(() =>
@@ -130,6 +135,7 @@ public partial class FrmCustomer : Form
         btnSearch.PerformClick();
     }
 
+    /// <summary>Xóa bộ lọc và tải lại danh sách khách hàng.</summary>
     private void btnRefresh_Click(object? sender, EventArgs e)
     {
         RunSafely(() =>
@@ -143,6 +149,7 @@ public partial class FrmCustomer : Form
         });
     }
 
+    /// <summary>Chuyển về trang khách hàng trước.</summary>
     private void btnPreviousPage_Click(object? sender, EventArgs e)
     {
         if (_currentPage <= 1)
@@ -154,6 +161,7 @@ public partial class FrmCustomer : Form
         RunSafely(LoadCustomers);
     }
 
+    /// <summary>Chuyển tới trang khách hàng tiếp theo.</summary>
     private void btnNextPage_Click(object? sender, EventArgs e)
     {
         _currentPage++;

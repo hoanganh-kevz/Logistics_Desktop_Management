@@ -4,6 +4,7 @@ namespace LogisticsDesktop.BLL.Services;
 
 public static class ReportCsvExporter
 {
+    /// <summary>Ghi các dòng báo cáo thành CSV UTF-8 với giá trị được escape.</summary>
     public static void Save(string path, IReadOnlyList<string> headers, IEnumerable<IReadOnlyList<string>> rows)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);

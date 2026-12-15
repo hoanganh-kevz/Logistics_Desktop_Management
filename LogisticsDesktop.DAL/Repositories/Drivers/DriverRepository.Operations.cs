@@ -9,6 +9,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class DriverRepository
 {
+    /// <summary>Xóa tài xế theo mã khi các ràng buộc cho phép.</summary>
     public void Delete(int driverId)
     {
         EnsureDriverHasNoReferences(driverId);

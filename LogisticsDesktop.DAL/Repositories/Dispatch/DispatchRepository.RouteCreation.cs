@@ -6,6 +6,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class DispatchRepository
 {
+    /// <summary>Khóa phân công và kiểm tra xe, tài xế còn sẵn sàng trong giao dịch.</summary>
     private static (int DriverId, decimal CapacityKg) GetReadyAssignment(
         SqlConnection connection, SqlTransaction transaction, int assignmentId)
     {
@@ -41,6 +42,7 @@ public sealed partial class DispatchRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Kiểm tra trạng thái và tải trọng, gán tài xế rồi thêm điểm giao vào tuyến.</summary>
     private static decimal AddRouteStop(SqlConnection connection, SqlTransaction transaction,
         DeliveryRoute route, int routeId, int orderId, int sequenceNumber, int driverId,
         decimal weightKg, decimal capacityKg)
@@ -65,6 +67,7 @@ public sealed partial class DispatchRepository
         return weightKg;
     }
 
+    /// <summary>Chặn một đơn xuất hiện đồng thời trên hai tuyến còn mở.</summary>
     private static void EnsureOrderHasNoOpenRoute(
         SqlConnection connection, SqlTransaction transaction, int orderId, string orderCode)
     {

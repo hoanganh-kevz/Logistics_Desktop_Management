@@ -6,6 +6,7 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmOrder
 {
+    /// <summary>Mở lịch sử trạng thái của đơn đang chọn.</summary>
     private void btnXemLichSu_Click(object? sender, EventArgs e)
     {
         if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
@@ -22,6 +23,7 @@ public partial class FrmOrder
         });
     }
 
+    /// <summary>Mở màn hình quản lý kiện của đơn.</summary>
     private void btnManagePackages_Click(object? sender, EventArgs e)
     {
         if (_selectedOrderId is not int selectedOrderId ||
@@ -68,6 +70,7 @@ public partial class FrmOrder
         }
     }
 
+    /// <summary>Tính lại phí vận chuyển của đơn và các kiện.</summary>
     private void btnCalculateFee_Click(object? sender, EventArgs e)
     {
         if (cboKhachHang.SelectedItem is not Customer customer)
@@ -110,6 +113,7 @@ public partial class FrmOrder
         LoadDrivers(order.DriverId);
     }
 
+    /// <summary>Định dạng trạng thái và loại dịch vụ khi hiển thị đơn hàng.</summary>
     private void dgvDonHang_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
     {
         if (e.ColumnIndex >= 0

@@ -18,6 +18,7 @@ public class Driver : Staff
 
     public decimal FuelAllowance { get; set; }
 
+    /// <summary>Cộng lương cơ bản, phụ cấp nhiên liệu và thưởng theo số đơn giao.</summary>
     public override decimal CalculateSalary() =>
         BaseSalary + FuelAllowance + (CompletedDeliveryCount * BonusPerDelivery);
 

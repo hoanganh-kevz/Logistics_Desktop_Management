@@ -29,6 +29,7 @@ public partial class FrmInventory : Form
     private IInventoryService Service =>
         _inventoryService ?? throw new InvalidOperationException("FrmInventory chưa được cung cấp IInventoryService.");
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình kho.</summary>
     private void FrmInventory_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime || _inventoryService is null)
@@ -37,6 +38,7 @@ public partial class FrmInventory : Form
         RunSafely(LoadAllData);
     }
 
+    /// <summary>Tạo kho mới từ dữ liệu trên Form.</summary>
     private void btnWarehouseAdd_Click(object? sender, EventArgs e)
     {
         var warehouse = BuildWarehouse();
@@ -51,6 +53,7 @@ public partial class FrmInventory : Form
         });
     }
 
+    /// <summary>Cập nhật kho đang chọn.</summary>
     private void btnWarehouseUpdate_Click(object? sender, EventArgs e)
     {
         if (!int.TryParse(txtWarehouseId.Text, out var id) || id <= 0)
@@ -72,6 +75,7 @@ public partial class FrmInventory : Form
         });
     }
 
+    /// <summary>Xóa các ô nhập thông tin kho.</summary>
     private void btnWarehouseClear_Click(object? sender, EventArgs e) => ClearWarehouseInputs();
 
     private void dgvWarehouses_CellClick(object? sender, DataGridViewCellEventArgs e)
@@ -84,6 +88,7 @@ public partial class FrmInventory : Form
         chkWarehouseActive.Checked = warehouse.IsActive;
     }
 
+    /// <summary>Tạo mặt hàng mới từ dữ liệu trên Form.</summary>
     private void btnItemAdd_Click(object? sender, EventArgs e)
     {
         var item = BuildItem();
@@ -98,6 +103,7 @@ public partial class FrmInventory : Form
         });
     }
 
+    /// <summary>Cập nhật mặt hàng đang chọn.</summary>
     private void btnItemUpdate_Click(object? sender, EventArgs e)
     {
         if (!int.TryParse(txtItemId.Text, out var id) || id <= 0)
@@ -119,6 +125,7 @@ public partial class FrmInventory : Form
         });
     }
 
+    /// <summary>Xóa các ô nhập thông tin mặt hàng.</summary>
     private void btnItemClear_Click(object? sender, EventArgs e) => ClearItemInputs();
 
     private void dgvItems_CellClick(object? sender, DataGridViewCellEventArgs e)
@@ -133,14 +140,17 @@ public partial class FrmInventory : Form
         chkItemActive.Checked = item.IsActive;
     }
 
+    /// <summary>Tìm số dư tồn kho theo từ khóa.</summary>
     private void btnBalanceSearch_Click(object? sender, EventArgs e) => RunSafely(LoadBalances);
 
+    /// <summary>Tải lại số dư tồn kho.</summary>
     private void btnBalanceRefresh_Click(object? sender, EventArgs e)
     {
         txtBalanceSearch.Clear();
         RunSafely(LoadBalances);
     }
 
+    /// <summary>Nạp số dư tồn kho của kho được chọn.</summary>
     private void cboBalanceWarehouse_SelectedIndexChanged(object? sender, EventArgs e)
     {
         if (!IsDesignTime && _inventoryService is not null && cboBalanceWarehouse.SelectedValue is int)

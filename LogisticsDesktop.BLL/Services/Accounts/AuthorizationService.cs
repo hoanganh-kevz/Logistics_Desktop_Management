@@ -17,6 +17,7 @@ public enum AppPermission
 
 public static class AuthorizationService
 {
+    /// <summary>Kiểm tra vai trò và trạng thái tài khoản trước khi mở chức năng.</summary>
     public static bool CanAccess(UserAccount? user, AppPermission permission)
     {
         if (user is null || !user.IsActive)

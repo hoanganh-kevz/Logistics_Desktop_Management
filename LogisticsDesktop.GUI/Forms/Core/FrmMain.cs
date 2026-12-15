@@ -52,6 +52,7 @@ public partial class FrmMain : Form
         ApplyPermissions();
     }
 
+    /// <summary>Mở màn hình quản lý khách hàng.</summary>
     private void btnCustomer_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ManageCustomers)) return;
@@ -66,6 +67,7 @@ public partial class FrmMain : Form
         }
     }
 
+    /// <summary>Mở màn hình quản lý đơn hàng.</summary>
     private void btnOrder_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ManageOrders)) return;
@@ -85,6 +87,7 @@ public partial class FrmMain : Form
         }
     }
 
+    /// <summary>Mở màn hình quản lý tài xế.</summary>
     private void btnDriver_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ManageDrivers)) return;
@@ -99,6 +102,7 @@ public partial class FrmMain : Form
         }
     }
 
+    /// <summary>Mở màn hình quản lý kho.</summary>
     private void btnInventory_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ManageInventory)) return;
@@ -113,6 +117,7 @@ public partial class FrmMain : Form
         }
     }
 
+    /// <summary>Mở màn hình quản lý đội xe.</summary>
     private void btnFleet_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ManageFleet)) return;

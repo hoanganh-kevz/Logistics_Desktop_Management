@@ -6,6 +6,7 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmOrderPackages
 {
+    /// <summary>Thêm dòng hàng hóa cho đơn.</summary>
     private void btnAddDetail_Click(object? sender, EventArgs e)
     {
         if (_order is null || _packageService is null) return;
@@ -18,6 +19,7 @@ public partial class FrmOrderPackages
         });
     }
 
+    /// <summary>Cập nhật dòng hàng hóa đang chọn.</summary>
     private void btnUpdateDetail_Click(object? sender, EventArgs e)
     {
         if (_order is null || _packageService is null || !int.TryParse(txtDetailId.Text, out var detailId))
@@ -36,6 +38,7 @@ public partial class FrmOrderPackages
         });
     }
 
+    /// <summary>Xóa dòng hàng hóa đang chọn.</summary>
     private void btnDeleteDetail_Click(object? sender, EventArgs e)
     {
         if (_order is null || _packageService is null || !int.TryParse(txtDetailId.Text, out var detailId))
@@ -59,6 +62,7 @@ public partial class FrmOrderPackages
         });
     }
 
+    /// <summary>Xóa các ô nhập thông tin hàng hóa.</summary>
     private void btnClearDetail_Click(object? sender, EventArgs e) => ClearDetailInputs();
 
     private OrderDetail BuildDetail() => new()
@@ -84,6 +88,7 @@ public partial class FrmOrderPackages
 
     private void nudLineTotal_ValueChanged(object? sender, EventArgs e) => UpdateLineTotal();
 
+    /// <summary>Đóng màn hình kiện hàng.</summary>
     private void btnClose_Click(object? sender, EventArgs e)
     {
         DialogResult = _hasChanges ? DialogResult.OK : DialogResult.Cancel;

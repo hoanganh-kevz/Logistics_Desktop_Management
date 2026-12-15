@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class OrderPackageRepository
 {
+    /// <summary>Thêm dòng hàng hóa vào đơn và trả về mã mới.</summary>
     public int AddDetail(OrderDetail detail)
     {
         const string sql = """
@@ -25,6 +26,7 @@ public sealed partial class OrderPackageRepository
         });
     }
 
+    /// <summary>Cập nhật dòng hàng hóa của đơn.</summary>
     public void UpdateDetail(OrderDetail detail)
     {
         const string sql = """
@@ -43,6 +45,7 @@ public sealed partial class OrderPackageRepository
         });
     }
 
+    /// <summary>Xóa dòng hàng hóa khỏi đơn.</summary>
     public void DeleteDetail(int orderId, int detailId)
     {
         const string sql = "DELETE FROM dbo.OrderDetails WHERE OrderID = @OrderID AND OrderDetailID = @OrderDetailID;";

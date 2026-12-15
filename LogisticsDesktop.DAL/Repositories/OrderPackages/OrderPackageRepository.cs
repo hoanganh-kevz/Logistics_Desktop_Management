@@ -15,6 +15,7 @@ public sealed partial class OrderPackageRepository : IOrderPackageRepository
         _connectionFactory = connectionFactory ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy các kiện thuộc một đơn hàng.</summary>
     public IReadOnlyList<Package> GetPackages(int orderId)
     {
         const string sql = """
@@ -40,6 +41,7 @@ public sealed partial class OrderPackageRepository : IOrderPackageRepository
         return packages.AsReadOnly();
     }
 
+    /// <summary>Kiểm tra đơn còn nằm trên tuyến chưa hoàn tất hay không.</summary>
     public bool HasOpenRoute(int orderId)
     {
         const string sql = "SELECT COUNT(1) FROM dbo.RouteStops WHERE OrderID = @OrderID AND IsOpen = 1;";
@@ -50,6 +52,7 @@ public sealed partial class OrderPackageRepository : IOrderPackageRepository
         return Convert.ToInt32(command.ExecuteScalar()) > 0;
     }
 
+    /// <summary>Lấy các dòng hàng hóa thuộc một đơn hàng.</summary>
     public IReadOnlyList<OrderDetail> GetDetails(int orderId)
     {
         const string sql = """
@@ -73,6 +76,7 @@ public sealed partial class OrderPackageRepository : IOrderPackageRepository
         return details.AsReadOnly();
     }
 
+    /// <summary>Thêm kiện vào đơn và trả về mã kiện.</summary>
     public int AddPackage(Package package)
     {
         const string sql = """
@@ -99,6 +103,7 @@ public sealed partial class OrderPackageRepository : IOrderPackageRepository
         });
     }
 
+    /// <summary>Cập nhật thông tin kiện.</summary>
     public void UpdatePackage(Package package)
     {
         const string sql = """
@@ -126,6 +131,7 @@ public sealed partial class OrderPackageRepository : IOrderPackageRepository
         });
     }
 
+    /// <summary>Xóa kiện khỏi đơn nếu các ràng buộc cho phép.</summary>
     public void DeletePackage(int orderId, int packageId)
     {
         const string sql = "DELETE FROM dbo.Packages WHERE OrderID = @OrderID AND PackageID = @PackageID;";

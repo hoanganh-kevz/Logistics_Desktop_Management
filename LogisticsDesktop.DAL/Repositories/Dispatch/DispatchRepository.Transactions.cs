@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class DispatchRepository
 {
+    /// <summary>Bắt đầu tuyến và cập nhật trạng thái các đơn liên quan.</summary>
     public void StartRoute(int routeId, string actedBy, int? driverId)
     {
         using var connection = _connectionFactory.CreateConnection();
@@ -36,6 +37,7 @@ public sealed partial class DispatchRepository
         }
     }
 
+    /// <summary>Đánh dấu điểm giao đã bắt đầu xử lý.</summary>
     public void BeginStop(int stopId, string actedBy, int? driverId)
     {
         using var connection = _connectionFactory.CreateConnection();

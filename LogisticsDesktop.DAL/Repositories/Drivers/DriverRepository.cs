@@ -17,6 +17,7 @@ public sealed partial class DriverRepository : IDriverRepository
             ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy toàn bộ tài xế để tra cứu.</summary>
     public IReadOnlyList<Driver> GetAll()
     {
         const string sql = """
@@ -43,6 +44,7 @@ public sealed partial class DriverRepository : IDriverRepository
         return drivers.AsReadOnly();
     }
 
+    /// <summary>Tìm tài xế theo từ khóa.</summary>
     public IReadOnlyList<Driver> Search(string keyword)
     {
         if (string.IsNullOrWhiteSpace(keyword))
@@ -80,6 +82,7 @@ public sealed partial class DriverRepository : IDriverRepository
         return drivers.AsReadOnly();
     }
 
+    /// <summary>Lưu tài xế mới; trả về mã được cấp.</summary>
     public int Add(Driver driver)
     {
         ArgumentNullException.ThrowIfNull(driver);
@@ -104,6 +107,7 @@ public sealed partial class DriverRepository : IDriverRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Cập nhật tài xế.</summary>
     public void Update(Driver driver)
     {
         ArgumentNullException.ThrowIfNull(driver);

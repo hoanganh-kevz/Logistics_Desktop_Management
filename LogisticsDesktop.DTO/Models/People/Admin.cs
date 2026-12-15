@@ -8,6 +8,7 @@ public sealed class Admin : Staff
 
     public decimal ManagementAllowance { get; set; }
 
+    /// <summary>Cộng lương cơ bản và phụ cấp quản lý.</summary>
     public override decimal CalculateSalary() => BaseSalary + ManagementAllowance;
 
     public override string GetSalaryBreakdown() =>

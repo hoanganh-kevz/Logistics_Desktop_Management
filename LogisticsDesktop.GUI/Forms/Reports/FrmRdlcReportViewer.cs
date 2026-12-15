@@ -42,6 +42,7 @@ public partial class FrmRdlcReportViewer : Form
 
     private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
+    /// <summary>Tạo ReportViewer và nạp mẫu RDLC cùng dữ liệu.</summary>
     private void FrmRdlcReportViewer_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime)

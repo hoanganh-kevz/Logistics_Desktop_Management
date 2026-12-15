@@ -6,6 +6,7 @@ namespace LogisticsDesktop.BLL.Services;
 
 public sealed class StandardShippingFeeStrategy : IShippingFeeStrategy
 {
+    /// <summary>Tính phí tiêu chuẩn theo phí cơ bản và trọng lượng tính cước.</summary>
     public decimal CalculateFee(Order order, IReadOnlyCollection<Package> packages)
     {
         var chargeableWeight = ShippingFeeCalculation.GetChargeableWeight(order, packages);
@@ -15,6 +16,7 @@ public sealed class StandardShippingFeeStrategy : IShippingFeeStrategy
 
 public sealed class ExpressShippingFeeStrategy : IShippingFeeStrategy
 {
+    /// <summary>Tính phí nhanh với hệ số và phụ thu kiện nặng.</summary>
     public decimal CalculateFee(Order order, IReadOnlyCollection<Package> packages)
     {
         var chargeableWeight = ShippingFeeCalculation.GetChargeableWeight(order, packages);
@@ -26,6 +28,7 @@ public sealed class ExpressShippingFeeStrategy : IShippingFeeStrategy
 
 public sealed class InstantShippingFeeStrategy : IShippingFeeStrategy
 {
+    /// <summary>Tính phí hỏa tốc với hệ số và phụ thu kiện nặng.</summary>
     public decimal CalculateFee(Order order, IReadOnlyCollection<Package> packages)
     {
         var chargeableWeight = ShippingFeeCalculation.GetChargeableWeight(order, packages);
@@ -57,6 +60,7 @@ public sealed class ShippingFeeCalculator : IShippingFeeCalculator
         };
     }
 
+    /// <summary>Chọn chiến lược theo loại dịch vụ của đơn rồi tính phí.</summary>
     public decimal CalculateFee(Order order, IReadOnlyCollection<Package> packages)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -76,6 +80,7 @@ internal static class ShippingFeeCalculation
     internal const decimal BaseFee = 4_500m;
     internal const decimal RatePerKg = 2_500m;
 
+    /// <summary>Ưu tiên tổng trọng lượng kiện; dùng trọng lượng đơn khi chưa có kiện.</summary>
     internal static decimal GetChargeableWeight(Order order, IReadOnlyCollection<Package> packages)
     {
         var weight = packages.Count > 0
@@ -90,6 +95,7 @@ internal static class ShippingFeeCalculation
         return weight;
     }
 
+    /// <summary>Đếm kiện vượt ngưỡng để tính phụ thu; đơn chưa có kiện được xem là một kiện.</summary>
     internal static int GetHeavyPackageCount(Order order, IReadOnlyCollection<Package> packages, decimal thresholdKg)
     {
         if (packages.Count > 0)
@@ -100,6 +106,7 @@ internal static class ShippingFeeCalculation
         return order.WeightKg > thresholdKg ? 1 : 0;
     }
 
+    /// <summary>Làm tròn phí lên nghìn đồng gần nhất.</summary>
     internal static decimal RoundToThousand(decimal amount) =>
         Math.Ceiling(amount / 1_000m) * 1_000m;
 }

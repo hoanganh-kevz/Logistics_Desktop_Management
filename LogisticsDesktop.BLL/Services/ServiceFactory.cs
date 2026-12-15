@@ -5,6 +5,7 @@ namespace LogisticsDesktop.BLL.Services;
 
 public static class ServiceFactory
 {
+    /// <summary>Ghép repository và service để GUI dùng chung các nghiệp vụ của ứng dụng.</summary>
     public static ApplicationServices CreateApplicationServices()
     {
         var connectionFactory = new DbConnectionFactory();

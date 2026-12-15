@@ -15,6 +15,7 @@ public sealed class ReportService : IReportService
             ?? throw new ArgumentNullException(nameof(reportRepository));
     }
 
+    /// <summary>Tổng hợp hoạt động đặt đơn theo khách hàng trong khoảng ngày.</summary>
     public IReadOnlyList<CustomerActivityReportRow> GetCustomerActivity(
         DateTime fromDate, DateTime throughDate, string? keyword = null)
     {
@@ -22,6 +23,7 @@ public sealed class ReportService : IReportService
         return _reportRepository.GetCustomerActivity(fromDate.Date, throughDate.Date, NormalizeKeyword(keyword));
     }
 
+    /// <summary>Tổng hợp khối lượng đơn được giao cho tài xế trong khoảng ngày.</summary>
     public IReadOnlyList<DriverWorkloadReportRow> GetDriverWorkload(
         DateTime fromDate, DateTime throughDate, string? keyword = null)
     {
@@ -29,6 +31,7 @@ public sealed class ReportService : IReportService
         return _reportRepository.GetDriverWorkload(fromDate.Date, throughDate.Date, NormalizeKeyword(keyword));
     }
 
+    /// <summary>Đếm đơn và tổng hợp phí vận chuyển theo trạng thái.</summary>
     public IReadOnlyList<OrderStatusReportRow> GetOrderStatusSummary(
         DateTime fromDate, DateTime throughDate)
     {
@@ -36,6 +39,7 @@ public sealed class ReportService : IReportService
         return _reportRepository.GetOrderStatusSummary(fromDate.Date, throughDate.Date);
     }
 
+    /// <summary>Lấy lịch sử đổi trạng thái đơn theo khoảng ngày và từ khóa.</summary>
     public IReadOnlyList<OrderHistoryReportRow> GetOrderStatusHistory(
         DateTime fromDate, DateTime throughDate, string? keyword = null)
     {

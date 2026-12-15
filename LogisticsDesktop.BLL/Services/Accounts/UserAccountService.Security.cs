@@ -9,6 +9,7 @@ namespace LogisticsDesktop.BLL.Services;
 
 public sealed partial class UserAccountService
 {
+    /// <summary>Đổi mật khẩu sau khi xác nhận mật khẩu hiện tại.</summary>
     public void ChangePassword(int userId, string currentPassword, string newPassword)
     {
         if (userId <= 0)

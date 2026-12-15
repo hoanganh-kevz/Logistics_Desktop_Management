@@ -15,18 +15,21 @@ public sealed class DispatchService : IDispatchService
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
+    /// <summary>Lấy những đơn đủ điều kiện đưa vào tuyến giao.</summary>
     public IReadOnlyList<DispatchOrderCandidate> GetDispatchableOrders(UserAccount actor, string? keyword = null)
     {
         EnsurePermission(actor, AppPermission.ManageDispatch);
         return _repository.GetDispatchableOrders(keyword);
     }
 
+    /// <summary>Lấy danh sách tuyến; bộ lọc tài xế hoặc quyền người dùng được áp dụng nếu có.</summary>
     public IReadOnlyList<DeliveryRoute> GetRoutes(UserAccount actor)
     {
         EnsureRouteAccess(actor);
         return _repository.GetRoutes(GetDriverScope(actor));
     }
 
+    /// <summary>Lấy các điểm giao của tuyến; giới hạn theo tài xế nếu có.</summary>
     public IReadOnlyList<DeliveryRouteStop> GetStops(UserAccount actor, int routeId)
     {
         EnsureRouteAccess(actor);
@@ -34,6 +37,7 @@ public sealed class DispatchService : IDispatchService
         return _repository.GetStops(routeId, GetDriverScope(actor));
     }
 
+    /// <summary>Kiểm tra phân công xe, thời gian và danh sách đơn trước khi lập tuyến.</summary>
     public IReadOnlyList<string> ValidateRoute(
         UserAccount? actor, int assignmentId, DateTime plannedStart, IReadOnlyList<int>? orderIds, string? notes)
     {
@@ -58,6 +62,7 @@ public sealed class DispatchService : IDispatchService
         return errors.AsReadOnly();
     }
 
+    /// <summary>Lập tuyến từ các đơn đã chọn và trả về mã tuyến mới.</summary>
     public int CreateRoute(
         UserAccount actor, int assignmentId, DateTime plannedStart,
         IReadOnlyList<int> orderIds, string? notes)
@@ -75,6 +80,7 @@ public sealed class DispatchService : IDispatchService
         return _repository.CreateRoute(route, orderIds);
     }
 
+    /// <summary>Bắt đầu tuyến và cập nhật trạng thái các đơn liên quan.</summary>
     public void StartRoute(UserAccount actor, int routeId)
     {
         EnsureRouteProgressPermission(actor);
@@ -82,6 +88,7 @@ public sealed class DispatchService : IDispatchService
         _repository.StartRoute(routeId, actor.DisplayName.Trim(), GetDriverScope(actor));
     }
 
+    /// <summary>Đánh dấu điểm giao đã bắt đầu xử lý.</summary>
     public void BeginStop(UserAccount actor, int stopId)
     {
         EnsureRouteProgressPermission(actor);
@@ -89,6 +96,7 @@ public sealed class DispatchService : IDispatchService
         _repository.BeginStop(stopId, actor.DisplayName.Trim(), GetDriverScope(actor));
     }
 
+    /// <summary>Kiểm tra kết quả giao và ghi chú trước khi lưu.</summary>
     public IReadOnlyList<string> ValidateStopOutcome(
         UserAccount? actor, int stopId, DeliveryStopStatus outcome, string? note)
     {
@@ -104,6 +112,7 @@ public sealed class DispatchService : IDispatchService
         return errors.AsReadOnly();
     }
 
+    /// <summary>Lưu kết quả điểm giao và đồng bộ trạng thái liên quan.</summary>
     public void CompleteStop(UserAccount actor, int stopId, DeliveryStopStatus outcome, string? note)
     {
         EnsureValid(ValidateStopOutcome(actor, stopId, outcome, note));
@@ -111,6 +120,7 @@ public sealed class DispatchService : IDispatchService
             actor.DisplayName.Trim(), GetDriverScope(actor));
     }
 
+    /// <summary>Hủy tuyến khi các ràng buộc nghiệp vụ cho phép.</summary>
     public void CancelRoute(UserAccount actor, int routeId, string? note)
     {
         EnsurePermission(actor, AppPermission.ManageDispatch);

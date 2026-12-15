@@ -9,6 +9,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class UserAccountRepository
 {
+    /// <summary>Lưu số lần đăng nhập sai, thời hạn khóa và lần đăng nhập gần nhất.</summary>
     public void UpdateLoginState(int userId, int failedLoginCount, DateTime? lockedUntil, DateTime? lastLoginAt)
     {
         const string sql = """
@@ -29,6 +30,7 @@ public sealed partial class UserAccountRepository
         command.ExecuteNonQuery();
     }
 
+    /// <summary>Lưu mật khẩu đã băm, salt và yêu cầu đổi mật khẩu.</summary>
     public void UpdatePassword(int userId, byte[] passwordHash, byte[] passwordSalt, int passwordIterations, bool mustChangePassword)
     {
         const string sql = """
@@ -56,6 +58,7 @@ public sealed partial class UserAccountRepository
         }
     }
 
+    /// <summary>Cập nhật trạng thái hoạt động của tài khoản.</summary>
     public void SetActive(int userId, bool isActive)
     {
         const string sql = """

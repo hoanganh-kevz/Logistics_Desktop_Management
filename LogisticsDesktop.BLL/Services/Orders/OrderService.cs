@@ -28,8 +28,10 @@ public sealed partial class OrderService : IOrderService
         _shippingFeeCalculator = shippingFeeCalculator ?? throw new ArgumentNullException(nameof(shippingFeeCalculator));
     }
 
+    /// <summary>Lấy toàn bộ đơn hàng để tra cứu.</summary>
     public IReadOnlyList<Order> GetAll() => _orderRepository.GetAll();
 
+    /// <summary>Lấy trang đơn hàng theo từ khóa; pageNumber bắt đầu từ 1.</summary>
     public IReadOnlyList<Order> GetPage(string? keyword, int pageNumber, int pageSize)
     {
         ValidatePaging(pageNumber, pageSize);
@@ -38,10 +40,13 @@ public sealed partial class OrderService : IOrderService
         return _orderRepository.GetPage(normalizedKeyword, offset, pageSize);
     }
 
+    /// <summary>Đếm bản ghi khớp từ khóa để tính số trang.</summary>
     public int GetCount(string? keyword) => _orderRepository.GetCount(NormalizeSearchKeyword(keyword));
 
+    /// <summary>Tìm đơn hàng theo từ khóa.</summary>
     public IReadOnlyList<Order> Search(string keyword) => _orderRepository.Search(NormalizeSearchKeyword(keyword));
 
+    /// <summary>Kiểm tra rồi tạo đơn và trạng thái ban đầu; trả về mã đơn.</summary>
     public int Add(Order order)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -54,6 +59,7 @@ public sealed partial class OrderService : IOrderService
         return _orderRepository.Add(order);
     }
 
+    /// <summary>Cập nhật đơn và ghi lịch sử nếu trạng thái thay đổi.</summary>
     public void Update(Order order, string? statusChangeNote = null)
     {
         EnsureValid(order);
@@ -70,6 +76,7 @@ public sealed partial class OrderService : IOrderService
         _orderRepository.Update(order, statusChangeNote);
     }
 
+    /// <summary>Lấy các lần thay đổi trạng thái của đơn hàng.</summary>
     public IReadOnlyList<OrderStatusHistory> GetStatusHistory(int orderId)
     {
         if (orderId <= 0)
@@ -80,6 +87,7 @@ public sealed partial class OrderService : IOrderService
         return _orderRepository.GetStatusHistory(orderId);
     }
 
+    /// <summary>Tính phí vận chuyển từ thông tin đơn và các kiện.</summary>
     public decimal CalculateShippingFee(Order order, IReadOnlyCollection<Package> packages)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -98,6 +106,7 @@ public sealed partial class OrderService : IOrderService
         return _shippingFeeCalculator.CalculateFee(order, packages);
     }
 
+    /// <summary>Xóa đơn hàng theo mã khi các ràng buộc cho phép.</summary>
     public void Delete(int orderId)
     {
         if (orderId <= 0)

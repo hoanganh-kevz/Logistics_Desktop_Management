@@ -9,6 +9,7 @@ public sealed class DbConnectionFactory
     private const string DefaultConnectionString =
         @"Server=(localdb)\MSSQLLocalDB;Database=LogisticsDesktopDB;Integrated Security=True;TrustServerCertificate=True;";
 
+    /// <summary>Tạo kết nối theo biến môi trường, hoặc dùng LocalDB khi chưa cấu hình.</summary>
     public SqlConnection CreateConnection()
     {
         var configuredConnectionString = Environment.GetEnvironmentVariable(ConnectionStringEnvironmentVariable);
@@ -26,6 +27,7 @@ public sealed class DbConnectionFactory
         return new SqlConnection(connectionString);
     }
 
+    /// <summary>Thử mở kết nối để kiểm tra cấu hình SQL Server.</summary>
     public bool TestConnection()
     {
         using var connection = CreateConnection();

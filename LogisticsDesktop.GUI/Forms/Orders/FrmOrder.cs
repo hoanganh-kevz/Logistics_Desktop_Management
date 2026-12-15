@@ -43,6 +43,7 @@ public partial class FrmOrder : Form
 
     private bool IsDesignTime => DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime;
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình đơn hàng.</summary>
     private void FrmOrder_Load(object? sender, EventArgs e)
     {
         if (IsDesignTime || _orderService is null)
@@ -59,6 +60,7 @@ public partial class FrmOrder : Form
         });
     }
 
+    /// <summary>Đọc dữ liệu trên Form và tạo đơn hàng.</summary>
     private void btnThem_Click(object? sender, EventArgs e)
     {
         if (cboKhachHang.SelectedItem is not Customer customer)
@@ -84,6 +86,7 @@ public partial class FrmOrder : Form
         });
     }
 
+    /// <summary>Cập nhật đơn hàng và ghi chú đổi trạng thái nếu có.</summary>
     private void btnSua_Click(object? sender, EventArgs e)
     {
         if (_selectedOrderId is not int selectedOrderId ||
@@ -120,6 +123,7 @@ public partial class FrmOrder : Form
         });
     }
 
+    /// <summary>Xóa đơn đang chọn sau khi xác nhận.</summary>
     private void btnXoa_Click(object? sender, EventArgs e)
     {
         if (dgvDonHang.CurrentRow?.DataBoundItem is not Order selectedOrder)
@@ -143,6 +147,7 @@ public partial class FrmOrder : Form
         });
     }
 
+    /// <summary>Tìm đơn theo từ khóa và nạp trang đầu.</summary>
     private void btnTimKiem_Click(object? sender, EventArgs e)
     {
         RunSafely(() =>
@@ -153,6 +158,7 @@ public partial class FrmOrder : Form
         });
     }
 
+    /// <summary>Xóa bộ lọc và tải lại danh sách đơn.</summary>
     private void btnLamMoi_Click(object? sender, EventArgs e)
     {
         RunSafely(() =>
@@ -165,6 +171,7 @@ public partial class FrmOrder : Form
         });
     }
 
+    /// <summary>Chuyển về trang đơn hàng trước.</summary>
     private void btnPreviousOrderPage_Click(object? sender, EventArgs e)
     {
         if (_currentPage <= 1)
@@ -176,6 +183,7 @@ public partial class FrmOrder : Form
         RunSafely(LoadOrders);
     }
 
+    /// <summary>Chuyển tới trang đơn hàng tiếp theo.</summary>
     private void btnNextOrderPage_Click(object? sender, EventArgs e)
     {
         _currentPage++;

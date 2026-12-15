@@ -30,6 +30,7 @@ public partial class FrmOrderPackages : Form
         };
     }
 
+    /// <summary>Nạp dữ liệu ban đầu cho màn hình kiện hàng.</summary>
     private void FrmOrderPackages_Load(object? sender, EventArgs e)
     {
         if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime ||

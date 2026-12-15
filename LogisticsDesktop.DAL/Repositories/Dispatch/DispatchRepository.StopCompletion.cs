@@ -6,6 +6,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class DispatchRepository
 {
+    /// <summary>Lưu kết quả điểm giao và đồng bộ trạng thái liên quan.</summary>
     public void CompleteStop(int stopId, DeliveryStopStatus outcome, string note, string actedBy, int? driverId)
     {
         using var connection = _connectionFactory.CreateConnection();

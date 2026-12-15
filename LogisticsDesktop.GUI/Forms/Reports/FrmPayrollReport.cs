@@ -19,6 +19,7 @@ public partial class FrmPayrollReport : Form
         Shown += (_, _) => LoadReport();
     }
 
+    /// <summary>Tải bảng lương của tháng đang chọn.</summary>
     private void btnLoad_Click(object? sender, EventArgs e) => LoadReport();
 
     private void LoadReport()

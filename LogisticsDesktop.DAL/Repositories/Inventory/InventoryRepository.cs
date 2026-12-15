@@ -15,6 +15,7 @@ public sealed partial class InventoryRepository : IInventoryRepository
         _connectionFactory = connectionFactory ?? throw new ArgumentNullException(nameof(connectionFactory));
     }
 
+    /// <summary>Lấy danh sách kho; activeOnly chỉ lấy kho đang hoạt động.</summary>
     public IReadOnlyList<Warehouse> GetWarehouses(bool activeOnly = false)
     {
         const string sql = """
@@ -46,6 +47,7 @@ public sealed partial class InventoryRepository : IInventoryRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Tạo kho và trả về mã được cấp.</summary>
     public int AddWarehouse(Warehouse warehouse)
     {
         const string sql = """
@@ -61,6 +63,7 @@ public sealed partial class InventoryRepository : IInventoryRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Cập nhật thông tin kho.</summary>
     public void UpdateWarehouse(Warehouse warehouse)
     {
         const string sql = """
@@ -81,6 +84,7 @@ public sealed partial class InventoryRepository : IInventoryRepository
             throw new KeyNotFoundException($"Không tìm thấy kho có mã {warehouse.Id}.");
     }
 
+    /// <summary>Lấy mặt hàng theo từ khóa và trạng thái hoạt động.</summary>
     public IReadOnlyList<InventoryItem> GetItems(string? keyword = null, bool activeOnly = false)
     {
         const string sql = """
@@ -116,6 +120,7 @@ public sealed partial class InventoryRepository : IInventoryRepository
         return result.AsReadOnly();
     }
 
+    /// <summary>Tạo mặt hàng và trả về mã được cấp.</summary>
     public int AddItem(InventoryItem item)
     {
         const string sql = """
@@ -131,6 +136,7 @@ public sealed partial class InventoryRepository : IInventoryRepository
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
+    /// <summary>Cập nhật thông tin mặt hàng.</summary>
     public void UpdateItem(InventoryItem item)
     {
         const string sql = """

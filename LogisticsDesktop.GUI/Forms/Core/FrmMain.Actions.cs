@@ -6,6 +6,7 @@ namespace LogisticsDesktop.GUI.Forms;
 
 public partial class FrmMain
 {
+    /// <summary>Mở màn hình điều phối theo quyền người dùng.</summary>
     private void btnDispatch_Click(object? sender, EventArgs e)
     {
         if (!AuthorizationService.CanAccess(_currentUser, AppPermission.ManageDispatch) &&
@@ -21,6 +22,7 @@ public partial class FrmMain
         }
     }
 
+    /// <summary>Mở bảng lương tài xế.</summary>
     private void btnPayrollReport_Click(object? sender, EventArgs e)
     {
         if (_currentUser.Role != UserRole.Administrator)
@@ -34,6 +36,7 @@ public partial class FrmMain
         form.ShowDialog(this);
     }
 
+    /// <summary>Mở màn hình báo cáo hoạt động.</summary>
     private void btnReports_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ViewReports)) return;
@@ -41,6 +44,7 @@ public partial class FrmMain
         form.ShowDialog(this);
     }
 
+    /// <summary>Mở màn hình quản lý tài khoản.</summary>
     private void btnAccounts_Click(object? sender, EventArgs e)
     {
         if (!EnsurePermission(AppPermission.ManageAccounts) || _userAccountService is null) return;
@@ -56,6 +60,7 @@ public partial class FrmMain
         }
     }
 
+    /// <summary>Đóng ứng dụng.</summary>
     private void btnExit_Click(object? sender, EventArgs e)
     {
         Close();

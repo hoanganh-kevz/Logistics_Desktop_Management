@@ -8,6 +8,7 @@ namespace LogisticsDesktop.DAL.Repositories;
 
 public sealed partial class InventoryRepository
 {
+    /// <summary>Ghi phiếu nhập xuất và cập nhật số dư tồn kho.</summary>
     public int RecordMovement(InventoryMovement movement)
     {
         using var connection = _connectionFactory.CreateConnection();

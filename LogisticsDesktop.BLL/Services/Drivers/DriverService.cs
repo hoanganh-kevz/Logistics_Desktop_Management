@@ -20,17 +20,21 @@ public sealed class DriverService : IDriverService
             ?? throw new ArgumentNullException(nameof(driverRepository));
     }
 
+    /// <summary>Lấy toàn bộ tài xế để tra cứu.</summary>
     public IReadOnlyList<Driver> GetAll() => _driverRepository.GetAll();
 
+    /// <summary>Tìm tài xế theo từ khóa.</summary>
     public IReadOnlyList<Driver> Search(string keyword) =>
         _driverRepository.Search(keyword ?? string.Empty);
 
+    /// <summary>Kiểm tra rồi tạo tài xế mới; trả về mã được cấp.</summary>
     public int Add(Driver driver)
     {
         EnsureValid(driver);
         return _driverRepository.Add(driver);
     }
 
+    /// <summary>Kiểm tra rồi cập nhật tài xế.</summary>
     public void Update(Driver driver)
     {
         EnsureValid(driver);
@@ -42,6 +46,7 @@ public sealed class DriverService : IDriverService
         _driverRepository.Update(driver);
     }
 
+    /// <summary>Xóa tài xế theo mã khi các ràng buộc cho phép.</summary>
     public void Delete(int driverId)
     {
         if (driverId <= 0)
@@ -52,6 +57,7 @@ public sealed class DriverService : IDriverService
         _driverRepository.Delete(driverId);
     }
 
+    /// <summary>Kiểm tra dữ liệu đầu vào và trả về danh sách lỗi để giao diện hiển thị.</summary>
     public IReadOnlyList<string> Validate(Driver? driver)
     {
         var errors = new List<string>();
