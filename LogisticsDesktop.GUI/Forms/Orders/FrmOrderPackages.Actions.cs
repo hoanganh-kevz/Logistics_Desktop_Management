@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.GUI.Helpers;
 
 namespace LogisticsDesktop.GUI.Forms;
 
@@ -109,7 +110,7 @@ public partial class FrmOrderPackages
         txtDetailId.Text = detail.Id.ToString();
         txtProductName.Text = detail.ProductName;
         nudQuantity.Value = detail.Quantity;
-        nudUnitPrice.Value = Math.Clamp(detail.UnitPrice, nudUnitPrice.Minimum, nudUnitPrice.Maximum);
+        nudUnitPrice.Value = NumericRangeHelper.Clamp(detail.UnitPrice, nudUnitPrice.Minimum, nudUnitPrice.Maximum);
         UpdateLineTotal();
     }
 

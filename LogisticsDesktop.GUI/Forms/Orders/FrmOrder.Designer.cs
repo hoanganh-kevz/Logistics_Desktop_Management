@@ -206,7 +206,6 @@ partial class FrmOrder
         txtMaVanDon.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtMaVanDon.TabIndex = 19;
         txtMaVanDon.TabStop = false;
-        txtMaVanDon.PlaceholderText = "Tự tạo khi thêm đơn hàng";
         // 
         // 
         // lblKhachHang
@@ -439,7 +438,6 @@ partial class FrmOrder
         txtTimKiem.Margin = new Padding(6);
         txtTimKiem.MaxLength = 100;
         txtTimKiem.Name = "txtTimKiem";
-        txtTimKiem.PlaceholderText = "Mã đơn, khách hàng, người nhận...";
         txtTimKiem.Size = new System.Drawing.Size(431, 23);
         txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         txtTimKiem.TabIndex = 15;
@@ -498,7 +496,6 @@ partial class FrmOrder
         txtGhiChuTrangThai.Location = new System.Drawing.Point(470, 324);
         txtGhiChuTrangThai.MaxLength = 500;
         txtGhiChuTrangThai.Name = "txtGhiChuTrangThai";
-        txtGhiChuTrangThai.PlaceholderText = "Ghi chú lưu cùng lịch sử khi đổi trạng thái";
         txtGhiChuTrangThai.Size = new System.Drawing.Size(589, 23);
         txtGhiChuTrangThai.TabIndex = 20;
         //

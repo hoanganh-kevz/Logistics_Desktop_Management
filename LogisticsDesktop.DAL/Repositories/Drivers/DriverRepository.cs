@@ -1,8 +1,8 @@
-﻿
+
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Data;
 
 namespace LogisticsDesktop.DAL.Repositories;
@@ -85,7 +85,7 @@ public sealed partial class DriverRepository : IDriverRepository
     /// <summary>Lưu tài xế mới; trả về mã được cấp.</summary>
     public int Add(Driver driver)
     {
-        ArgumentNullException.ThrowIfNull(driver);
+        if (driver is null) throw new ArgumentNullException(nameof(driver));
         ValidateDriver(driver);
         EnsureLicenseNumberNotExists(driver.LicenseNumber);
 
@@ -110,7 +110,7 @@ public sealed partial class DriverRepository : IDriverRepository
     /// <summary>Cập nhật tài xế.</summary>
     public void Update(Driver driver)
     {
-        ArgumentNullException.ThrowIfNull(driver);
+        if (driver is null) throw new ArgumentNullException(nameof(driver));
         ValidateDriver(driver);
 
         EnsureLicenseNumberNotExists(

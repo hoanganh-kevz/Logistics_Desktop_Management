@@ -1,5 +1,6 @@
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.GUI.Helpers;
 using System.ComponentModel;
 
 namespace LogisticsDesktop.GUI.Forms;
@@ -51,7 +52,7 @@ public partial class FrmCustomer
     {
         var totalCount = _customerService.GetCount(_currentKeyword);
         var pageCount = Math.Max(1, (int)Math.Ceiling(totalCount / (double)PageSize));
-        _currentPage = Math.Clamp(_currentPage, 1, pageCount);
+        _currentPage = NumericRangeHelper.Clamp(_currentPage, 1, pageCount);
         BindCustomers(_customerService.GetPage(_currentKeyword, _currentPage, PageSize));
         lblPageInfo.Text = $"Trang {_currentPage}/{pageCount} · {totalCount} khách hàng";
         btnPreviousPage.Enabled = _currentPage > 1;

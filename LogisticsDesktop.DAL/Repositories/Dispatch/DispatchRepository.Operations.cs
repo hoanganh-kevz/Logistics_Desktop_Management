@@ -2,7 +2,7 @@ using System.Data;
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace LogisticsDesktop.DAL.Repositories;
 
@@ -47,7 +47,7 @@ public sealed partial class DispatchRepository
                 RecipientPhone = reader.GetString(6),
                 DeliveryAddress = reader.GetString(7),
                 SequenceNumber = reader.GetInt32(8),
-                Status = Enum.Parse<DeliveryStopStatus>(reader.GetString(9), ignoreCase: false),
+                Status = (DeliveryStopStatus)Enum.Parse(typeof(DeliveryStopStatus), reader.GetString(9), ignoreCase: false),
                 StartedAt = reader.IsDBNull(10) ? null : reader.GetDateTime(10),
                 CompletedAt = reader.IsDBNull(11) ? null : reader.GetDateTime(11),
                 StartedBy = reader.GetString(12),

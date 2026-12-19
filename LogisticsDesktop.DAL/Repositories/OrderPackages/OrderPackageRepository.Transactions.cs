@@ -2,7 +2,7 @@ using System.Data;
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace LogisticsDesktop.DAL.Repositories;
 
@@ -11,7 +11,7 @@ public sealed partial class OrderPackageRepository
     private static Package MapPackage(SqlDataReader reader)
     {
         if (!Enum.TryParse<PackageStatus>(reader.GetString(reader.GetOrdinal("Status")), true, out var status) ||
-            !Enum.IsDefined(status))
+            !Enum.IsDefined(typeof(PackageStatus), status))
         {
             throw new InvalidOperationException("Trạng thái kiện hàng trong cơ sở dữ liệu không hợp lệ.");
         }

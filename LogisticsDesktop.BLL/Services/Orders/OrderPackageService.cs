@@ -124,7 +124,7 @@ public sealed class OrderPackageService : IOrderPackageService
 
     private static void ValidatePackage(Package? package)
     {
-        ArgumentNullException.ThrowIfNull(package);
+        if (package is null) throw new ArgumentNullException(nameof(package));
         EnsureOrderId(package.OrderId);
 
         if (string.IsNullOrWhiteSpace(package.Description) || package.Description.Trim().Length > 250)
@@ -157,7 +157,7 @@ public sealed class OrderPackageService : IOrderPackageService
             throw new ValidationException("Hướng dẫn xử lý tối đa 500 ký tự.");
         }
 
-        if (!Enum.IsDefined(package.Status))
+        if (!Enum.IsDefined(typeof(PackageStatus), package.Status))
         {
             throw new ValidationException("Trạng thái kiện hàng không hợp lệ.");
         }
@@ -165,7 +165,7 @@ public sealed class OrderPackageService : IOrderPackageService
 
     private static void ValidateDetail(OrderDetail? detail)
     {
-        ArgumentNullException.ThrowIfNull(detail);
+        if (detail is null) throw new ArgumentNullException(nameof(detail));
         EnsureOrderId(detail.OrderId);
 
         if (string.IsNullOrWhiteSpace(detail.ProductName) || detail.ProductName.Trim().Length > 150)

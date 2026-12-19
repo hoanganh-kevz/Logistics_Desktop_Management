@@ -1,5 +1,6 @@
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.GUI.Helpers;
 using System.ComponentModel;
 
 namespace LogisticsDesktop.GUI.Forms;
@@ -102,7 +103,7 @@ public partial class FrmOrder
     {
         var totalCount = _orderService.GetCount(_currentKeyword);
         var pageCount = Math.Max(1, (int)Math.Ceiling(totalCount / (double)PageSize));
-        _currentPage = Math.Clamp(_currentPage, 1, pageCount);
+        _currentPage = NumericRangeHelper.Clamp(_currentPage, 1, pageCount);
         BindOrders(_orderService.GetPage(_currentKeyword, _currentPage, PageSize));
         lblOrderPageInfo.Text = $"Trang {_currentPage}/{pageCount} · {totalCount} đơn hàng";
         btnPreviousOrderPage.Enabled = _currentPage > 1;

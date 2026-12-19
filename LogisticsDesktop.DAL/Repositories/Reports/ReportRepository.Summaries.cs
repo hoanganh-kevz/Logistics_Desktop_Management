@@ -1,8 +1,8 @@
-﻿using LogisticsDesktop.DAL.Database;
+using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
 using LogisticsDesktop.DTO.Reports;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Data;
 
 namespace LogisticsDesktop.DAL.Repositories;
@@ -72,7 +72,7 @@ public sealed partial class ReportRepository
 
     private static OrderStatus ParseOrderStatus(string value)
     {
-        if (!Enum.TryParse<OrderStatus>(value, true, out var status) || !Enum.IsDefined(status))
+        if (!Enum.TryParse<OrderStatus>(value, true, out var status) || !Enum.IsDefined(typeof(OrderStatus), status))
         {
             throw new InvalidOperationException($"Trạng thái đơn hàng '{value}' không hợp lệ trong cơ sở dữ liệu.");
         }

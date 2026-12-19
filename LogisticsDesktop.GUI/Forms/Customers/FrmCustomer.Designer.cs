@@ -310,7 +310,6 @@
             this.txtSearch.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
             this.txtSearch.Location = new System.Drawing.Point(575, 12);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.PlaceholderText = "Tên, SĐT, email hoặc địa chỉ";
             this.txtSearch.Size = new System.Drawing.Size(235, 25);
             this.txtSearch.TabIndex = 5;
             this.txtSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtSearch_KeyDown);

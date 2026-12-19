@@ -4,9 +4,10 @@ Tài liệu này dùng cho người chấm hoặc thành viên nhóm muốn ch�
 
 ## A.1. Chuẩn bị
 
-- Cài .NET 10 SDK và Visual Studio có hỗ trợ Windows Forms trên .NET 10.
+- Cài Visual Studio 2022 17.8 trở lên với workload .NET desktop và .NET Framework 4.8 Developer Pack.
+- Nếu build từ terminal, cài .NET SDK 8; đây là compiler/build tools, còn ứng dụng target .NET Framework 4.8.
 - Cài SQL Server hoặc SQL Server LocalDB; dùng SQL Server Management Studio để chạy script.
-- Clone repository và mở `LogisticsDesktop.slnx` trong Visual Studio.
+- Clone repository và mở `LogisticsDesktop.sln` trong Visual Studio.
 - Kiểm tra instance SQL Server sẽ dùng. Ứng dụng mặc định kết nối `(localdb)\MSSQLLocalDB` bằng Windows Authentication.
 
 ## A.2. Tạo database và dữ liệu mẫu
@@ -43,11 +44,10 @@ Kiểm tra tên instance và tên database trong chuỗi kết nối. Không com
 Trong Visual Studio, chọn `LogisticsDesktop.GUI` làm startup project rồi bấm **F5**. Có thể kiểm tra build bằng PowerShell:
 
 ```powershell
-dotnet build LogisticsDesktop.slnx
-dotnet run --project LogisticsDesktop.GUI/LogisticsDesktop.GUI.csproj
+dotnet build LogisticsDesktop.sln
 ```
 
-Nếu bảng tài khoản chưa có người dùng, màn hình đầu tiên cho phép **tạo tài khoản quản trị viên**. Nhập tên hiển thị, tên đăng nhập và mật khẩu do người chạy tự chọn. Không có mật khẩu mặc định được lưu trong source code. Sau đó đăng nhập bằng tài khoản vừa tạo.
+Chọn `LogisticsDesktop.GUI` làm startup project và bấm **F5** để chạy. Nếu chạy ngoài Visual Studio, mở `LogisticsDesktop.GUI/bin/Debug/net48/LogisticsDesktop.GUI.exe`. Nếu bảng tài khoản chưa có người dùng, màn hình đầu tiên cho phép **tạo tài khoản quản trị viên**. Nhập tên hiển thị, tên đăng nhập và mật khẩu do người chạy tự chọn. Không có mật khẩu mặc định được lưu trong source code. Sau đó đăng nhập bằng tài khoản vừa tạo.
 
 ## A.5. Kịch bản chạy thử nhanh
 
@@ -67,7 +67,7 @@ Dùng dữ liệu thử nghiệm riêng khi thao tác sửa/xóa. Một số tha
 | Không kết nối được database | Kiểm tra SQL Server đang chạy, tên instance trong connection string và quyền Windows Authentication. |
 | Báo thiếu bảng | Chạy `CreateDatabase.sql` trên đúng instance và đúng database mà ứng dụng đang kết nối. |
 | Không thấy dữ liệu mẫu | Chạy các script seed theo thứ tự ở mục A.2, rồi mở lại màn hình. |
-| Không mở được WinForms Designer | Dùng Visual Studio hỗ trợ .NET 10, restore NuGet và build solution trước. |
+| Không mở được WinForms Designer | Mở `LogisticsDesktop.sln` bằng Visual Studio 2022 17.8 trở lên, cài workload .NET desktop và .NET Framework 4.8 Developer Pack, sau đó restore NuGet và build solution. |
 | Báo cáo RDLC không hiển thị | Restore package NuGet, build lại project GUI và kiểm tra file `.rdlc` trong `LogisticsDesktop.GUI/Reports`. |
 
 Trở về [README của dự án](../README.md).

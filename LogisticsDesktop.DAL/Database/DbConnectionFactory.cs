@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace LogisticsDesktop.DAL.Database;
 
@@ -15,7 +15,6 @@ public sealed class DbConnectionFactory
         var configuredConnectionString = Environment.GetEnvironmentVariable(ConnectionStringEnvironmentVariable);
         if (string.IsNullOrWhiteSpace(configuredConnectionString))
         {
-            // Visual Studio can keep an older process environment after the user changes Windows settings.
             configuredConnectionString = Environment.GetEnvironmentVariable(
                 ConnectionStringEnvironmentVariable,
                 EnvironmentVariableTarget.User);

@@ -77,7 +77,7 @@ public sealed class DriverService : IDriverService
     private static void ValidateName(string? name, List<string> errors)
     {
         var fullName = name?.Trim();
-        if (string.IsNullOrWhiteSpace(fullName))
+        if (fullName is null || fullName.Length == 0)
         {
             errors.Add("Tên tài xế là bắt buộc.");
         }
@@ -90,7 +90,7 @@ public sealed class DriverService : IDriverService
     private static void ValidatePhone(string? phone, List<string> errors)
     {
         var phoneNumber = phone?.Trim();
-        if (string.IsNullOrWhiteSpace(phoneNumber))
+        if (phoneNumber is null || phoneNumber.Length == 0)
         {
             errors.Add("Số điện thoại là bắt buộc.");
         }
@@ -117,7 +117,7 @@ public sealed class DriverService : IDriverService
     private static void ValidateLicense(string? license, List<string> errors)
     {
         var licenseNumber = license?.Trim();
-        if (string.IsNullOrWhiteSpace(licenseNumber))
+        if (licenseNumber is null || licenseNumber.Length == 0)
         {
             errors.Add("Số bằng lái là bắt buộc.");
         }

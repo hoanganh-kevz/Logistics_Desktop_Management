@@ -1,8 +1,8 @@
-﻿using System.Data;
+using System.Data;
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace LogisticsDesktop.DAL.Repositories;
 
@@ -22,7 +22,7 @@ public sealed partial class DispatchRepository
         using var reader = command.ExecuteReader();
         if (!reader.Read()) throw new KeyNotFoundException($"Không tìm thấy tuyến có mã {routeId}.");
         var routeDriverId = reader.GetInt32(0);
-        var status = Enum.Parse<DeliveryRouteStatus>(reader.GetString(1), ignoreCase: false);
+        var status = (DeliveryRouteStatus)Enum.Parse(typeof(DeliveryRouteStatus), reader.GetString(1), ignoreCase: false);
         if (status != requiredStatus)
             throw new InvalidOperationException($"Tuyến đang ở trạng thái {status}; thao tác yêu cầu trạng thái {requiredStatus}.");
         return routeDriverId;
@@ -63,7 +63,7 @@ public sealed partial class DispatchRepository
         command.Parameters.Add("@OrderID", SqlDbType.Int).Value = orderId;
         var value = command.ExecuteScalar() as string
             ?? throw new KeyNotFoundException($"Không tìm thấy đơn hàng có mã {orderId}.");
-        return Enum.Parse<OrderStatus>(value, ignoreCase: false);
+        return (OrderStatus)Enum.Parse(typeof(OrderStatus), value, ignoreCase: false);
     }
 
     private static string GetRouteCode(SqlConnection connection, SqlTransaction transaction, int routeId)

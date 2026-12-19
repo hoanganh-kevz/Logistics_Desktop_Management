@@ -1,5 +1,6 @@
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.GUI.Helpers;
 using System.ComponentModel;
 
 namespace LogisticsDesktop.GUI.Forms;
@@ -49,13 +50,13 @@ public partial class FrmOrder
                 return;
             }
 
-            nudTrongLuong.Value = Math.Clamp(
+            nudTrongLuong.Value = NumericRangeHelper.Clamp(
                 packages.Sum(package => package.ActualWeightKg),
                 nudTrongLuong.Minimum,
                 nudTrongLuong.Maximum);
             if (cboKhachHang.SelectedItem is Customer customer)
             {
-                nudPhiVanChuyen.Value = Math.Clamp(
+                nudPhiVanChuyen.Value = NumericRangeHelper.Clamp(
                     _orderService.CalculateShippingFee(BuildOrder(customer), packages),
                     nudPhiVanChuyen.Minimum,
                     nudPhiVanChuyen.Maximum);
@@ -85,7 +86,7 @@ public partial class FrmOrder
                 ? _orderPackageService.GetPackages(selectedOrderId)
                 : Array.Empty<Package>();
             var calculatedFee = _orderService.CalculateShippingFee(BuildOrder(customer), packages);
-            nudPhiVanChuyen.Value = Math.Clamp(calculatedFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
+            nudPhiVanChuyen.Value = NumericRangeHelper.Clamp(calculatedFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
         });
     }
 
@@ -105,9 +106,9 @@ public partial class FrmOrder
         txtDiaChiGiao.Text = order.DeliveryAddress;
         txtGhiChuTrangThai.Clear();
         nudTrongLuong.Value = order.WeightKg.HasValue
-            ? Math.Clamp(order.WeightKg.Value, nudTrongLuong.Minimum, nudTrongLuong.Maximum)
+            ? NumericRangeHelper.Clamp(order.WeightKg.Value, nudTrongLuong.Minimum, nudTrongLuong.Maximum)
             : nudTrongLuong.Minimum;
-        nudPhiVanChuyen.Value = Math.Clamp(order.ShippingFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
+        nudPhiVanChuyen.Value = NumericRangeHelper.Clamp(order.ShippingFee, nudPhiVanChuyen.Minimum, nudPhiVanChuyen.Maximum);
         cboTrangThai.SelectedValue = order.Status;
         cboServiceType.SelectedValue = order.ServiceType;
         LoadDrivers(order.DriverId);

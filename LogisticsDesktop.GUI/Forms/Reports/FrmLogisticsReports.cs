@@ -1,4 +1,5 @@
 using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.GUI.Helpers;
 using LogisticsDesktop.BLL.Services;
 using LogisticsDesktop.DTO.Models;
 using LogisticsDesktop.DTO.Reports;
@@ -15,6 +16,7 @@ public partial class FrmLogisticsReports : Form
     public FrmLogisticsReports()
     {
         InitializeComponent();
+        TextBoxCueBanner.Set(txtKeyword, "Nhập từ khóa tìm kiếm");
         ConfigureGrid();
     }
 

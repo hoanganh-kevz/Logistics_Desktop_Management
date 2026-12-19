@@ -142,7 +142,7 @@ public sealed class InventoryService : IInventoryService
             errors.Add("Vui lòng chọn kho.");
         if (movement.ItemId <= 0)
             errors.Add("Vui lòng chọn mặt hàng.");
-        if (!Enum.IsDefined(movement.Type))
+        if (!Enum.IsDefined(typeof(InventoryMovementType), movement.Type))
             errors.Add("Loại giao dịch kho không hợp lệ.");
         if (movement.Quantity <= 0 ||
             movement.Quantity > 999_999_999_999_999.999m ||
@@ -170,7 +170,7 @@ public sealed class InventoryService : IInventoryService
 
     private static void ValidateRequiredLength(string? value, string label, int maxLength, ICollection<string> errors)
     {
-        if (string.IsNullOrWhiteSpace(value))
+        if (value is null || value.Trim().Length == 0)
             errors.Add($"{label} là bắt buộc.");
         else if (value.Trim().Length > maxLength)
             errors.Add($"{label} không được vượt quá {maxLength} ký tự.");

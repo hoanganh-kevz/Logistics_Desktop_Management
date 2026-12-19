@@ -35,7 +35,7 @@ public partial class FrmMain : Form
         : this()
     {
         _currentUser = currentUser ?? throw new ArgumentNullException(nameof(currentUser));
-        ArgumentNullException.ThrowIfNull(services);
+        if (services is null) throw new ArgumentNullException(nameof(services));
         _userAccountService = services.UserAccountService;
         _customerService = services.CustomerService;
         _orderService = services.OrderService;

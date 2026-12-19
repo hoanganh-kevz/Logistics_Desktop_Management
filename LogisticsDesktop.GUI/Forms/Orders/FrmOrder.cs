@@ -1,4 +1,5 @@
 using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.GUI.Helpers;
 using LogisticsDesktop.DTO.Models;
 using System.ComponentModel;
 
@@ -19,6 +20,9 @@ public partial class FrmOrder : Form
     public FrmOrder()
     {
         InitializeComponent();
+        TextBoxCueBanner.Set(txtMaVanDon, "Tự tạo khi thêm đơn hàng");
+        TextBoxCueBanner.Set(txtTimKiem, "Mã đơn, khách hàng, người nhận...");
+        TextBoxCueBanner.Set(txtGhiChuTrangThai, "Ghi chú lưu cùng lịch sử khi đổi trạng thái");
         Load += FrmOrder_Load;
     }
 

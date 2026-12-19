@@ -1,7 +1,7 @@
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Data;
 
 namespace LogisticsDesktop.DAL.Repositories;
@@ -115,7 +115,7 @@ public sealed partial class OrderRepository
     private static ShippingServiceType ParseServiceType(string serviceTypeValue)
     {
         if (!Enum.TryParse<ShippingServiceType>(serviceTypeValue, ignoreCase: true, out var serviceType) ||
-            !Enum.IsDefined(serviceType))
+            !Enum.IsDefined(typeof(ShippingServiceType), serviceType))
         {
             throw new InvalidOperationException($"Loại dịch vụ '{serviceTypeValue}' không hợp lệ trong cơ sở dữ liệu.");
         }

@@ -1,7 +1,7 @@
-﻿using LogisticsDesktop.DAL.Database;
+using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Data;
 
 namespace LogisticsDesktop.DAL.Repositories;
@@ -67,7 +67,7 @@ public sealed partial class CustomerRepository
         command.Parameters.Add("@CustomerName", SqlDbType.NVarChar, 100).Value = customer.FullName.Trim();
         command.Parameters.Add("@Phone", SqlDbType.NVarChar, 20).Value = customer.PhoneNumber.Trim();
         command.Parameters.Add("@Email", SqlDbType.NVarChar, 254).Value =
-            string.IsNullOrWhiteSpace(customer.Email) ? DBNull.Value : customer.Email.Trim();
+            customer.Email is null || customer.Email.Trim().Length == 0 ? DBNull.Value : customer.Email.Trim();
         command.Parameters.Add("@Address", SqlDbType.NVarChar, 255).Value = customer.Address.Trim();
     }
 

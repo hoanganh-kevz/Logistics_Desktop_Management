@@ -35,11 +35,11 @@ public sealed partial class OrderService
     private static void ValidateOrderCode(string? code, bool required, List<string> errors)
     {
         var orderCode = code?.Trim();
-        if (required && string.IsNullOrWhiteSpace(orderCode))
+        if (required && (orderCode is null || orderCode.Length == 0))
         {
             errors.Add("Mã đơn hàng là bắt buộc.");
         }
-        else if (!string.IsNullOrWhiteSpace(orderCode) && orderCode.Length > MaxOrderCodeLength)
+        else if (orderCode is not null && orderCode.Length > MaxOrderCodeLength)
         {
             errors.Add($"Mã đơn hàng không được vượt quá {MaxOrderCodeLength} ký tự.");
         }
@@ -52,17 +52,18 @@ public sealed partial class OrderService
             errors.Add("Khách hàng của đơn hàng phải có mã lớn hơn 0.");
         }
 
-        if (string.IsNullOrWhiteSpace(order.RecipientName))
+        var recipientName = order.RecipientName?.Trim();
+        if (recipientName is null || recipientName.Length == 0)
         {
             errors.Add("Tên người nhận là bắt buộc.");
         }
-        else if (order.RecipientName.Trim().Length > 100)
+        else if (recipientName.Length > 100)
         {
             errors.Add("Tên người nhận không được vượt quá 100 ký tự.");
         }
 
         var recipientPhone = order.RecipientPhone?.Trim();
-        if (string.IsNullOrWhiteSpace(recipientPhone))
+        if (recipientPhone is null || recipientPhone.Length == 0)
         {
             errors.Add("Số điện thoại người nhận là bắt buộc.");
         }
@@ -90,12 +91,12 @@ public sealed partial class OrderService
             errors.Add("Phí vận chuyển không được nhỏ hơn 0.");
         }
 
-        if (!Enum.IsDefined(order.Status))
+        if (!Enum.IsDefined(typeof(OrderStatus), order.Status))
         {
             errors.Add("Trạng thái đơn hàng không hợp lệ.");
         }
 
-        if (!Enum.IsDefined(order.ServiceType))
+        if (!Enum.IsDefined(typeof(ShippingServiceType), order.ServiceType))
         {
             errors.Add("Loại dịch vụ vận chuyển không hợp lệ.");
         }
@@ -104,7 +105,7 @@ public sealed partial class OrderService
     private static void ValidateAddress(string? address, string fieldName, ICollection<string> errors)
     {
         var trimmedAddress = address?.Trim();
-        if (string.IsNullOrWhiteSpace(trimmedAddress))
+        if (trimmedAddress is null || trimmedAddress.Length == 0)
         {
             errors.Add($"{fieldName} là bắt buộc.");
         }

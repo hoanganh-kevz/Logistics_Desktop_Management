@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using LogisticsDesktop.BLL.Interfaces;
 using LogisticsDesktop.DTO.Models;
+using LogisticsDesktop.GUI.Helpers;
 
 namespace LogisticsDesktop.GUI.Forms;
 
@@ -129,7 +130,7 @@ public partial class FrmOrderPackages : Form
         nudWidth.Value = package.WidthCm;
         nudHeight.Value = package.HeightCm;
         chkFragile.Checked = package.IsFragile;
-        nudDeclaredValue.Value = Math.Clamp(package.DeclaredValue, nudDeclaredValue.Minimum, nudDeclaredValue.Maximum);
+        nudDeclaredValue.Value = NumericRangeHelper.Clamp(package.DeclaredValue, nudDeclaredValue.Minimum, nudDeclaredValue.Maximum);
         txtCategory.Text = package.ItemCategory;
         txtHandling.Text = package.HandlingInstructions;
         txtPackageId.Text = package.Id.ToString();

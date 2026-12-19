@@ -17,9 +17,9 @@ Các màn hình quản lý dữ liệu có tìm kiếm, kiểm tra đầu vào v
 
 ## Công nghệ và kiến trúc
 
-- **C# / .NET 10, Windows Forms:** giao diện được tổ chức bằng các Form có `.cs`, `.Designer.cs` và `.resx`.
-- **SQL Server, ADO.NET:** truy vấn có tham số bằng `Microsoft.Data.SqlClient`; các thao tác liên quan nhiều bảng dùng transaction.
-- **RDLC và ReportViewerCore.WinForms:** xem và in báo cáo.
+- **C# / .NET Framework 4.8, Windows Forms:** giao diện được tổ chức bằng các Form có `.cs`, `.Designer.cs` và `.resx`.
+- **SQL Server, ADO.NET:** truy vấn có tham số bằng `System.Data.SqlClient`; các thao tác liên quan nhiều bảng dùng transaction.
+- **RDLC và Microsoft ReportViewer:** xem và in báo cáo bằng package `Microsoft.ReportingServices.ReportViewerControl.Winforms`.
 - **GUI – BLL – DAL – DTO:** GUI xử lý tương tác; BLL kiểm tra quy tắc nghiệp vụ; DAL truy cập SQL Server; DTO truyền dữ liệu giữa các lớp.
 
 ```mermaid
@@ -58,9 +58,9 @@ Chi tiết từng commit và phần việc có thể xem tại [lịch sử Git]
 
 ## Chạy thử
 
-Yêu cầu: **Windows**, **.NET 10 SDK**, **Visual Studio hỗ trợ .NET 10/WinForms Designer**, và **SQL Server hoặc SQL Server LocalDB**.
+Yêu cầu: **Windows**, **Visual Studio 2022 17.8 trở lên** với workload .NET desktop, **.NET Framework 4.8 Developer Pack** và **SQL Server hoặc SQL Server LocalDB**. Cả bốn project ứng dụng đều target `net48`. SDK 8 trong `global.json` chỉ cung cấp compiler/build tools; nó không phải runtime target của ứng dụng.
 
-1. Clone repository và mở `LogisticsDesktop.slnx`.
+1. Clone repository và mở `LogisticsDesktop.sln` trong Visual Studio.
 2. Chạy `Database/CreateDatabase.sql` trên SQL Server để tạo `LogisticsDesktopDB`.
 3. Chạy các script dữ liệu mẫu theo thứ tự trong [Phụ lục A – Hướng dẫn cài đặt và chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md).
 4. Đặt `LogisticsDesktop.GUI` làm startup project, build và chạy. Lần đầu ứng dụng sẽ yêu cầu tạo tài khoản quản trị viên nếu database chưa có tài khoản.

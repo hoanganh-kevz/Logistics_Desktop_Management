@@ -1,6 +1,0 @@
-<Solution>
-  <Project Path="LogisticsDesktop.GUI\LogisticsDesktop.GUI.csproj" />
-  <Project Path="LogisticsDesktop.BLL\LogisticsDesktop.BLL.csproj" />
-  <Project Path="LogisticsDesktop.DAL\LogisticsDesktop.DAL.csproj" />
-  <Project Path="LogisticsDesktop.DTO\LogisticsDesktop.DTO.csproj" />
-</Solution>

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using LogisticsDesktop.BLL.Interfaces;
@@ -64,7 +64,7 @@ public sealed partial class UserAccountService
         {
             return _repository.Add(account, hash, salt, PasswordIterations);
         }
-        catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (System.Data.SqlClient.SqlException ex) when (ex.Number is 2601 or 2627)
         {
             throw new ValidationException("Tên đăng nhập hoặc tài xế này đã được gán cho một tài khoản.", ex);
         }
@@ -108,7 +108,7 @@ public sealed partial class UserAccountService
 
     private static void ValidateRoleAndDriver(UserRole role, int? driverId)
     {
-        if (!Enum.IsDefined(role))
+        if (!Enum.IsDefined(typeof(UserRole), role))
         {
             throw new ValidationException("Vai trò tài khoản không hợp lệ.");
         }
@@ -126,12 +126,20 @@ public sealed partial class UserAccountService
 
     private static (byte[] Salt, byte[] Hash) CreatePasswordHash(string password)
     {
-        var salt = RandomNumberGenerator.GetBytes(SaltSize);
+        var salt = new byte[SaltSize];
+        using (var randomNumberGenerator = RandomNumberGenerator.Create())
+        {
+            randomNumberGenerator.GetBytes(salt);
+        }
+
         return (salt, HashPassword(password, salt, PasswordIterations));
     }
 
-    private static byte[] HashPassword(string password, byte[] salt, int iterations) =>
-        Rfc2898DeriveBytes.Pbkdf2(password, salt, iterations, HashAlgorithmName.SHA256, HashSize);
+    private static byte[] HashPassword(string password, byte[] salt, int iterations)
+    {
+        using var passwordDeriver = new Rfc2898DeriveBytes(password, salt, iterations, HashAlgorithmName.SHA256);
+        return passwordDeriver.GetBytes(HashSize);
+    }
 
     private static bool VerifyPassword(string password, byte[] salt, int iterations, byte[] expectedHash)
     {
@@ -141,6 +149,17 @@ public sealed partial class UserAccountService
         }
 
         var actualHash = HashPassword(password, salt, iterations);
-        return CryptographicOperations.FixedTimeEquals(actualHash, expectedHash);
+        return AreEqualInFixedTime(actualHash, expectedHash);
+    }
+
+    private static bool AreEqualInFixedTime(byte[] actualHash, byte[] expectedHash)
+    {
+        var difference = actualHash.Length ^ expectedHash.Length;
+        for (var index = 0; index < actualHash.Length; index++)
+        {
+            difference |= actualHash[index] ^ expectedHash[index];
+        }
+
+        return difference == 0;
     }
 }

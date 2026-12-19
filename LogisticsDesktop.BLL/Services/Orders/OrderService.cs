@@ -49,10 +49,10 @@ public sealed partial class OrderService : IOrderService
     /// <summary>Kiểm tra rồi tạo đơn và trạng thái ban đầu; trả về mã đơn.</summary>
     public int Add(Order order)
     {
-        ArgumentNullException.ThrowIfNull(order);
+        if (order is null) throw new ArgumentNullException(nameof(order));
         if (string.IsNullOrWhiteSpace(order.OrderCode))
         {
-            order.OrderCode = $"ORD-{Guid.NewGuid():N}"[..16].ToUpperInvariant();
+            order.OrderCode = $"ORD-{Guid.NewGuid():N}".Substring(0, 16).ToUpperInvariant();
         }
 
         EnsureValid(order);
@@ -90,10 +90,10 @@ public sealed partial class OrderService : IOrderService
     /// <summary>Tính phí vận chuyển từ thông tin đơn và các kiện.</summary>
     public decimal CalculateShippingFee(Order order, IReadOnlyCollection<Package> packages)
     {
-        ArgumentNullException.ThrowIfNull(order);
-        ArgumentNullException.ThrowIfNull(packages);
+        if (order is null) throw new ArgumentNullException(nameof(order));
+        if (packages is null) throw new ArgumentNullException(nameof(packages));
 
-        if (!Enum.IsDefined(order.ServiceType))
+        if (!Enum.IsDefined(typeof(ShippingServiceType), order.ServiceType))
         {
             throw new ValidationException("Loại dịch vụ vận chuyển không hợp lệ.");
         }

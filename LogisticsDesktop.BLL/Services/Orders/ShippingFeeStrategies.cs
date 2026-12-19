@@ -63,8 +63,8 @@ public sealed class ShippingFeeCalculator : IShippingFeeCalculator
     /// <summary>Chọn chiến lược theo loại dịch vụ của đơn rồi tính phí.</summary>
     public decimal CalculateFee(Order order, IReadOnlyCollection<Package> packages)
     {
-        ArgumentNullException.ThrowIfNull(order);
-        ArgumentNullException.ThrowIfNull(packages);
+        if (order is null) throw new ArgumentNullException(nameof(order));
+        if (packages is null) throw new ArgumentNullException(nameof(packages));
 
         if (!_strategies.TryGetValue(order.ServiceType, out var strategy))
         {

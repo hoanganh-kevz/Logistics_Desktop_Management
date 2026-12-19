@@ -1,6 +1,6 @@
 using System.Data;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace LogisticsDesktop.DAL.Repositories;
 
@@ -63,7 +63,7 @@ public sealed partial class OrderRepository
         if (previousStatus == order.Status)
             return;
 
-        var historyNote = string.IsNullOrWhiteSpace(note) ? "Cập nhật trạng thái đơn hàng." : note.Trim();
+        var historyNote = note is null || note.Trim().Length == 0 ? "Cập nhật trạng thái đơn hàng." : note.Trim();
         InsertStatusHistory(connection, transaction, order.Id, previousStatus, order.Status, historyNote);
     }
 }

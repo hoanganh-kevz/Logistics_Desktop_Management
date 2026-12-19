@@ -88,7 +88,7 @@ public sealed class CustomerService : ICustomerService
     private static void ValidateName(string? name, List<string> errors)
     {
         var fullName = name?.Trim();
-        if (string.IsNullOrWhiteSpace(fullName))
+        if (fullName is null || fullName.Length == 0)
         {
             errors.Add("Tên khách hàng là bắt buộc.");
         }
@@ -101,7 +101,7 @@ public sealed class CustomerService : ICustomerService
     private static void ValidatePhone(string? phone, List<string> errors)
     {
         var phoneNumber = phone?.Trim();
-        if (string.IsNullOrWhiteSpace(phoneNumber))
+        if (phoneNumber is null || phoneNumber.Length == 0)
         {
             errors.Add("Số điện thoại là bắt buộc.");
         }
@@ -119,7 +119,7 @@ public sealed class CustomerService : ICustomerService
     private static void ValidateEmail(string? value, List<string> errors)
     {
         var email = value?.Trim();
-        if (!string.IsNullOrWhiteSpace(email) && !new EmailAddressAttribute().IsValid(email))
+        if (email is { Length: > 0 } && !new EmailAddressAttribute().IsValid(email))
         {
             errors.Add("Địa chỉ email không hợp lệ.");
         }
@@ -128,7 +128,7 @@ public sealed class CustomerService : ICustomerService
     private static void ValidateAddress(string? value, List<string> errors)
     {
         var address = value?.Trim();
-        if (string.IsNullOrWhiteSpace(address))
+        if (address is null || address.Length == 0)
         {
             errors.Add("Địa chỉ khách hàng là bắt buộc.");
         }

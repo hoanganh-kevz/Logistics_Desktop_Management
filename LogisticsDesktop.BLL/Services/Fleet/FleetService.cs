@@ -54,9 +54,9 @@ public sealed class FleetService : IFleetService
             !Regex.IsMatch(vehicle.LicensePlate.Trim(), @"^[\p{L}\p{N} .-]+$", RegexOptions.CultureInvariant))
             errors.Add("Biển số xe chứa ký tự không hợp lệ.");
 
-        if (!Enum.IsDefined(vehicle.Type))
+        if (!Enum.IsDefined(typeof(VehicleType), vehicle.Type))
             errors.Add("Loại phương tiện không hợp lệ.");
-        if (!Enum.IsDefined(vehicle.Status))
+        if (!Enum.IsDefined(typeof(VehicleStatus), vehicle.Status))
             errors.Add("Trạng thái phương tiện không hợp lệ.");
         if ((vehicle.MakeModel?.Trim().Length ?? 0) > 100)
             errors.Add("Hãng và mẫu xe không được vượt quá 100 ký tự.");
@@ -82,7 +82,7 @@ public sealed class FleetService : IFleetService
         var errors = new List<string>();
         if (vehicleId <= 0) errors.Add("Vui lòng chọn phương tiện.");
         if (driverId <= 0) errors.Add("Vui lòng chọn tài xế.");
-        if (string.IsNullOrWhiteSpace(assignedBy) || assignedBy.Trim().Length > 100)
+        if (assignedBy is null || assignedBy.Trim().Length == 0 || assignedBy.Trim().Length > 100)
             errors.Add("Tên người phân công là bắt buộc và không quá 100 ký tự.");
         if ((note?.Length ?? 0) > 500) errors.Add("Ghi chú phân công không được vượt quá 500 ký tự.");
         return errors.AsReadOnly();
@@ -134,8 +134,8 @@ public sealed class FleetService : IFleetService
             return new[] { "Thông tin bảo trì không được để trống." };
 
         if (maintenance.VehicleId <= 0) errors.Add("Vui lòng chọn phương tiện cần bảo trì.");
-        if (!Enum.IsDefined(maintenance.Type)) errors.Add("Loại bảo trì không hợp lệ.");
-        if (!Enum.IsDefined(maintenance.Status)) errors.Add("Trạng thái bảo trì không hợp lệ.");
+        if (!Enum.IsDefined(typeof(VehicleMaintenanceType), maintenance.Type)) errors.Add("Loại bảo trì không hợp lệ.");
+        if (!Enum.IsDefined(typeof(VehicleMaintenanceStatus), maintenance.Status)) errors.Add("Trạng thái bảo trì không hợp lệ.");
         ValidateRequired(maintenance.Description, "Nội dung bảo trì", 250, errors);
         if (maintenance.OdometerKm < 0 || maintenance.OdometerKm > 9_999_999_999.99m ||
             decimal.Round(maintenance.OdometerKm, 2) != maintenance.OdometerKm)
@@ -147,7 +147,7 @@ public sealed class FleetService : IFleetService
             errors.Add("Ngày bảo dưỡng tiếp theo không thể trước ngày bảo trì hiện tại.");
         if (maintenance.Status == VehicleMaintenanceStatus.Completed && maintenance.ServiceDate.Date > DateTime.Today)
             errors.Add("Phiếu bảo trì đã hoàn tất không thể có ngày bảo trì trong tương lai.");
-        if (string.IsNullOrWhiteSpace(maintenance.RecordedBy) || maintenance.RecordedBy.Trim().Length > 100)
+        if (maintenance.RecordedBy is null || maintenance.RecordedBy.Trim().Length == 0 || maintenance.RecordedBy.Trim().Length > 100)
             errors.Add("Tên nhân viên ghi nhận là bắt buộc và không quá 100 ký tự.");
         if ((maintenance.Note?.Length ?? 0) > 500)
             errors.Add("Ghi chú bảo trì không được vượt quá 500 ký tự.");
@@ -173,7 +173,7 @@ public sealed class FleetService : IFleetService
 
     private static void ValidateRequired(string? value, string name, int maxLength, ICollection<string> errors)
     {
-        if (string.IsNullOrWhiteSpace(value)) errors.Add($"{name} là bắt buộc.");
+        if (value is null || value.Trim().Length == 0) errors.Add($"{name} là bắt buộc.");
         else if (value.Trim().Length > maxLength) errors.Add($"{name} không được vượt quá {maxLength} ký tự.");
     }
 

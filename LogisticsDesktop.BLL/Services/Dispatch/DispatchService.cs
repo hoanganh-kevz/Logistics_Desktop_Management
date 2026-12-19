@@ -70,7 +70,7 @@ public sealed class DispatchService : IDispatchService
         EnsureValid(ValidateRoute(actor, assignmentId, plannedStart, orderIds, notes));
         var route = new DeliveryRoute
         {
-            Code = $"RT-{DateTime.UtcNow:yyyyMMddHHmmss}-{Guid.NewGuid():N}"[..40],
+            Code = $"RT-{DateTime.UtcNow:yyyyMMddHHmmss}-{Guid.NewGuid():N}".Substring(0, 40),
             AssignmentId = assignmentId,
             PlannedStart = plannedStart,
             Status = DeliveryRouteStatus.Planned,

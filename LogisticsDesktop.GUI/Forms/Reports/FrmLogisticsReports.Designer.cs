@@ -129,7 +129,6 @@ partial class FrmLogisticsReports
         txtKeyword.Location = new Point(126, 141);
         txtKeyword.MaxLength = 100;
         txtKeyword.Name = "txtKeyword";
-        txtKeyword.PlaceholderText = "Nhập từ khóa tìm kiếm";
         txtKeyword.Size = new Size(300, 27);
         txtKeyword.TabIndex = 8;
         txtKeyword.KeyDown += txtKeyword_KeyDown;

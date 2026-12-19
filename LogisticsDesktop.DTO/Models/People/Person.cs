@@ -41,7 +41,7 @@ public abstract class Person
     public void UpdateContact(string phoneNumber, string? email, string address)
     {
         PhoneNumber = phoneNumber?.Trim() ?? string.Empty;
-        Email = string.IsNullOrWhiteSpace(email) ? null : email.Trim();
+        Email = email is null || email.Trim().Length == 0 ? null : email.Trim();
         Address = address?.Trim() ?? string.Empty;
     }
 }

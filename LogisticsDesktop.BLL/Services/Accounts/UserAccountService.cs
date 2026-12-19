@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using LogisticsDesktop.BLL.Interfaces;
@@ -14,7 +14,11 @@ public sealed partial class UserAccountService : IUserAccountService
     private const int HashSize = 32;
     private const int FailedAttemptLimit = 5;
     private static readonly TimeSpan LockoutDuration = TimeSpan.FromMinutes(15);
-    private static readonly byte[] DummySalt = Convert.FromHexString("26A9236B7CC92EACD80832C685E11E54");
+    private static readonly byte[] DummySalt =
+    {
+        0x26, 0xA9, 0x23, 0x6B, 0x7C, 0xC9, 0x2E, 0xAC,
+        0xD8, 0x08, 0x32, 0xC6, 0x85, 0xE1, 0x1E, 0x54
+    };
 
     private readonly IUserAccountRepository _repository;
 
@@ -45,7 +49,7 @@ public sealed partial class UserAccountService : IUserAccountService
         {
             return _repository.AddInitialAdministrator(administrator, hash, salt, PasswordIterations);
         }
-        catch (Microsoft.Data.SqlClient.SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (System.Data.SqlClient.SqlException ex) when (ex.Number is 2601 or 2627)
         {
             throw new ValidationException("Tên đăng nhập này đã tồn tại.", ex);
         }

@@ -1,7 +1,7 @@
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Data;
 
 namespace LogisticsDesktop.DAL.Repositories;
@@ -48,7 +48,7 @@ public sealed partial class OrderRepository
     private static OrderStatus ParseStatus(string statusValue)
     {
         if (!Enum.TryParse<OrderStatus>(statusValue, ignoreCase: true, out var status)
-            || !Enum.IsDefined(status))
+            || !Enum.IsDefined(typeof(OrderStatus), status))
         {
             throw new InvalidOperationException($"Trạng thái đơn hàng '{statusValue}' không hợp lệ trong cơ sở dữ liệu.");
         }

@@ -1,8 +1,8 @@
-﻿using LogisticsDesktop.DAL.Database;
+using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
 using LogisticsDesktop.DTO.Reports;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Data;
 
 namespace LogisticsDesktop.DAL.Repositories;
@@ -136,7 +136,7 @@ public sealed partial class ReportRepository : IReportRepository
         while (reader.Read())
         {
             if (!Enum.TryParse<OrderStatus>(reader.GetString(reader.GetOrdinal("Status")), true, out var status)
-                || !Enum.IsDefined(status))
+                || !Enum.IsDefined(typeof(OrderStatus), status))
             {
                 throw new InvalidOperationException("Cơ sở dữ liệu chứa trạng thái đơn hàng không hợp lệ.");
             }

@@ -1,4 +1,5 @@
 using LogisticsDesktop.BLL.Interfaces;
+using LogisticsDesktop.GUI.Helpers;
 using LogisticsDesktop.DTO.Models;
 using System.ComponentModel;
 
@@ -14,6 +15,7 @@ public partial class FrmCustomer : Form
     public FrmCustomer()
     {
         InitializeComponent();
+        TextBoxCueBanner.Set(txtSearch, "Tên, SĐT, email hoặc địa chỉ");
         ConfigureGrid();
     }
 

@@ -2,7 +2,7 @@ using System.Data;
 using LogisticsDesktop.DAL.Database;
 using LogisticsDesktop.DAL.Interfaces;
 using LogisticsDesktop.DTO.Models;
-using Microsoft.Data.SqlClient;
+using System.Data.SqlClient;
 
 namespace LogisticsDesktop.DAL.Repositories;
 
@@ -13,11 +13,11 @@ public sealed partial class FleetRepository
         Id = reader.GetInt32(0),
         Code = reader.GetString(1),
         LicensePlate = reader.GetString(2),
-        Type = Enum.Parse<VehicleType>(reader.GetString(3), ignoreCase: false),
+        Type = (VehicleType)Enum.Parse(typeof(VehicleType), reader.GetString(3), ignoreCase: false),
         MakeModel = reader.GetString(4),
         CapacityKg = reader.GetDecimal(5),
         OdometerKm = reader.GetDecimal(6),
-        Status = Enum.Parse<VehicleStatus>(reader.GetString(7), ignoreCase: false),
+        Status = (VehicleStatus)Enum.Parse(typeof(VehicleStatus), reader.GetString(7), ignoreCase: false),
         Notes = reader.GetString(8),
         CurrentDriverName = reader.GetString(9)
     };
