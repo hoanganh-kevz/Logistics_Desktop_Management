@@ -126,7 +126,7 @@ public partial class FrmDispatch
         grid.MultiSelect = false;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+        grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
         grid.BackgroundColor = Color.White;
         grid.RowHeadersVisible = false;
     }

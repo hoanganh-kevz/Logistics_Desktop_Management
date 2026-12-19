@@ -22,6 +22,7 @@ public partial class FrmMain : Form
     public FrmMain()
     {
         InitializeComponent();
+        FormClosing += FrmMain_FormClosing;
         _currentUser = new UserAccount
         {
             Id = 1,

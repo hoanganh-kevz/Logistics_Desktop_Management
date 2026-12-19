@@ -157,4 +157,18 @@ public partial class FrmInventory : Form
             RunSafely(LoadBalances);
     }
 
+    private void btnWarehouseUpdate_Click_1(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblSku_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblMovementNote_Click(object sender, EventArgs e)
+    {
+
+    }
 }

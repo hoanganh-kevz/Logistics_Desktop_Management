@@ -170,7 +170,7 @@ partial class FrmUserManagement
         //
         btnToggleActive.Location = new Point(22, 486);
         btnToggleActive.Name = "btnToggleActive";
-        btnToggleActive.Size = new Size(238, 42);
+        btnToggleActive.Size = new System.Drawing.Size(188, 27);
         btnToggleActive.TabIndex = 7;
         btnToggleActive.Text = "Khóa / mở tài khoản đã chọn";
         btnToggleActive.UseVisualStyleBackColor = true;
@@ -178,9 +178,9 @@ partial class FrmUserManagement
         //
         // btnResetPassword
         //
-        btnResetPassword.Location = new System.Drawing.Point(272, 486);
+        btnResetPassword.Location = new System.Drawing.Point(219, 486);
         btnResetPassword.Name = "btnResetPassword";
-        btnResetPassword.Size = new Size(238, 42);
+        btnResetPassword.Size = new System.Drawing.Size(188, 27);
         btnResetPassword.TabIndex = 8;
         btnResetPassword.Text = "Đặt lại mật khẩu đã chọn";
         btnResetPassword.UseVisualStyleBackColor = true;
@@ -188,9 +188,9 @@ partial class FrmUserManagement
         //
         // btnRefresh
         //
-        btnRefresh.Location = new System.Drawing.Point(522, 486);
+        btnRefresh.Location = new System.Drawing.Point(422, 486);
         btnRefresh.Name = "btnRefresh";
-        btnRefresh.Size = new System.Drawing.Size(150, 42);
+        btnRefresh.Size = new System.Drawing.Size(135, 27);
         btnRefresh.TabIndex = 9;
         btnRefresh.Text = "Làm mới";
         btnRefresh.UseVisualStyleBackColor = true;
@@ -211,7 +211,7 @@ partial class FrmUserManagement
         AcceptButton = btnCreate;
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1142, 548);
+        ClientSize = new Size(1180, 600);
         Controls.Add(btnClose);
         Controls.Add(btnRefresh);
         Controls.Add(btnResetPassword);

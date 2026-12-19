@@ -66,6 +66,24 @@ public partial class FrmMain
         Close();
     }
 
+    /// <summary>Yêu cầu xác nhận trước khi đóng ứng dụng từ cửa sổ chính.</summary>
+    private void FrmMain_FormClosing(object? sender, FormClosingEventArgs e)
+    {
+        if (e.CloseReason != CloseReason.UserClosing)
+        {
+            return;
+        }
+
+        var result = MessageBox.Show(
+            this,
+            "Bạn có chắc chắn muốn thoát khỏi ứng dụng không?",
+            "Xác nhận thoát",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2);
+        e.Cancel = result != DialogResult.Yes;
+    }
+
     private void ShowDatabaseError(Exception ex)
     {
         MessageBox.Show(

@@ -193,14 +193,14 @@ partial class FrmLogisticsReports
         dgvReport.ReadOnly = true;
         dgvReport.RowHeadersVisible = false;
         dgvReport.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvReport.Size = new System.Drawing.Size(997, 536);
+        dgvReport.Size = new System.Drawing.Size(1224, 456);
         dgvReport.TabIndex = 12;
         //
         // FrmLogisticsReports
         //
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new System.Drawing.Size(959, 800);
+        ClientSize = new System.Drawing.Size(1280, 720);
         Controls.Add(dgvReport);
         Controls.Add(lblSummary);
         Controls.Add(btnExport);
@@ -215,7 +215,7 @@ partial class FrmLogisticsReports
         Controls.Add(cboReportType);
         Controls.Add(lblReportType);
         Controls.Add(lblTitle);
-        MinimumSize = new Size(1080, 650);
+        MinimumSize = new Size(1080, 680);
         Name = "FrmLogisticsReports";
         StartPosition = FormStartPosition.CenterParent;
         Text = "Báo cáo Logistics";

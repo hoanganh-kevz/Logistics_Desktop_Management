@@ -361,15 +361,16 @@ partial class FrmMain
         //
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1429, 871);
+        ClientSize = new Size(1280, 800);
         Controls.Add(panelContent);
         Controls.Add(panelSidebar);
         Controls.Add(panelHeader);
         Margin = new Padding(3, 4, 3, 4);
-        MinimumSize = new Size(1050, 780);
+        MinimumSize = new Size(1050, 720);
         Name = "FrmMain";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Logistics Desktop - Trang chủ";
+        WindowState = FormWindowState.Maximized;
         panelHeader.ResumeLayout(false);
         panelHeader.PerformLayout();
         panelSidebar.ResumeLayout(false);

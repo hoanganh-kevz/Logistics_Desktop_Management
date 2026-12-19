@@ -157,4 +157,38 @@ public partial class FrmFleet : Form
             dgvAssignments.Rows[e.RowIndex].DataBoundItem is VehicleAssignment assignment && assignment.IsActive;
     }
 
+    private void txtVehicleNotes_TextChanged(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblMakeModel_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblVehicleStatus_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void txtAssignmentNote_TextChanged(object sender, EventArgs e)
+    {
+
+    }
+
+    private void btnReleaseAssignment_Click_1(object sender, EventArgs e)
+    {
+
+    }
+
+    private void btnAssignDriver_Click_1(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblMaintenanceType_Click(object sender, EventArgs e)
+    {
+
+    }
 }

@@ -86,328 +86,1088 @@ partial class FrmFleet
 
     private void InitializeComponent()
     {
-        tabMain = new TabControl();
-        tabVehicles = new TabPage();
-        tabAssignments = new TabPage();
-        tabMaintenance = new TabPage();
-        layoutVehicles = new TableLayoutPanel();
-        layoutAssignments = new TableLayoutPanel();
-        layoutMaintenance = new TableLayoutPanel();
-        panelVehicleEditor = new Panel();
-        panelAssignmentEditor = new Panel();
-        panelMaintenanceEditor = new Panel();
-        lblVehicleSearch = new Label();
-        lblVehicleId = new Label();
-        lblVehicleCode = new Label();
-        lblLicensePlate = new Label();
-        lblVehicleType = new Label();
-        lblMakeModel = new Label();
-        lblCapacity = new Label();
-        lblOdometer = new Label();
-        lblVehicleStatus = new Label();
-        lblVehicleNotes = new Label();
-        lblAssignmentVehicle = new Label();
-        lblAssignmentDriver = new Label();
-        lblAssignmentNote = new Label();
-        lblMaintenanceVehicle = new Label();
-        lblMaintenanceType = new Label();
-        lblMaintenanceStatus = new Label();
-        lblServiceDate = new Label();
-        lblNextServiceDate = new Label();
-        lblMaintenanceOdometer = new Label();
-        lblMaintenanceDescription = new Label();
-        lblMaintenanceCost = new Label();
-        lblMaintenanceNote = new Label();
-        txtVehicleSearch = new TextBox();
-        btnVehicleSearch = new Button();
-        btnVehicleRefresh = new Button();
-        txtVehicleId = new TextBox();
-        txtVehicleCode = new TextBox();
-        txtLicensePlate = new TextBox();
-        cboVehicleType = new ComboBox();
-        txtMakeModel = new TextBox();
-        numCapacity = new NumericUpDown();
-        numOdometer = new NumericUpDown();
-        cboVehicleStatus = new ComboBox();
-        txtVehicleNotes = new TextBox();
-        btnVehicleAdd = new Button();
-        btnVehicleUpdate = new Button();
-        btnVehicleClear = new Button();
-        cboAssignmentVehicle = new ComboBox();
-        cboAssignmentDriver = new ComboBox();
-        txtAssignmentNote = new TextBox();
-        btnAssignDriver = new Button();
-        btnReleaseAssignment = new Button();
-        chkShowAssignmentHistory = new CheckBox();
-        cboMaintenanceVehicle = new ComboBox();
-        cboMaintenanceType = new ComboBox();
-        cboMaintenanceStatus = new ComboBox();
-        dtpServiceDate = new DateTimePicker();
-        dtpNextServiceDate = new DateTimePicker();
-        numMaintenanceOdometer = new NumericUpDown();
-        numMaintenanceCost = new NumericUpDown();
-        txtMaintenanceDescription = new TextBox();
-        txtMaintenanceNote = new TextBox();
-        btnMaintenanceAdd = new Button();
-        btnMaintenanceComplete = new Button();
-        btnMaintenanceRefresh = new Button();
-        dgvVehicles = new DataGridView();
-        dgvAssignments = new DataGridView();
-        dgvMaintenance = new DataGridView();
-        colVehicleId = new DataGridViewTextBoxColumn();
-        colVehicleCode = new DataGridViewTextBoxColumn();
-        colLicensePlate = new DataGridViewTextBoxColumn();
-        colVehicleType = new DataGridViewTextBoxColumn();
-        colMakeModel = new DataGridViewTextBoxColumn();
-        colCapacity = new DataGridViewTextBoxColumn();
-        colOdometer = new DataGridViewTextBoxColumn();
-        colVehicleStatus = new DataGridViewTextBoxColumn();
-        colCurrentDriver = new DataGridViewTextBoxColumn();
-        colAssignmentVehicle = new DataGridViewTextBoxColumn();
-        colAssignmentPlate = new DataGridViewTextBoxColumn();
-        colAssignmentDriver = new DataGridViewTextBoxColumn();
-        colAssignedAt = new DataGridViewTextBoxColumn();
-        colAssignedBy = new DataGridViewTextBoxColumn();
-        colAssignmentStatus = new DataGridViewTextBoxColumn();
-        colReleasedAt = new DataGridViewTextBoxColumn();
-        colMaintenanceVehicle = new DataGridViewTextBoxColumn();
-        colMaintenancePlate = new DataGridViewTextBoxColumn();
-        colMaintenanceType = new DataGridViewTextBoxColumn();
-        colMaintenanceDescription = new DataGridViewTextBoxColumn();
-        colServiceDate = new DataGridViewTextBoxColumn();
-        colMaintenanceOdometer = new DataGridViewTextBoxColumn();
-        colMaintenanceCost = new DataGridViewTextBoxColumn();
-        colNextServiceDate = new DataGridViewTextBoxColumn();
-        colMaintenanceStatus = new DataGridViewTextBoxColumn();
-        colMaintenanceRecordedBy = new DataGridViewTextBoxColumn();
-        ((System.ComponentModel.ISupportInitialize)numCapacity).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)numOdometer).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)numMaintenanceOdometer).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)numMaintenanceCost).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dgvVehicles).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dgvAssignments).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dgvMaintenance).BeginInit();
-        tabMain.SuspendLayout();
-        tabVehicles.SuspendLayout();
-        tabAssignments.SuspendLayout();
-        tabMaintenance.SuspendLayout();
-        layoutVehicles.SuspendLayout();
-        layoutAssignments.SuspendLayout();
-        layoutMaintenance.SuspendLayout();
-        panelVehicleEditor.SuspendLayout();
-        panelAssignmentEditor.SuspendLayout();
-        panelMaintenanceEditor.SuspendLayout();
-        SuspendLayout();
-        // Main pages
-        tabMain.Controls.Add(tabVehicles);
-        tabMain.Controls.Add(tabAssignments);
-        tabMain.Controls.Add(tabMaintenance);
-        tabMain.Dock = DockStyle.Fill;
-        tabMain.Font = new Font("Segoe UI", 10F);
-        tabMain.Name = "tabMain";
-        tabMain.SelectedIndex = 0;
-        tabVehicles.Controls.Add(layoutVehicles);
-        tabVehicles.Name = "tabVehicles";
-        tabVehicles.Padding = new Padding(8);
-        tabVehicles.Text = "Phương tiện";
-        tabVehicles.UseVisualStyleBackColor = true;
-        tabAssignments.Controls.Add(layoutAssignments);
-        tabAssignments.Name = "tabAssignments";
-        tabAssignments.Padding = new Padding(8);
-        tabAssignments.Text = "Phân công tài xế";
-        tabAssignments.UseVisualStyleBackColor = true;
-        tabMaintenance.Controls.Add(layoutMaintenance);
-        tabMaintenance.Name = "tabMaintenance";
-        tabMaintenance.Padding = new Padding(8);
-        tabMaintenance.Text = "Bảo trì";
-        tabMaintenance.UseVisualStyleBackColor = true;
-        // Vehicle list and editor
-        layoutVehicles.ColumnCount = 1;
-        layoutVehicles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        layoutVehicles.Controls.Add(panelVehicleEditor, 0, 0);
-        layoutVehicles.Controls.Add(dgvVehicles, 0, 1);
-        layoutVehicles.Dock = DockStyle.Fill;
-        layoutVehicles.RowCount = 2;
-        layoutVehicles.RowStyles.Add(new RowStyle(SizeType.Absolute, 205F));
-        layoutVehicles.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        panelVehicleEditor.Controls.Add(txtVehicleSearch);
-        panelVehicleEditor.Controls.Add(btnVehicleSearch);
-        panelVehicleEditor.Controls.Add(btnVehicleRefresh);
-        panelVehicleEditor.Controls.Add(txtVehicleId);
-        panelVehicleEditor.Controls.Add(txtVehicleCode);
-        panelVehicleEditor.Controls.Add(txtLicensePlate);
-        panelVehicleEditor.Controls.Add(cboVehicleType);
-        panelVehicleEditor.Controls.Add(txtMakeModel);
-        panelVehicleEditor.Controls.Add(numCapacity);
-        panelVehicleEditor.Controls.Add(numOdometer);
-        panelVehicleEditor.Controls.Add(cboVehicleStatus);
-        panelVehicleEditor.Controls.Add(txtVehicleNotes);
-        panelVehicleEditor.Controls.Add(btnVehicleAdd);
-        panelVehicleEditor.Controls.Add(btnVehicleUpdate);
-        panelVehicleEditor.Controls.Add(btnVehicleClear);
-        panelVehicleEditor.Controls.Add(lblVehicleSearch);
-        panelVehicleEditor.Controls.Add(lblVehicleId);
-        panelVehicleEditor.Controls.Add(lblVehicleCode);
-        panelVehicleEditor.Controls.Add(lblLicensePlate);
-        panelVehicleEditor.Controls.Add(lblVehicleType);
-        panelVehicleEditor.Controls.Add(lblMakeModel);
-        panelVehicleEditor.Controls.Add(lblCapacity);
-        panelVehicleEditor.Controls.Add(lblOdometer);
-        panelVehicleEditor.Controls.Add(lblVehicleStatus);
-        panelVehicleEditor.Controls.Add(lblVehicleNotes);
-        panelVehicleEditor.Dock = DockStyle.Fill;
-        // Search row
-        lblVehicleSearch.Location = new Point(16, 8);
-        lblVehicleSearch.Name = "lblVehicleSearch";
-        lblVehicleSearch.Size = new Size(180, 23);
-        lblVehicleSearch.Text = "Tìm xe theo mã, biển số, tài xế";
-        txtVehicleSearch.Location = new Point(205, 7);
-        txtVehicleSearch.Name = "txtVehicleSearch";
-        txtVehicleSearch.Size = new System.Drawing.Size(367, 25);
-        btnVehicleSearch.Location = new System.Drawing.Point(584, 5);
-        btnVehicleSearch.Name = "btnVehicleSearch";
-        btnVehicleSearch.Size = new System.Drawing.Size(138, 34);
-        btnVehicleSearch.Text = "Tìm kiếm";
-        btnVehicleSearch.Click += btnVehicleSearch_Click;
-        btnVehicleRefresh.Location = new System.Drawing.Point(733, 5);
-        btnVehicleRefresh.Name = "btnVehicleRefresh";
-        btnVehicleRefresh.Size = new System.Drawing.Size(150, 34);
-        btnVehicleRefresh.Text = "Làm mới";
-        btnVehicleRefresh.Click += btnVehicleRefresh_Click;
-        // Vehicle fields
-        lblVehicleId.Location = new Point(16, 48); lblVehicleId.Name = "lblVehicleId"; lblVehicleId.Size = new Size(70, 22); lblVehicleId.Text = "ID";
-        txtVehicleId.Location = new Point(16, 72); txtVehicleId.Name = "txtVehicleId"; txtVehicleId.ReadOnly = true; txtVehicleId.Size = new Size(70, 30);
-        lblVehicleCode.Location = new Point(98, 48); lblVehicleCode.Name = "lblVehicleCode"; lblVehicleCode.Size = new Size(145, 22); lblVehicleCode.Text = "Mã phương tiện";
-        txtVehicleCode.Location = new Point(98, 72); txtVehicleCode.Name = "txtVehicleCode"; txtVehicleCode.Size = new Size(145, 30);
-        lblLicensePlate.Location = new Point(255, 48); lblLicensePlate.Name = "lblLicensePlate"; lblLicensePlate.Size = new Size(145, 22); lblLicensePlate.Text = "Biển số xe";
-        txtLicensePlate.Location = new Point(255, 72); txtLicensePlate.Name = "txtLicensePlate"; txtLicensePlate.Size = new Size(145, 30);
-        lblVehicleType.Location = new Point(412, 48); lblVehicleType.Name = "lblVehicleType"; lblVehicleType.Size = new Size(160, 22); lblVehicleType.Text = "Loại xe";
-        cboVehicleType.DropDownStyle = ComboBoxStyle.DropDownList; cboVehicleType.Location = new Point(412, 72); cboVehicleType.Name = "cboVehicleType"; cboVehicleType.Size = new Size(160, 30);
-        lblMakeModel.Location = new Point(584, 48); lblMakeModel.Name = "lblMakeModel"; lblMakeModel.Size = new Size(190, 22); lblMakeModel.Text = "Hãng / mẫu xe";
-        txtMakeModel.Location = new Point(584, 72); txtMakeModel.Name = "txtMakeModel"; txtMakeModel.Size = new Size(190, 30);
-        lblCapacity.Location = new Point(786, 48); lblCapacity.Name = "lblCapacity"; lblCapacity.Size = new Size(135, 22); lblCapacity.Text = "Tải trọng (kg)";
-        numCapacity.DecimalPlaces = 3; numCapacity.Maximum = 999999999.999M; numCapacity.Minimum = 0.001M; numCapacity.Value = 1;
-        numCapacity.Location = new Point(786, 72); numCapacity.Name = "numCapacity"; numCapacity.Size = new Size(135, 30);
-        lblOdometer.Location = new Point(933, 48); lblOdometer.Name = "lblOdometer"; lblOdometer.Size = new Size(140, 22); lblOdometer.Text = "Số km đã đi";
-        numOdometer.DecimalPlaces = 2; numOdometer.Maximum = 9999999999.99M; numOdometer.Location = new Point(933, 72); numOdometer.Name = "numOdometer"; numOdometer.Size = new Size(140, 30);
-        lblVehicleStatus.Location = new Point(1085, 48); lblVehicleStatus.Name = "lblVehicleStatus"; lblVehicleStatus.Size = new Size(165, 22); lblVehicleStatus.Text = "Trạng thái";
-        cboVehicleStatus.DropDownStyle = ComboBoxStyle.DropDownList; cboVehicleStatus.Location = new Point(1085, 72); cboVehicleStatus.Name = "cboVehicleStatus"; cboVehicleStatus.Size = new Size(165, 30);
-        lblVehicleNotes.Location = new Point(16, 112); lblVehicleNotes.Name = "lblVehicleNotes"; lblVehicleNotes.Size = new Size(300, 22); lblVehicleNotes.Text = "Ghi chú";
-        txtVehicleNotes.Location = new Point(16, 137); txtVehicleNotes.Name = "txtVehicleNotes"; txtVehicleNotes.Size = new System.Drawing.Size(556, 25);
-        btnVehicleAdd.Location = new System.Drawing.Point(587, 129); btnVehicleAdd.Name = "btnVehicleAdd"; btnVehicleAdd.Size = new System.Drawing.Size(187, 38); btnVehicleAdd.Text = "Thêm phương tiện"; btnVehicleAdd.Click += btnVehicleAdd_Click;
-        btnVehicleUpdate.Location = new System.Drawing.Point(786, 129); btnVehicleUpdate.Name = "btnVehicleUpdate"; btnVehicleUpdate.Size = new System.Drawing.Size(135, 38); btnVehicleUpdate.Text = "Cập nhật"; btnVehicleUpdate.Click += btnVehicleUpdate_Click;
-        btnVehicleClear.Location = new System.Drawing.Point(933, 129); btnVehicleClear.Name = "btnVehicleClear"; btnVehicleClear.Size = new System.Drawing.Size(140, 38); btnVehicleClear.Text = "Xóa nhập"; btnVehicleClear.Click += btnVehicleClear_Click;
-        dgvVehicles.AllowUserToAddRows = false; dgvVehicles.AllowUserToDeleteRows = false; dgvVehicles.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgvVehicles.BackgroundColor = Color.White; dgvVehicles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvVehicles.Columns.AddRange(new DataGridViewColumn[] { colVehicleId, colVehicleCode, colLicensePlate, colVehicleType, colMakeModel, colCapacity, colOdometer, colVehicleStatus, colCurrentDriver });
-        dgvVehicles.Dock = DockStyle.Fill; dgvVehicles.Name = "dgvVehicles"; dgvVehicles.CellClick += dgvVehicles_CellClick;
-        colVehicleId.HeaderText = "ID"; colVehicleId.Name = "colVehicleId";
-        colVehicleCode.HeaderText = "Mã xe"; colVehicleCode.Name = "colVehicleCode";
-        colLicensePlate.HeaderText = "Biển số"; colLicensePlate.Name = "colLicensePlate";
-        colVehicleType.HeaderText = "Loại xe"; colVehicleType.Name = "colVehicleType";
-        colMakeModel.HeaderText = "Hãng / mẫu"; colMakeModel.Name = "colMakeModel";
-        colCapacity.DefaultCellStyle.Format = "N3"; colCapacity.HeaderText = "Tải trọng (kg)"; colCapacity.Name = "colCapacity";
-        colOdometer.DefaultCellStyle.Format = "N2"; colOdometer.HeaderText = "Số km"; colOdometer.Name = "colOdometer";
-        colVehicleStatus.HeaderText = "Trạng thái"; colVehicleStatus.Name = "colVehicleStatus";
-        colCurrentDriver.HeaderText = "Tài xế hiện tại"; colCurrentDriver.Name = "colCurrentDriver";
-        // Assignments
-        layoutAssignments.ColumnCount = 1; layoutAssignments.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        layoutAssignments.Controls.Add(panelAssignmentEditor, 0, 0); layoutAssignments.Controls.Add(dgvAssignments, 0, 1);
-        layoutAssignments.Dock = DockStyle.Fill; layoutAssignments.RowCount = 2;
-        layoutAssignments.RowStyles.Add(new RowStyle(SizeType.Absolute, 145F)); layoutAssignments.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        panelAssignmentEditor.Controls.Add(lblAssignmentVehicle); panelAssignmentEditor.Controls.Add(cboAssignmentVehicle);
-        panelAssignmentEditor.Controls.Add(lblAssignmentDriver); panelAssignmentEditor.Controls.Add(cboAssignmentDriver);
-        panelAssignmentEditor.Controls.Add(lblAssignmentNote); panelAssignmentEditor.Controls.Add(txtAssignmentNote);
-        panelAssignmentEditor.Controls.Add(btnAssignDriver); panelAssignmentEditor.Controls.Add(btnReleaseAssignment); panelAssignmentEditor.Controls.Add(chkShowAssignmentHistory);
-        panelAssignmentEditor.Dock = DockStyle.Fill;
-        lblAssignmentVehicle.Location = new Point(16, 10); lblAssignmentVehicle.Name = "lblAssignmentVehicle"; lblAssignmentVehicle.Size = new Size(280, 22); lblAssignmentVehicle.Text = "Phương tiện sẵn sàng";
-        cboAssignmentVehicle.DropDownStyle = ComboBoxStyle.DropDownList; cboAssignmentVehicle.Location = new Point(16, 36); cboAssignmentVehicle.Name = "cboAssignmentVehicle"; cboAssignmentVehicle.Size = new Size(280, 30);
-        lblAssignmentDriver.Location = new Point(315, 10); lblAssignmentDriver.Name = "lblAssignmentDriver"; lblAssignmentDriver.Size = new Size(280, 22); lblAssignmentDriver.Text = "Tài xế đang hoạt động";
-        cboAssignmentDriver.DropDownStyle = ComboBoxStyle.DropDownList; cboAssignmentDriver.Location = new Point(315, 36); cboAssignmentDriver.Name = "cboAssignmentDriver"; cboAssignmentDriver.Size = new Size(280, 30);
-        lblAssignmentNote.Location = new Point(615, 10); lblAssignmentNote.Name = "lblAssignmentNote"; lblAssignmentNote.Size = new Size(300, 22); lblAssignmentNote.Text = "Ghi chú phân công / thu hồi";
-        txtAssignmentNote.Location = new Point(615, 36); txtAssignmentNote.Name = "txtAssignmentNote"; txtAssignmentNote.Size = new Size(300, 30);
-        btnAssignDriver.Location = new Point(935, 33); btnAssignDriver.Name = "btnAssignDriver"; btnAssignDriver.Size = new Size(165, 36); btnAssignDriver.Text = "Phân công xe"; btnAssignDriver.Click += btnAssignDriver_Click;
-        btnReleaseAssignment.Enabled = false; btnReleaseAssignment.Location = new Point(1110, 33); btnReleaseAssignment.Name = "btnReleaseAssignment"; btnReleaseAssignment.Size = new Size(185, 36); btnReleaseAssignment.Text = "Thu hồi phân công"; btnReleaseAssignment.Click += btnReleaseAssignment_Click;
-        chkShowAssignmentHistory.AutoSize = true; chkShowAssignmentHistory.Location = new Point(16, 88); chkShowAssignmentHistory.Name = "chkShowAssignmentHistory"; chkShowAssignmentHistory.Size = new Size(170, 27); chkShowAssignmentHistory.Text = "Xem cả lịch sử"; chkShowAssignmentHistory.CheckedChanged += chkShowAssignmentHistory_CheckedChanged;
-        dgvAssignments.AllowUserToAddRows = false; dgvAssignments.AllowUserToDeleteRows = false; dgvAssignments.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgvAssignments.BackgroundColor = Color.White; dgvAssignments.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvAssignments.Columns.AddRange(new DataGridViewColumn[] { colAssignmentVehicle, colAssignmentPlate, colAssignmentDriver, colAssignedAt, colAssignedBy, colAssignmentStatus, colReleasedAt });
-        dgvAssignments.Dock = DockStyle.Fill; dgvAssignments.Name = "dgvAssignments"; dgvAssignments.CellClick += dgvAssignments_CellClick;
-        colAssignmentVehicle.HeaderText = "Mã xe"; colAssignmentVehicle.Name = "colAssignmentVehicle";
-        colAssignmentPlate.HeaderText = "Biển số"; colAssignmentPlate.Name = "colAssignmentPlate";
-        colAssignmentDriver.HeaderText = "Tài xế"; colAssignmentDriver.Name = "colAssignmentDriver";
-        colAssignedAt.DefaultCellStyle.Format = "dd/MM/yyyy HH:mm"; colAssignedAt.HeaderText = "Thời điểm phân công"; colAssignedAt.Name = "colAssignedAt";
-        colAssignedBy.HeaderText = "Người phân công"; colAssignedBy.Name = "colAssignedBy";
-        colAssignmentStatus.HeaderText = "Trạng thái"; colAssignmentStatus.Name = "colAssignmentStatus";
-        colReleasedAt.DefaultCellStyle.Format = "dd/MM/yyyy HH:mm"; colReleasedAt.HeaderText = "Thời điểm thu hồi"; colReleasedAt.Name = "colReleasedAt";
-        // Maintenance
-        layoutMaintenance.ColumnCount = 1; layoutMaintenance.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        layoutMaintenance.Controls.Add(panelMaintenanceEditor, 0, 0); layoutMaintenance.Controls.Add(dgvMaintenance, 0, 1);
-        layoutMaintenance.Dock = DockStyle.Fill; layoutMaintenance.RowCount = 2;
-        layoutMaintenance.RowStyles.Add(new RowStyle(SizeType.Absolute, 218F)); layoutMaintenance.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        panelMaintenanceEditor.Controls.Add(lblMaintenanceVehicle); panelMaintenanceEditor.Controls.Add(cboMaintenanceVehicle);
-        panelMaintenanceEditor.Controls.Add(lblMaintenanceType); panelMaintenanceEditor.Controls.Add(cboMaintenanceType);
-        panelMaintenanceEditor.Controls.Add(lblMaintenanceStatus); panelMaintenanceEditor.Controls.Add(cboMaintenanceStatus);
-        panelMaintenanceEditor.Controls.Add(lblServiceDate); panelMaintenanceEditor.Controls.Add(dtpServiceDate);
-        panelMaintenanceEditor.Controls.Add(lblNextServiceDate); panelMaintenanceEditor.Controls.Add(dtpNextServiceDate);
-        panelMaintenanceEditor.Controls.Add(lblMaintenanceOdometer); panelMaintenanceEditor.Controls.Add(numMaintenanceOdometer);
-        panelMaintenanceEditor.Controls.Add(lblMaintenanceDescription); panelMaintenanceEditor.Controls.Add(txtMaintenanceDescription);
-        panelMaintenanceEditor.Controls.Add(lblMaintenanceCost); panelMaintenanceEditor.Controls.Add(numMaintenanceCost);
-        panelMaintenanceEditor.Controls.Add(lblMaintenanceNote); panelMaintenanceEditor.Controls.Add(txtMaintenanceNote);
-        panelMaintenanceEditor.Controls.Add(btnMaintenanceAdd); panelMaintenanceEditor.Controls.Add(btnMaintenanceComplete); panelMaintenanceEditor.Controls.Add(btnMaintenanceRefresh);
-        panelMaintenanceEditor.Dock = DockStyle.Fill;
-        lblMaintenanceVehicle.Location = new Point(16, 8); lblMaintenanceVehicle.Name = "lblMaintenanceVehicle"; lblMaintenanceVehicle.Size = new Size(245, 22); lblMaintenanceVehicle.Text = "Phương tiện";
-        cboMaintenanceVehicle.DropDownStyle = ComboBoxStyle.DropDownList; cboMaintenanceVehicle.Location = new Point(16, 34); cboMaintenanceVehicle.Name = "cboMaintenanceVehicle"; cboMaintenanceVehicle.Size = new Size(245, 30); cboMaintenanceVehicle.SelectedIndexChanged += cboMaintenanceVehicle_SelectedIndexChanged;
-        lblMaintenanceType.Location = new Point(277, 8); lblMaintenanceType.Name = "lblMaintenanceType"; lblMaintenanceType.Size = new Size(210, 22); lblMaintenanceType.Text = "Loại bảo trì";
-        cboMaintenanceType.DropDownStyle = ComboBoxStyle.DropDownList; cboMaintenanceType.Location = new Point(277, 34); cboMaintenanceType.Name = "cboMaintenanceType"; cboMaintenanceType.Size = new Size(210, 30);
-        lblMaintenanceStatus.Location = new Point(499, 8); lblMaintenanceStatus.Name = "lblMaintenanceStatus"; lblMaintenanceStatus.Size = new Size(190, 22); lblMaintenanceStatus.Text = "Trạng thái phiếu";
-        cboMaintenanceStatus.DropDownStyle = ComboBoxStyle.DropDownList; cboMaintenanceStatus.Location = new Point(499, 34); cboMaintenanceStatus.Name = "cboMaintenanceStatus"; cboMaintenanceStatus.Size = new Size(190, 30);
-        lblServiceDate.Location = new Point(701, 8); lblServiceDate.Name = "lblServiceDate"; lblServiceDate.Size = new Size(160, 22); lblServiceDate.Text = "Ngày bảo trì";
-        dtpServiceDate.Format = DateTimePickerFormat.Short; dtpServiceDate.Location = new Point(701, 34); dtpServiceDate.Name = "dtpServiceDate"; dtpServiceDate.Size = new Size(160, 30);
-        lblNextServiceDate.Location = new Point(873, 8); lblNextServiceDate.Name = "lblNextServiceDate"; lblNextServiceDate.Size = new Size(190, 22); lblNextServiceDate.Text = "Lần bảo trì tiếp theo";
-        dtpNextServiceDate.Format = DateTimePickerFormat.Short; dtpNextServiceDate.ShowCheckBox = true; dtpNextServiceDate.Location = new Point(873, 34); dtpNextServiceDate.Name = "dtpNextServiceDate"; dtpNextServiceDate.Size = new Size(190, 30);
-        lblMaintenanceOdometer.Location = new Point(1077, 8); lblMaintenanceOdometer.Name = "lblMaintenanceOdometer"; lblMaintenanceOdometer.Size = new Size(170, 22); lblMaintenanceOdometer.Text = "Số km tại thời điểm";
-        numMaintenanceOdometer.DecimalPlaces = 2; numMaintenanceOdometer.Maximum = 9999999999.99M; numMaintenanceOdometer.Location = new Point(1077, 34); numMaintenanceOdometer.Name = "numMaintenanceOdometer"; numMaintenanceOdometer.Size = new Size(170, 30);
-        lblMaintenanceDescription.Location = new Point(16, 76); lblMaintenanceDescription.Name = "lblMaintenanceDescription"; lblMaintenanceDescription.Size = new Size(340, 22); lblMaintenanceDescription.Text = "Nội dung bảo trì";
-        txtMaintenanceDescription.Location = new Point(16, 102); txtMaintenanceDescription.Name = "txtMaintenanceDescription"; txtMaintenanceDescription.Size = new Size(420, 30);
-        lblMaintenanceCost.Location = new Point(452, 76); lblMaintenanceCost.Name = "lblMaintenanceCost"; lblMaintenanceCost.Size = new Size(160, 22); lblMaintenanceCost.Text = "Chi phí (VNĐ)";
-        numMaintenanceCost.DecimalPlaces = 2; numMaintenanceCost.Maximum = 9999999999999999.99M; numMaintenanceCost.ThousandsSeparator = true; numMaintenanceCost.Location = new Point(452, 102); numMaintenanceCost.Name = "numMaintenanceCost"; numMaintenanceCost.Size = new Size(175, 30);
-        lblMaintenanceNote.Location = new Point(644, 76); lblMaintenanceNote.Name = "lblMaintenanceNote"; lblMaintenanceNote.Size = new Size(330, 22); lblMaintenanceNote.Text = "Ghi chú";
-        txtMaintenanceNote.Location = new Point(644, 102); txtMaintenanceNote.Name = "txtMaintenanceNote"; txtMaintenanceNote.Size = new Size(330, 30);
-        btnMaintenanceAdd.Location = new Point(994, 99); btnMaintenanceAdd.Name = "btnMaintenanceAdd"; btnMaintenanceAdd.Size = new Size(155, 36); btnMaintenanceAdd.Text = "Ghi phiếu bảo trì"; btnMaintenanceAdd.Click += btnMaintenanceAdd_Click;
-        btnMaintenanceComplete.Enabled = false; btnMaintenanceComplete.Location = new Point(1160, 99); btnMaintenanceComplete.Name = "btnMaintenanceComplete"; btnMaintenanceComplete.Size = new Size(145, 36); btnMaintenanceComplete.Text = "Hoàn tất phiếu"; btnMaintenanceComplete.Click += btnMaintenanceComplete_Click;
-        btnMaintenanceRefresh.Location = new Point(994, 148); btnMaintenanceRefresh.Name = "btnMaintenanceRefresh"; btnMaintenanceRefresh.Size = new Size(155, 36); btnMaintenanceRefresh.Text = "Làm mới lịch sử"; btnMaintenanceRefresh.Click += btnMaintenanceRefresh_Click;
-        dgvMaintenance.AllowUserToAddRows = false; dgvMaintenance.AllowUserToDeleteRows = false; dgvMaintenance.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgvMaintenance.BackgroundColor = Color.White; dgvMaintenance.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvMaintenance.Columns.AddRange(new DataGridViewColumn[] { colMaintenanceVehicle, colMaintenancePlate, colMaintenanceType, colMaintenanceDescription, colServiceDate, colMaintenanceOdometer, colMaintenanceCost, colNextServiceDate, colMaintenanceStatus, colMaintenanceRecordedBy });
-        dgvMaintenance.Dock = DockStyle.Fill; dgvMaintenance.Name = "dgvMaintenance"; dgvMaintenance.CellClick += dgvMaintenance_CellClick;
-        colMaintenanceVehicle.HeaderText = "Mã xe"; colMaintenanceVehicle.Name = "colMaintenanceVehicle";
-        colMaintenancePlate.HeaderText = "Biển số"; colMaintenancePlate.Name = "colMaintenancePlate";
-        colMaintenanceType.HeaderText = "Loại"; colMaintenanceType.Name = "colMaintenanceType";
-        colMaintenanceDescription.HeaderText = "Nội dung"; colMaintenanceDescription.Name = "colMaintenanceDescription";
-        colServiceDate.DefaultCellStyle.Format = "dd/MM/yyyy"; colServiceDate.HeaderText = "Ngày bảo trì"; colServiceDate.Name = "colServiceDate";
-        colMaintenanceOdometer.DefaultCellStyle.Format = "N2"; colMaintenanceOdometer.HeaderText = "Số km"; colMaintenanceOdometer.Name = "colMaintenanceOdometer";
-        colMaintenanceCost.DefaultCellStyle.Format = "N0"; colMaintenanceCost.HeaderText = "Chi phí"; colMaintenanceCost.Name = "colMaintenanceCost";
-        colNextServiceDate.DefaultCellStyle.Format = "dd/MM/yyyy"; colNextServiceDate.HeaderText = "Lần tiếp theo"; colNextServiceDate.Name = "colNextServiceDate";
-        colMaintenanceStatus.HeaderText = "Trạng thái"; colMaintenanceStatus.Name = "colMaintenanceStatus";
-        colMaintenanceRecordedBy.HeaderText = "Người ghi nhận"; colMaintenanceRecordedBy.Name = "colMaintenanceRecordedBy";
-        // Form
-        AutoScaleDimensions = new SizeF(8F, 20F); AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1430, 850); Controls.Add(tabMain); MinimumSize = new Size(1200, 760);
-        Name = "FrmFleet"; StartPosition = FormStartPosition.CenterParent; Text = "Quản lý đội xe"; Load += FrmFleet_Load;
-        panelVehicleEditor.ResumeLayout(false); panelVehicleEditor.PerformLayout();
-        panelAssignmentEditor.ResumeLayout(false); panelAssignmentEditor.PerformLayout();
-        panelMaintenanceEditor.ResumeLayout(false); panelMaintenanceEditor.PerformLayout();
-        layoutVehicles.ResumeLayout(false); layoutAssignments.ResumeLayout(false); layoutMaintenance.ResumeLayout(false);
-        tabVehicles.ResumeLayout(false); tabAssignments.ResumeLayout(false); tabMaintenance.ResumeLayout(false); tabMain.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)numCapacity).EndInit();
-        ((System.ComponentModel.ISupportInitialize)numOdometer).EndInit();
-        ((System.ComponentModel.ISupportInitialize)numMaintenanceOdometer).EndInit();
-        ((System.ComponentModel.ISupportInitialize)numMaintenanceCost).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dgvVehicles).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dgvAssignments).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dgvMaintenance).EndInit();
-        ResumeLayout(false);
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle105 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle106 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle107 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle108 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle109 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle110 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle111 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle112 = new System.Windows.Forms.DataGridViewCellStyle();
+            this.tabMain = new System.Windows.Forms.TabControl();
+            this.tabVehicles = new System.Windows.Forms.TabPage();
+            this.layoutVehicles = new System.Windows.Forms.TableLayoutPanel();
+            this.panelVehicleEditor = new System.Windows.Forms.Panel();
+            this.txtVehicleSearch = new System.Windows.Forms.TextBox();
+            this.btnVehicleSearch = new System.Windows.Forms.Button();
+            this.btnVehicleRefresh = new System.Windows.Forms.Button();
+            this.txtVehicleId = new System.Windows.Forms.TextBox();
+            this.txtVehicleCode = new System.Windows.Forms.TextBox();
+            this.txtLicensePlate = new System.Windows.Forms.TextBox();
+            this.cboVehicleType = new System.Windows.Forms.ComboBox();
+            this.txtMakeModel = new System.Windows.Forms.TextBox();
+            this.numCapacity = new System.Windows.Forms.NumericUpDown();
+            this.numOdometer = new System.Windows.Forms.NumericUpDown();
+            this.cboVehicleStatus = new System.Windows.Forms.ComboBox();
+            this.txtVehicleNotes = new System.Windows.Forms.TextBox();
+            this.btnVehicleAdd = new System.Windows.Forms.Button();
+            this.btnVehicleUpdate = new System.Windows.Forms.Button();
+            this.btnVehicleClear = new System.Windows.Forms.Button();
+            this.lblVehicleSearch = new System.Windows.Forms.Label();
+            this.lblVehicleId = new System.Windows.Forms.Label();
+            this.lblVehicleCode = new System.Windows.Forms.Label();
+            this.lblLicensePlate = new System.Windows.Forms.Label();
+            this.lblVehicleType = new System.Windows.Forms.Label();
+            this.lblMakeModel = new System.Windows.Forms.Label();
+            this.lblCapacity = new System.Windows.Forms.Label();
+            this.lblOdometer = new System.Windows.Forms.Label();
+            this.lblVehicleStatus = new System.Windows.Forms.Label();
+            this.lblVehicleNotes = new System.Windows.Forms.Label();
+            this.dgvVehicles = new System.Windows.Forms.DataGridView();
+            this.colVehicleId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colVehicleCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colLicensePlate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colVehicleType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMakeModel = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCapacity = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colOdometer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colVehicleStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCurrentDriver = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tabAssignments = new System.Windows.Forms.TabPage();
+            this.layoutAssignments = new System.Windows.Forms.TableLayoutPanel();
+            this.panelAssignmentEditor = new System.Windows.Forms.Panel();
+            this.lblAssignmentVehicle = new System.Windows.Forms.Label();
+            this.cboAssignmentVehicle = new System.Windows.Forms.ComboBox();
+            this.lblAssignmentDriver = new System.Windows.Forms.Label();
+            this.cboAssignmentDriver = new System.Windows.Forms.ComboBox();
+            this.lblAssignmentNote = new System.Windows.Forms.Label();
+            this.txtAssignmentNote = new System.Windows.Forms.TextBox();
+            this.btnAssignDriver = new System.Windows.Forms.Button();
+            this.btnReleaseAssignment = new System.Windows.Forms.Button();
+            this.chkShowAssignmentHistory = new System.Windows.Forms.CheckBox();
+            this.dgvAssignments = new System.Windows.Forms.DataGridView();
+            this.colAssignmentVehicle = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAssignmentPlate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAssignmentDriver = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAssignedAt = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAssignedBy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAssignmentStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colReleasedAt = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tabMaintenance = new System.Windows.Forms.TabPage();
+            this.layoutMaintenance = new System.Windows.Forms.TableLayoutPanel();
+            this.panelMaintenanceEditor = new System.Windows.Forms.Panel();
+            this.lblMaintenanceVehicle = new System.Windows.Forms.Label();
+            this.cboMaintenanceVehicle = new System.Windows.Forms.ComboBox();
+            this.lblMaintenanceType = new System.Windows.Forms.Label();
+            this.cboMaintenanceType = new System.Windows.Forms.ComboBox();
+            this.lblMaintenanceStatus = new System.Windows.Forms.Label();
+            this.cboMaintenanceStatus = new System.Windows.Forms.ComboBox();
+            this.lblServiceDate = new System.Windows.Forms.Label();
+            this.dtpServiceDate = new System.Windows.Forms.DateTimePicker();
+            this.lblNextServiceDate = new System.Windows.Forms.Label();
+            this.dtpNextServiceDate = new System.Windows.Forms.DateTimePicker();
+            this.lblMaintenanceOdometer = new System.Windows.Forms.Label();
+            this.numMaintenanceOdometer = new System.Windows.Forms.NumericUpDown();
+            this.lblMaintenanceDescription = new System.Windows.Forms.Label();
+            this.txtMaintenanceDescription = new System.Windows.Forms.TextBox();
+            this.lblMaintenanceCost = new System.Windows.Forms.Label();
+            this.numMaintenanceCost = new System.Windows.Forms.NumericUpDown();
+            this.lblMaintenanceNote = new System.Windows.Forms.Label();
+            this.txtMaintenanceNote = new System.Windows.Forms.TextBox();
+            this.btnMaintenanceAdd = new System.Windows.Forms.Button();
+            this.btnMaintenanceComplete = new System.Windows.Forms.Button();
+            this.btnMaintenanceRefresh = new System.Windows.Forms.Button();
+            this.dgvMaintenance = new System.Windows.Forms.DataGridView();
+            this.colMaintenanceVehicle = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaintenancePlate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaintenanceType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaintenanceDescription = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colServiceDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaintenanceOdometer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaintenanceCost = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colNextServiceDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaintenanceStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colMaintenanceRecordedBy = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tabMain.SuspendLayout();
+            this.tabVehicles.SuspendLayout();
+            this.layoutVehicles.SuspendLayout();
+            this.panelVehicleEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numCapacity)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numOdometer)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVehicles)).BeginInit();
+            this.tabAssignments.SuspendLayout();
+            this.layoutAssignments.SuspendLayout();
+            this.panelAssignmentEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAssignments)).BeginInit();
+            this.tabMaintenance.SuspendLayout();
+            this.layoutMaintenance.SuspendLayout();
+            this.panelMaintenanceEditor.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numMaintenanceOdometer)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numMaintenanceCost)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMaintenance)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // tabMain
+            // 
+            this.tabMain.Controls.Add(this.tabVehicles);
+            this.tabMain.Controls.Add(this.tabAssignments);
+            this.tabMain.Controls.Add(this.tabMaintenance);
+            this.tabMain.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabMain.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.tabMain.Location = new System.Drawing.Point(0, 0);
+            this.tabMain.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabMain.Name = "tabMain";
+            this.tabMain.SelectedIndex = 0;
+            this.tabMain.Size = new System.Drawing.Size(986, 468);
+            this.tabMain.TabIndex = 0;
+            // 
+            // tabVehicles
+            // 
+            this.tabVehicles.Controls.Add(this.layoutVehicles);
+            this.tabVehicles.Location = new System.Drawing.Point(4, 26);
+            this.tabVehicles.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabVehicles.Name = "tabVehicles";
+            this.tabVehicles.Padding = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.tabVehicles.Size = new System.Drawing.Size(978, 438);
+            this.tabVehicles.TabIndex = 0;
+            this.tabVehicles.Text = "Phương tiện";
+            this.tabVehicles.UseVisualStyleBackColor = true;
+            // 
+            // layoutVehicles
+            // 
+            this.layoutVehicles.ColumnCount = 1;
+            this.layoutVehicles.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.layoutVehicles.Controls.Add(this.panelVehicleEditor, 0, 0);
+            this.layoutVehicles.Controls.Add(this.dgvVehicles, 0, 1);
+            this.layoutVehicles.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.layoutVehicles.Location = new System.Drawing.Point(6, 5);
+            this.layoutVehicles.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.layoutVehicles.Name = "layoutVehicles";
+            this.layoutVehicles.RowCount = 2;
+            this.layoutVehicles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 133F));
+            this.layoutVehicles.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.layoutVehicles.Size = new System.Drawing.Size(966, 428);
+            this.layoutVehicles.TabIndex = 0;
+            // 
+            // panelVehicleEditor
+            // 
+            this.panelVehicleEditor.Controls.Add(this.txtVehicleSearch);
+            this.panelVehicleEditor.Controls.Add(this.btnVehicleSearch);
+            this.panelVehicleEditor.Controls.Add(this.btnVehicleRefresh);
+            this.panelVehicleEditor.Controls.Add(this.txtVehicleId);
+            this.panelVehicleEditor.Controls.Add(this.txtVehicleCode);
+            this.panelVehicleEditor.Controls.Add(this.txtLicensePlate);
+            this.panelVehicleEditor.Controls.Add(this.cboVehicleType);
+            this.panelVehicleEditor.Controls.Add(this.txtMakeModel);
+            this.panelVehicleEditor.Controls.Add(this.numCapacity);
+            this.panelVehicleEditor.Controls.Add(this.numOdometer);
+            this.panelVehicleEditor.Controls.Add(this.cboVehicleStatus);
+            this.panelVehicleEditor.Controls.Add(this.txtVehicleNotes);
+            this.panelVehicleEditor.Controls.Add(this.btnVehicleAdd);
+            this.panelVehicleEditor.Controls.Add(this.btnVehicleUpdate);
+            this.panelVehicleEditor.Controls.Add(this.btnVehicleClear);
+            this.panelVehicleEditor.Controls.Add(this.lblVehicleSearch);
+            this.panelVehicleEditor.Controls.Add(this.lblVehicleId);
+            this.panelVehicleEditor.Controls.Add(this.lblVehicleCode);
+            this.panelVehicleEditor.Controls.Add(this.lblLicensePlate);
+            this.panelVehicleEditor.Controls.Add(this.lblVehicleType);
+            this.panelVehicleEditor.Controls.Add(this.lblMakeModel);
+            this.panelVehicleEditor.Controls.Add(this.lblCapacity);
+            this.panelVehicleEditor.Controls.Add(this.lblOdometer);
+            this.panelVehicleEditor.Controls.Add(this.lblVehicleStatus);
+            this.panelVehicleEditor.Controls.Add(this.lblVehicleNotes);
+            this.panelVehicleEditor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelVehicleEditor.Location = new System.Drawing.Point(2, 2);
+            this.panelVehicleEditor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelVehicleEditor.Name = "panelVehicleEditor";
+            this.panelVehicleEditor.Size = new System.Drawing.Size(962, 129);
+            this.panelVehicleEditor.TabIndex = 0;
+            // 
+            // txtVehicleSearch
+            // 
+            this.txtVehicleSearch.Location = new System.Drawing.Point(209, 1);
+            this.txtVehicleSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtVehicleSearch.Name = "txtVehicleSearch";
+            this.txtVehicleSearch.Size = new System.Drawing.Size(221, 25);
+            this.txtVehicleSearch.TabIndex = 0;
+            // 
+            // btnVehicleSearch
+            // 
+            this.btnVehicleSearch.Location = new System.Drawing.Point(442, 0);
+            this.btnVehicleSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnVehicleSearch.Name = "btnVehicleSearch";
+            this.btnVehicleSearch.Size = new System.Drawing.Size(140, 25);
+            this.btnVehicleSearch.TabIndex = 1;
+            this.btnVehicleSearch.Text = "Tìm kiếm";
+            // 
+            // btnVehicleRefresh
+            // 
+            this.btnVehicleRefresh.Location = new System.Drawing.Point(590, -1);
+            this.btnVehicleRefresh.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnVehicleRefresh.Name = "btnVehicleRefresh";
+            this.btnVehicleRefresh.Size = new System.Drawing.Size(101, 28);
+            this.btnVehicleRefresh.TabIndex = 2;
+            this.btnVehicleRefresh.Text = "Làm mới";
+            // 
+            // txtVehicleId
+            // 
+            this.txtVehicleId.Location = new System.Drawing.Point(12, 55);
+            this.txtVehicleId.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtVehicleId.Name = "txtVehicleId";
+            this.txtVehicleId.ReadOnly = true;
+            this.txtVehicleId.Size = new System.Drawing.Size(54, 25);
+            this.txtVehicleId.TabIndex = 3;
+            // 
+            // txtVehicleCode
+            // 
+            this.txtVehicleCode.Location = new System.Drawing.Point(74, 55);
+            this.txtVehicleCode.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtVehicleCode.Name = "txtVehicleCode";
+            this.txtVehicleCode.Size = new System.Drawing.Size(110, 25);
+            this.txtVehicleCode.TabIndex = 4;
+            // 
+            // txtLicensePlate
+            // 
+            this.txtLicensePlate.Location = new System.Drawing.Point(191, 55);
+            this.txtLicensePlate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtLicensePlate.Name = "txtLicensePlate";
+            this.txtLicensePlate.Size = new System.Drawing.Size(110, 25);
+            this.txtLicensePlate.TabIndex = 5;
+            // 
+            // cboVehicleType
+            // 
+            this.cboVehicleType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboVehicleType.Location = new System.Drawing.Point(309, 55);
+            this.cboVehicleType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboVehicleType.Name = "cboVehicleType";
+            this.cboVehicleType.Size = new System.Drawing.Size(121, 25);
+            this.cboVehicleType.TabIndex = 6;
+            // 
+            // txtMakeModel
+            // 
+            this.txtMakeModel.Location = new System.Drawing.Point(438, 55);
+            this.txtMakeModel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtMakeModel.Name = "txtMakeModel";
+            this.txtMakeModel.Size = new System.Drawing.Size(144, 25);
+            this.txtMakeModel.TabIndex = 7;
+            // 
+            // numCapacity
+            // 
+            this.numCapacity.DecimalPlaces = 3;
+            this.numCapacity.Location = new System.Drawing.Point(590, 55);
+            this.numCapacity.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.numCapacity.Maximum = new decimal(new int[] {
+            -727379969,
+            232,
+            0,
+            196608});
+            this.numCapacity.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            196608});
+            this.numCapacity.Name = "numCapacity";
+            this.numCapacity.Size = new System.Drawing.Size(101, 25);
+            this.numCapacity.TabIndex = 8;
+            this.numCapacity.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
+            // numOdometer
+            // 
+            this.numOdometer.DecimalPlaces = 2;
+            this.numOdometer.Location = new System.Drawing.Point(700, 55);
+            this.numOdometer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.numOdometer.Maximum = new decimal(new int[] {
+            -727379969,
+            232,
+            0,
+            131072});
+            this.numOdometer.Name = "numOdometer";
+            this.numOdometer.Size = new System.Drawing.Size(105, 25);
+            this.numOdometer.TabIndex = 9;
+            // 
+            // cboVehicleStatus
+            // 
+            this.cboVehicleStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboVehicleStatus.Location = new System.Drawing.Point(814, 55);
+            this.cboVehicleStatus.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboVehicleStatus.Name = "cboVehicleStatus";
+            this.cboVehicleStatus.Size = new System.Drawing.Size(125, 25);
+            this.cboVehicleStatus.TabIndex = 10;
+            // 
+            // txtVehicleNotes
+            // 
+            this.txtVehicleNotes.Location = new System.Drawing.Point(12, 102);
+            this.txtVehicleNotes.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtVehicleNotes.Name = "txtVehicleNotes";
+            this.txtVehicleNotes.Size = new System.Drawing.Size(418, 25);
+            this.txtVehicleNotes.TabIndex = 11;
+            this.txtVehicleNotes.TextChanged += new System.EventHandler(this.txtVehicleNotes_TextChanged);
+            // 
+            // btnVehicleAdd
+            // 
+            this.btnVehicleAdd.Location = new System.Drawing.Point(440, 101);
+            this.btnVehicleAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnVehicleAdd.Name = "btnVehicleAdd";
+            this.btnVehicleAdd.Size = new System.Drawing.Size(140, 25);
+            this.btnVehicleAdd.TabIndex = 12;
+            this.btnVehicleAdd.Text = "Thêm phương tiện";
+            // 
+            // btnVehicleUpdate
+            // 
+            this.btnVehicleUpdate.Location = new System.Drawing.Point(590, 101);
+            this.btnVehicleUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnVehicleUpdate.Name = "btnVehicleUpdate";
+            this.btnVehicleUpdate.Size = new System.Drawing.Size(101, 25);
+            this.btnVehicleUpdate.TabIndex = 13;
+            this.btnVehicleUpdate.Text = "Cập nhật";
+            // 
+            // btnVehicleClear
+            // 
+            this.btnVehicleClear.Location = new System.Drawing.Point(700, 101);
+            this.btnVehicleClear.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnVehicleClear.Name = "btnVehicleClear";
+            this.btnVehicleClear.Size = new System.Drawing.Size(105, 25);
+            this.btnVehicleClear.TabIndex = 14;
+            this.btnVehicleClear.Text = "Xóa nhập";
+            // 
+            // lblVehicleSearch
+            // 
+            this.lblVehicleSearch.AutoSize = true;
+            this.lblVehicleSearch.Location = new System.Drawing.Point(12, 5);
+            this.lblVehicleSearch.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblVehicleSearch.Name = "lblVehicleSearch";
+            this.lblVehicleSearch.Size = new System.Drawing.Size(193, 19);
+            this.lblVehicleSearch.TabIndex = 15;
+            this.lblVehicleSearch.Text = "Tìm xe theo mã, biển số, tài xế";
+            // 
+            // lblVehicleId
+            // 
+            this.lblVehicleId.Location = new System.Drawing.Point(12, 32);
+            this.lblVehicleId.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblVehicleId.Name = "lblVehicleId";
+            this.lblVehicleId.Size = new System.Drawing.Size(52, 21);
+            this.lblVehicleId.TabIndex = 16;
+            this.lblVehicleId.Text = "ID";
+            // 
+            // lblVehicleCode
+            // 
+            this.lblVehicleCode.Location = new System.Drawing.Point(75, 32);
+            this.lblVehicleCode.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblVehicleCode.Name = "lblVehicleCode";
+            this.lblVehicleCode.Size = new System.Drawing.Size(109, 21);
+            this.lblVehicleCode.TabIndex = 17;
+            this.lblVehicleCode.Text = "Mã phương tiện";
+            // 
+            // lblLicensePlate
+            // 
+            this.lblLicensePlate.Location = new System.Drawing.Point(192, 32);
+            this.lblLicensePlate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblLicensePlate.Name = "lblLicensePlate";
+            this.lblLicensePlate.Size = new System.Drawing.Size(109, 21);
+            this.lblLicensePlate.TabIndex = 18;
+            this.lblLicensePlate.Text = "Biển số xe";
+            // 
+            // lblVehicleType
+            // 
+            this.lblVehicleType.Location = new System.Drawing.Point(310, 32);
+            this.lblVehicleType.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblVehicleType.Name = "lblVehicleType";
+            this.lblVehicleType.Size = new System.Drawing.Size(120, 21);
+            this.lblVehicleType.TabIndex = 19;
+            this.lblVehicleType.Text = "Loại xe";
+            // 
+            // lblMakeModel
+            // 
+            this.lblMakeModel.Location = new System.Drawing.Point(438, 32);
+            this.lblMakeModel.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMakeModel.Name = "lblMakeModel";
+            this.lblMakeModel.Size = new System.Drawing.Size(142, 21);
+            this.lblMakeModel.TabIndex = 20;
+            this.lblMakeModel.Text = "Hãng / mẫu xe";
+            this.lblMakeModel.Click += new System.EventHandler(this.lblMakeModel_Click);
+            // 
+            // lblCapacity
+            // 
+            this.lblCapacity.Location = new System.Drawing.Point(590, 32);
+            this.lblCapacity.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblCapacity.Name = "lblCapacity";
+            this.lblCapacity.Size = new System.Drawing.Size(101, 21);
+            this.lblCapacity.TabIndex = 21;
+            this.lblCapacity.Text = "Tải trọng (kg)";
+            // 
+            // lblOdometer
+            // 
+            this.lblOdometer.Location = new System.Drawing.Point(700, 32);
+            this.lblOdometer.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblOdometer.Name = "lblOdometer";
+            this.lblOdometer.Size = new System.Drawing.Size(105, 21);
+            this.lblOdometer.TabIndex = 22;
+            this.lblOdometer.Text = "Số km đã đi";
+            // 
+            // lblVehicleStatus
+            // 
+            this.lblVehicleStatus.Location = new System.Drawing.Point(814, 32);
+            this.lblVehicleStatus.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblVehicleStatus.Name = "lblVehicleStatus";
+            this.lblVehicleStatus.Size = new System.Drawing.Size(124, 21);
+            this.lblVehicleStatus.TabIndex = 23;
+            this.lblVehicleStatus.Text = "Trạng thái";
+            this.lblVehicleStatus.Click += new System.EventHandler(this.lblVehicleStatus_Click);
+            // 
+            // lblVehicleNotes
+            // 
+            this.lblVehicleNotes.Location = new System.Drawing.Point(12, 82);
+            this.lblVehicleNotes.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblVehicleNotes.Name = "lblVehicleNotes";
+            this.lblVehicleNotes.Size = new System.Drawing.Size(225, 27);
+            this.lblVehicleNotes.TabIndex = 24;
+            this.lblVehicleNotes.Text = "Ghi chú";
+            // 
+            // dgvVehicles
+            // 
+            this.dgvVehicles.AllowUserToAddRows = false;
+            this.dgvVehicles.AllowUserToDeleteRows = false;
+            this.dgvVehicles.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvVehicles.BackgroundColor = System.Drawing.Color.White;
+            this.dgvVehicles.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvVehicles.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colVehicleId,
+            this.colVehicleCode,
+            this.colLicensePlate,
+            this.colVehicleType,
+            this.colMakeModel,
+            this.colCapacity,
+            this.colOdometer,
+            this.colVehicleStatus,
+            this.colCurrentDriver});
+            this.dgvVehicles.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvVehicles.Location = new System.Drawing.Point(2, 135);
+            this.dgvVehicles.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvVehicles.Name = "dgvVehicles";
+            this.dgvVehicles.Size = new System.Drawing.Size(962, 291);
+            this.dgvVehicles.TabIndex = 1;
+            // 
+            // colVehicleId
+            // 
+            this.colVehicleId.HeaderText = "ID";
+            this.colVehicleId.Name = "colVehicleId";
+            // 
+            // colVehicleCode
+            // 
+            this.colVehicleCode.HeaderText = "Mã xe";
+            this.colVehicleCode.Name = "colVehicleCode";
+            // 
+            // colLicensePlate
+            // 
+            this.colLicensePlate.HeaderText = "Biển số";
+            this.colLicensePlate.Name = "colLicensePlate";
+            // 
+            // colVehicleType
+            // 
+            this.colVehicleType.HeaderText = "Loại xe";
+            this.colVehicleType.Name = "colVehicleType";
+            // 
+            // colMakeModel
+            // 
+            this.colMakeModel.HeaderText = "Hãng / mẫu";
+            this.colMakeModel.Name = "colMakeModel";
+            // 
+            // colCapacity
+            // 
+            dataGridViewCellStyle105.Format = "N3";
+            this.colCapacity.DefaultCellStyle = dataGridViewCellStyle105;
+            this.colCapacity.HeaderText = "Tải trọng (kg)";
+            this.colCapacity.Name = "colCapacity";
+            // 
+            // colOdometer
+            // 
+            dataGridViewCellStyle106.Format = "N2";
+            this.colOdometer.DefaultCellStyle = dataGridViewCellStyle106;
+            this.colOdometer.HeaderText = "Số km";
+            this.colOdometer.Name = "colOdometer";
+            // 
+            // colVehicleStatus
+            // 
+            this.colVehicleStatus.HeaderText = "Trạng thái";
+            this.colVehicleStatus.Name = "colVehicleStatus";
+            // 
+            // colCurrentDriver
+            // 
+            this.colCurrentDriver.HeaderText = "Tài xế hiện tại";
+            this.colCurrentDriver.Name = "colCurrentDriver";
+            // 
+            // tabAssignments
+            // 
+            this.tabAssignments.Controls.Add(this.layoutAssignments);
+            this.tabAssignments.Location = new System.Drawing.Point(4, 26);
+            this.tabAssignments.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabAssignments.Name = "tabAssignments";
+            this.tabAssignments.Padding = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.tabAssignments.Size = new System.Drawing.Size(1015, 438);
+            this.tabAssignments.TabIndex = 1;
+            this.tabAssignments.Text = "Phân công tài xế";
+            this.tabAssignments.UseVisualStyleBackColor = true;
+            // 
+            // layoutAssignments
+            // 
+            this.layoutAssignments.ColumnCount = 1;
+            this.layoutAssignments.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.layoutAssignments.Controls.Add(this.panelAssignmentEditor, 0, 0);
+            this.layoutAssignments.Controls.Add(this.dgvAssignments, 0, 1);
+            this.layoutAssignments.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.layoutAssignments.Location = new System.Drawing.Point(6, 5);
+            this.layoutAssignments.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.layoutAssignments.Name = "layoutAssignments";
+            this.layoutAssignments.RowCount = 2;
+            this.layoutAssignments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 94F));
+            this.layoutAssignments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.layoutAssignments.Size = new System.Drawing.Size(1003, 428);
+            this.layoutAssignments.TabIndex = 0;
+            // 
+            // panelAssignmentEditor
+            // 
+            this.panelAssignmentEditor.Controls.Add(this.lblAssignmentVehicle);
+            this.panelAssignmentEditor.Controls.Add(this.cboAssignmentVehicle);
+            this.panelAssignmentEditor.Controls.Add(this.lblAssignmentDriver);
+            this.panelAssignmentEditor.Controls.Add(this.cboAssignmentDriver);
+            this.panelAssignmentEditor.Controls.Add(this.lblAssignmentNote);
+            this.panelAssignmentEditor.Controls.Add(this.txtAssignmentNote);
+            this.panelAssignmentEditor.Controls.Add(this.btnAssignDriver);
+            this.panelAssignmentEditor.Controls.Add(this.btnReleaseAssignment);
+            this.panelAssignmentEditor.Controls.Add(this.chkShowAssignmentHistory);
+            this.panelAssignmentEditor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelAssignmentEditor.Location = new System.Drawing.Point(2, 2);
+            this.panelAssignmentEditor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelAssignmentEditor.Name = "panelAssignmentEditor";
+            this.panelAssignmentEditor.Size = new System.Drawing.Size(999, 90);
+            this.panelAssignmentEditor.TabIndex = 0;
+            // 
+            // lblAssignmentVehicle
+            // 
+            this.lblAssignmentVehicle.Location = new System.Drawing.Point(9, 4);
+            this.lblAssignmentVehicle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblAssignmentVehicle.Name = "lblAssignmentVehicle";
+            this.lblAssignmentVehicle.Size = new System.Drawing.Size(158, 22);
+            this.lblAssignmentVehicle.TabIndex = 0;
+            this.lblAssignmentVehicle.Text = "Phương tiện sẵn sàng";
+            // 
+            // cboAssignmentVehicle
+            // 
+            this.cboAssignmentVehicle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboAssignmentVehicle.Location = new System.Drawing.Point(12, 28);
+            this.cboAssignmentVehicle.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboAssignmentVehicle.Name = "cboAssignmentVehicle";
+            this.cboAssignmentVehicle.Size = new System.Drawing.Size(211, 25);
+            this.cboAssignmentVehicle.TabIndex = 1;
+            // 
+            // lblAssignmentDriver
+            // 
+            this.lblAssignmentDriver.Location = new System.Drawing.Point(236, 6);
+            this.lblAssignmentDriver.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblAssignmentDriver.Name = "lblAssignmentDriver";
+            this.lblAssignmentDriver.Size = new System.Drawing.Size(158, 20);
+            this.lblAssignmentDriver.TabIndex = 2;
+            this.lblAssignmentDriver.Text = "Tài xế đang hoạt động";
+            // 
+            // cboAssignmentDriver
+            // 
+            this.cboAssignmentDriver.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboAssignmentDriver.Location = new System.Drawing.Point(240, 28);
+            this.cboAssignmentDriver.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboAssignmentDriver.Name = "cboAssignmentDriver";
+            this.cboAssignmentDriver.Size = new System.Drawing.Size(211, 25);
+            this.cboAssignmentDriver.TabIndex = 3;
+            // 
+            // lblAssignmentNote
+            // 
+            this.lblAssignmentNote.Location = new System.Drawing.Point(461, 6);
+            this.lblAssignmentNote.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblAssignmentNote.Name = "lblAssignmentNote";
+            this.lblAssignmentNote.Size = new System.Drawing.Size(169, 20);
+            this.lblAssignmentNote.TabIndex = 4;
+            this.lblAssignmentNote.Text = "Ghi chú phân công / thu hồi";
+            // 
+            // txtAssignmentNote
+            // 
+            this.txtAssignmentNote.Location = new System.Drawing.Point(465, 28);
+            this.txtAssignmentNote.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtAssignmentNote.Name = "txtAssignmentNote";
+            this.txtAssignmentNote.Size = new System.Drawing.Size(248, 25);
+            this.txtAssignmentNote.TabIndex = 5;
+            this.txtAssignmentNote.TextChanged += new System.EventHandler(this.txtAssignmentNote_TextChanged);
+            // 
+            // btnAssignDriver
+            // 
+            this.btnAssignDriver.Location = new System.Drawing.Point(735, 28);
+            this.btnAssignDriver.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAssignDriver.Name = "btnAssignDriver";
+            this.btnAssignDriver.Size = new System.Drawing.Size(93, 27);
+            this.btnAssignDriver.TabIndex = 6;
+            this.btnAssignDriver.Text = "Phân công xe";
+            this.btnAssignDriver.Click += new System.EventHandler(this.btnAssignDriver_Click_1);
+            // 
+            // btnReleaseAssignment
+            // 
+            this.btnReleaseAssignment.Enabled = false;
+            this.btnReleaseAssignment.Location = new System.Drawing.Point(850, 28);
+            this.btnReleaseAssignment.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnReleaseAssignment.Name = "btnReleaseAssignment";
+            this.btnReleaseAssignment.Size = new System.Drawing.Size(135, 27);
+            this.btnReleaseAssignment.TabIndex = 7;
+            this.btnReleaseAssignment.Text = "Thu hồi phân công";
+            this.btnReleaseAssignment.Click += new System.EventHandler(this.btnReleaseAssignment_Click_1);
+            // 
+            // chkShowAssignmentHistory
+            // 
+            this.chkShowAssignmentHistory.AutoSize = true;
+            this.chkShowAssignmentHistory.Location = new System.Drawing.Point(12, 57);
+            this.chkShowAssignmentHistory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.chkShowAssignmentHistory.Name = "chkShowAssignmentHistory";
+            this.chkShowAssignmentHistory.Size = new System.Drawing.Size(114, 23);
+            this.chkShowAssignmentHistory.TabIndex = 8;
+            this.chkShowAssignmentHistory.Text = "Xem cả lịch sử";
+            // 
+            // dgvAssignments
+            // 
+            this.dgvAssignments.AllowUserToAddRows = false;
+            this.dgvAssignments.AllowUserToDeleteRows = false;
+            this.dgvAssignments.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvAssignments.BackgroundColor = System.Drawing.Color.White;
+            this.dgvAssignments.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAssignments.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colAssignmentVehicle,
+            this.colAssignmentPlate,
+            this.colAssignmentDriver,
+            this.colAssignedAt,
+            this.colAssignedBy,
+            this.colAssignmentStatus,
+            this.colReleasedAt});
+            this.dgvAssignments.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvAssignments.Location = new System.Drawing.Point(2, 96);
+            this.dgvAssignments.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvAssignments.Name = "dgvAssignments";
+            this.dgvAssignments.Size = new System.Drawing.Size(999, 330);
+            this.dgvAssignments.TabIndex = 1;
+            // 
+            // colAssignmentVehicle
+            // 
+            this.colAssignmentVehicle.HeaderText = "Mã xe";
+            this.colAssignmentVehicle.Name = "colAssignmentVehicle";
+            // 
+            // colAssignmentPlate
+            // 
+            this.colAssignmentPlate.HeaderText = "Biển số";
+            this.colAssignmentPlate.Name = "colAssignmentPlate";
+            // 
+            // colAssignmentDriver
+            // 
+            this.colAssignmentDriver.HeaderText = "Tài xế";
+            this.colAssignmentDriver.Name = "colAssignmentDriver";
+            // 
+            // colAssignedAt
+            // 
+            dataGridViewCellStyle107.Format = "dd/MM/yyyy HH:mm";
+            this.colAssignedAt.DefaultCellStyle = dataGridViewCellStyle107;
+            this.colAssignedAt.HeaderText = "Thời điểm phân công";
+            this.colAssignedAt.Name = "colAssignedAt";
+            // 
+            // colAssignedBy
+            // 
+            this.colAssignedBy.HeaderText = "Người phân công";
+            this.colAssignedBy.Name = "colAssignedBy";
+            // 
+            // colAssignmentStatus
+            // 
+            this.colAssignmentStatus.HeaderText = "Trạng thái";
+            this.colAssignmentStatus.Name = "colAssignmentStatus";
+            // 
+            // colReleasedAt
+            // 
+            dataGridViewCellStyle108.Format = "dd/MM/yyyy HH:mm";
+            this.colReleasedAt.DefaultCellStyle = dataGridViewCellStyle108;
+            this.colReleasedAt.HeaderText = "Thời điểm thu hồi";
+            this.colReleasedAt.Name = "colReleasedAt";
+            // 
+            // tabMaintenance
+            // 
+            this.tabMaintenance.Controls.Add(this.layoutMaintenance);
+            this.tabMaintenance.Location = new System.Drawing.Point(4, 26);
+            this.tabMaintenance.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabMaintenance.Name = "tabMaintenance";
+            this.tabMaintenance.Padding = new System.Windows.Forms.Padding(6, 5, 6, 5);
+            this.tabMaintenance.Size = new System.Drawing.Size(978, 438);
+            this.tabMaintenance.TabIndex = 2;
+            this.tabMaintenance.Text = "Bảo trì";
+            this.tabMaintenance.UseVisualStyleBackColor = true;
+            // 
+            // layoutMaintenance
+            // 
+            this.layoutMaintenance.ColumnCount = 1;
+            this.layoutMaintenance.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.layoutMaintenance.Controls.Add(this.panelMaintenanceEditor, 0, 0);
+            this.layoutMaintenance.Controls.Add(this.dgvMaintenance, 0, 1);
+            this.layoutMaintenance.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.layoutMaintenance.Location = new System.Drawing.Point(6, 5);
+            this.layoutMaintenance.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.layoutMaintenance.Name = "layoutMaintenance";
+            this.layoutMaintenance.RowCount = 2;
+            this.layoutMaintenance.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 142F));
+            this.layoutMaintenance.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.layoutMaintenance.Size = new System.Drawing.Size(966, 428);
+            this.layoutMaintenance.TabIndex = 0;
+            // 
+            // panelMaintenanceEditor
+            // 
+            this.panelMaintenanceEditor.Controls.Add(this.lblMaintenanceVehicle);
+            this.panelMaintenanceEditor.Controls.Add(this.cboMaintenanceVehicle);
+            this.panelMaintenanceEditor.Controls.Add(this.lblMaintenanceType);
+            this.panelMaintenanceEditor.Controls.Add(this.cboMaintenanceType);
+            this.panelMaintenanceEditor.Controls.Add(this.lblMaintenanceStatus);
+            this.panelMaintenanceEditor.Controls.Add(this.cboMaintenanceStatus);
+            this.panelMaintenanceEditor.Controls.Add(this.lblServiceDate);
+            this.panelMaintenanceEditor.Controls.Add(this.dtpServiceDate);
+            this.panelMaintenanceEditor.Controls.Add(this.lblNextServiceDate);
+            this.panelMaintenanceEditor.Controls.Add(this.dtpNextServiceDate);
+            this.panelMaintenanceEditor.Controls.Add(this.lblMaintenanceOdometer);
+            this.panelMaintenanceEditor.Controls.Add(this.numMaintenanceOdometer);
+            this.panelMaintenanceEditor.Controls.Add(this.lblMaintenanceDescription);
+            this.panelMaintenanceEditor.Controls.Add(this.txtMaintenanceDescription);
+            this.panelMaintenanceEditor.Controls.Add(this.lblMaintenanceCost);
+            this.panelMaintenanceEditor.Controls.Add(this.numMaintenanceCost);
+            this.panelMaintenanceEditor.Controls.Add(this.lblMaintenanceNote);
+            this.panelMaintenanceEditor.Controls.Add(this.txtMaintenanceNote);
+            this.panelMaintenanceEditor.Controls.Add(this.btnMaintenanceAdd);
+            this.panelMaintenanceEditor.Controls.Add(this.btnMaintenanceComplete);
+            this.panelMaintenanceEditor.Controls.Add(this.btnMaintenanceRefresh);
+            this.panelMaintenanceEditor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelMaintenanceEditor.Location = new System.Drawing.Point(2, 2);
+            this.panelMaintenanceEditor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panelMaintenanceEditor.Name = "panelMaintenanceEditor";
+            this.panelMaintenanceEditor.Size = new System.Drawing.Size(962, 138);
+            this.panelMaintenanceEditor.TabIndex = 0;
+            // 
+            // lblMaintenanceVehicle
+            // 
+            this.lblMaintenanceVehicle.Location = new System.Drawing.Point(12, 1);
+            this.lblMaintenanceVehicle.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMaintenanceVehicle.Name = "lblMaintenanceVehicle";
+            this.lblMaintenanceVehicle.Size = new System.Drawing.Size(138, 19);
+            this.lblMaintenanceVehicle.TabIndex = 0;
+            this.lblMaintenanceVehicle.Text = "Phương tiện";
+            // 
+            // cboMaintenanceVehicle
+            // 
+            this.cboMaintenanceVehicle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaintenanceVehicle.Location = new System.Drawing.Point(16, 22);
+            this.cboMaintenanceVehicle.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboMaintenanceVehicle.Name = "cboMaintenanceVehicle";
+            this.cboMaintenanceVehicle.Size = new System.Drawing.Size(185, 25);
+            this.cboMaintenanceVehicle.TabIndex = 1;
+            // 
+            // lblMaintenanceType
+            // 
+            this.lblMaintenanceType.Location = new System.Drawing.Point(204, 1);
+            this.lblMaintenanceType.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMaintenanceType.Name = "lblMaintenanceType";
+            this.lblMaintenanceType.Size = new System.Drawing.Size(118, 19);
+            this.lblMaintenanceType.TabIndex = 2;
+            this.lblMaintenanceType.Text = "Loại bảo trì";
+            this.lblMaintenanceType.Click += new System.EventHandler(this.lblMaintenanceType_Click);
+            // 
+            // cboMaintenanceType
+            // 
+            this.cboMaintenanceType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaintenanceType.Location = new System.Drawing.Point(208, 22);
+            this.cboMaintenanceType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboMaintenanceType.Name = "cboMaintenanceType";
+            this.cboMaintenanceType.Size = new System.Drawing.Size(158, 25);
+            this.cboMaintenanceType.TabIndex = 3;
+            // 
+            // lblMaintenanceStatus
+            // 
+            this.lblMaintenanceStatus.Location = new System.Drawing.Point(370, 0);
+            this.lblMaintenanceStatus.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMaintenanceStatus.Name = "lblMaintenanceStatus";
+            this.lblMaintenanceStatus.Size = new System.Drawing.Size(106, 20);
+            this.lblMaintenanceStatus.TabIndex = 4;
+            this.lblMaintenanceStatus.Text = "Trạng thái phiếu";
+            // 
+            // cboMaintenanceStatus
+            // 
+            this.cboMaintenanceStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMaintenanceStatus.Location = new System.Drawing.Point(374, 22);
+            this.cboMaintenanceStatus.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cboMaintenanceStatus.Name = "cboMaintenanceStatus";
+            this.cboMaintenanceStatus.Size = new System.Drawing.Size(144, 25);
+            this.cboMaintenanceStatus.TabIndex = 5;
+            // 
+            // lblServiceDate
+            // 
+            this.lblServiceDate.Location = new System.Drawing.Point(522, 1);
+            this.lblServiceDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblServiceDate.Name = "lblServiceDate";
+            this.lblServiceDate.Size = new System.Drawing.Size(90, 19);
+            this.lblServiceDate.TabIndex = 6;
+            this.lblServiceDate.Text = "Ngày bảo trì";
+            // 
+            // dtpServiceDate
+            // 
+            this.dtpServiceDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpServiceDate.Location = new System.Drawing.Point(526, 22);
+            this.dtpServiceDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpServiceDate.Name = "dtpServiceDate";
+            this.dtpServiceDate.Size = new System.Drawing.Size(121, 25);
+            this.dtpServiceDate.TabIndex = 7;
+            // 
+            // lblNextServiceDate
+            // 
+            this.lblNextServiceDate.Location = new System.Drawing.Point(651, 0);
+            this.lblNextServiceDate.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblNextServiceDate.Name = "lblNextServiceDate";
+            this.lblNextServiceDate.Size = new System.Drawing.Size(106, 20);
+            this.lblNextServiceDate.TabIndex = 8;
+            this.lblNextServiceDate.Text = "Lần bảo trì tiếp theo";
+            // 
+            // dtpNextServiceDate
+            // 
+            this.dtpNextServiceDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpNextServiceDate.Location = new System.Drawing.Point(655, 22);
+            this.dtpNextServiceDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpNextServiceDate.Name = "dtpNextServiceDate";
+            this.dtpNextServiceDate.ShowCheckBox = true;
+            this.dtpNextServiceDate.Size = new System.Drawing.Size(144, 25);
+            this.dtpNextServiceDate.TabIndex = 9;
+            // 
+            // lblMaintenanceOdometer
+            // 
+            this.lblMaintenanceOdometer.Location = new System.Drawing.Point(804, 1);
+            this.lblMaintenanceOdometer.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMaintenanceOdometer.Name = "lblMaintenanceOdometer";
+            this.lblMaintenanceOdometer.Size = new System.Drawing.Size(96, 19);
+            this.lblMaintenanceOdometer.TabIndex = 10;
+            this.lblMaintenanceOdometer.Text = "Số km tại thời điểm";
+            // 
+            // numMaintenanceOdometer
+            // 
+            this.numMaintenanceOdometer.DecimalPlaces = 2;
+            this.numMaintenanceOdometer.Location = new System.Drawing.Point(808, 22);
+            this.numMaintenanceOdometer.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.numMaintenanceOdometer.Maximum = new decimal(new int[] {
+            -727379969,
+            232,
+            0,
+            131072});
+            this.numMaintenanceOdometer.Name = "numMaintenanceOdometer";
+            this.numMaintenanceOdometer.Size = new System.Drawing.Size(128, 25);
+            this.numMaintenanceOdometer.TabIndex = 11;
+            // 
+            // lblMaintenanceDescription
+            // 
+            this.lblMaintenanceDescription.Location = new System.Drawing.Point(12, 49);
+            this.lblMaintenanceDescription.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMaintenanceDescription.Name = "lblMaintenanceDescription";
+            this.lblMaintenanceDescription.Size = new System.Drawing.Size(191, 24);
+            this.lblMaintenanceDescription.TabIndex = 12;
+            this.lblMaintenanceDescription.Text = "Nội dung bảo trì";
+            // 
+            // txtMaintenanceDescription
+            // 
+            this.txtMaintenanceDescription.Location = new System.Drawing.Point(16, 75);
+            this.txtMaintenanceDescription.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtMaintenanceDescription.Name = "txtMaintenanceDescription";
+            this.txtMaintenanceDescription.Size = new System.Drawing.Size(286, 25);
+            this.txtMaintenanceDescription.TabIndex = 13;
+            // 
+            // lblMaintenanceCost
+            // 
+            this.lblMaintenanceCost.Location = new System.Drawing.Point(309, 49);
+            this.lblMaintenanceCost.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMaintenanceCost.Name = "lblMaintenanceCost";
+            this.lblMaintenanceCost.Size = new System.Drawing.Size(101, 24);
+            this.lblMaintenanceCost.TabIndex = 14;
+            this.lblMaintenanceCost.Text = "Chi phí (VNĐ)";
+            // 
+            // numMaintenanceCost
+            // 
+            this.numMaintenanceCost.DecimalPlaces = 2;
+            this.numMaintenanceCost.Location = new System.Drawing.Point(313, 75);
+            this.numMaintenanceCost.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.numMaintenanceCost.Maximum = new decimal(new int[] {
+            -1486618625,
+            232830643,
+            0,
+            131072});
+            this.numMaintenanceCost.Name = "numMaintenanceCost";
+            this.numMaintenanceCost.Size = new System.Drawing.Size(124, 25);
+            this.numMaintenanceCost.TabIndex = 15;
+            this.numMaintenanceCost.ThousandsSeparator = true;
+            // 
+            // lblMaintenanceNote
+            // 
+            this.lblMaintenanceNote.Location = new System.Drawing.Point(445, 49);
+            this.lblMaintenanceNote.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblMaintenanceNote.Name = "lblMaintenanceNote";
+            this.lblMaintenanceNote.Size = new System.Drawing.Size(186, 24);
+            this.lblMaintenanceNote.TabIndex = 16;
+            this.lblMaintenanceNote.Text = "Ghi chú";
+            // 
+            // txtMaintenanceNote
+            // 
+            this.txtMaintenanceNote.Location = new System.Drawing.Point(449, 75);
+            this.txtMaintenanceNote.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtMaintenanceNote.Name = "txtMaintenanceNote";
+            this.txtMaintenanceNote.Size = new System.Drawing.Size(198, 25);
+            this.txtMaintenanceNote.TabIndex = 17;
+            // 
+            // btnMaintenanceAdd
+            // 
+            this.btnMaintenanceAdd.Location = new System.Drawing.Point(655, 75);
+            this.btnMaintenanceAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnMaintenanceAdd.Name = "btnMaintenanceAdd";
+            this.btnMaintenanceAdd.Size = new System.Drawing.Size(144, 26);
+            this.btnMaintenanceAdd.TabIndex = 18;
+            this.btnMaintenanceAdd.Text = "Ghi phiếu bảo trì";
+            // 
+            // btnMaintenanceComplete
+            // 
+            this.btnMaintenanceComplete.Enabled = false;
+            this.btnMaintenanceComplete.Location = new System.Drawing.Point(808, 75);
+            this.btnMaintenanceComplete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnMaintenanceComplete.Name = "btnMaintenanceComplete";
+            this.btnMaintenanceComplete.Size = new System.Drawing.Size(128, 26);
+            this.btnMaintenanceComplete.TabIndex = 19;
+            this.btnMaintenanceComplete.Text = "Hoàn tất phiếu";
+            this.btnMaintenanceComplete.Click += new System.EventHandler(this.btnMaintenanceComplete_Click);
+            // 
+            // btnMaintenanceRefresh
+            // 
+            this.btnMaintenanceRefresh.Location = new System.Drawing.Point(808, 113);
+            this.btnMaintenanceRefresh.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnMaintenanceRefresh.Name = "btnMaintenanceRefresh";
+            this.btnMaintenanceRefresh.Size = new System.Drawing.Size(128, 25);
+            this.btnMaintenanceRefresh.TabIndex = 20;
+            this.btnMaintenanceRefresh.Text = "Làm mới lịch sử";
+            // 
+            // dgvMaintenance
+            // 
+            this.dgvMaintenance.AllowUserToAddRows = false;
+            this.dgvMaintenance.AllowUserToDeleteRows = false;
+            this.dgvMaintenance.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvMaintenance.BackgroundColor = System.Drawing.Color.White;
+            this.dgvMaintenance.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvMaintenance.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colMaintenanceVehicle,
+            this.colMaintenancePlate,
+            this.colMaintenanceType,
+            this.colMaintenanceDescription,
+            this.colServiceDate,
+            this.colMaintenanceOdometer,
+            this.colMaintenanceCost,
+            this.colNextServiceDate,
+            this.colMaintenanceStatus,
+            this.colMaintenanceRecordedBy});
+            this.dgvMaintenance.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvMaintenance.Location = new System.Drawing.Point(2, 144);
+            this.dgvMaintenance.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvMaintenance.Name = "dgvMaintenance";
+            this.dgvMaintenance.Size = new System.Drawing.Size(962, 282);
+            this.dgvMaintenance.TabIndex = 1;
+            // 
+            // colMaintenanceVehicle
+            // 
+            this.colMaintenanceVehicle.HeaderText = "Mã xe";
+            this.colMaintenanceVehicle.Name = "colMaintenanceVehicle";
+            // 
+            // colMaintenancePlate
+            // 
+            this.colMaintenancePlate.HeaderText = "Biển số";
+            this.colMaintenancePlate.Name = "colMaintenancePlate";
+            // 
+            // colMaintenanceType
+            // 
+            this.colMaintenanceType.HeaderText = "Loại";
+            this.colMaintenanceType.Name = "colMaintenanceType";
+            // 
+            // colMaintenanceDescription
+            // 
+            this.colMaintenanceDescription.HeaderText = "Nội dung";
+            this.colMaintenanceDescription.Name = "colMaintenanceDescription";
+            // 
+            // colServiceDate
+            // 
+            dataGridViewCellStyle109.Format = "dd/MM/yyyy";
+            this.colServiceDate.DefaultCellStyle = dataGridViewCellStyle109;
+            this.colServiceDate.HeaderText = "Ngày bảo trì";
+            this.colServiceDate.Name = "colServiceDate";
+            // 
+            // colMaintenanceOdometer
+            // 
+            dataGridViewCellStyle110.Format = "N2";
+            this.colMaintenanceOdometer.DefaultCellStyle = dataGridViewCellStyle110;
+            this.colMaintenanceOdometer.HeaderText = "Số km";
+            this.colMaintenanceOdometer.Name = "colMaintenanceOdometer";
+            // 
+            // colMaintenanceCost
+            // 
+            dataGridViewCellStyle111.Format = "N0";
+            this.colMaintenanceCost.DefaultCellStyle = dataGridViewCellStyle111;
+            this.colMaintenanceCost.HeaderText = "Chi phí";
+            this.colMaintenanceCost.Name = "colMaintenanceCost";
+            // 
+            // colNextServiceDate
+            // 
+            dataGridViewCellStyle112.Format = "dd/MM/yyyy";
+            this.colNextServiceDate.DefaultCellStyle = dataGridViewCellStyle112;
+            this.colNextServiceDate.HeaderText = "Lần tiếp theo";
+            this.colNextServiceDate.Name = "colNextServiceDate";
+            // 
+            // colMaintenanceStatus
+            // 
+            this.colMaintenanceStatus.HeaderText = "Trạng thái";
+            this.colMaintenanceStatus.Name = "colMaintenanceStatus";
+            // 
+            // colMaintenanceRecordedBy
+            // 
+            this.colMaintenanceRecordedBy.HeaderText = "Người ghi nhận";
+            this.colMaintenanceRecordedBy.Name = "colMaintenanceRecordedBy";
+            // 
+            // FrmFleet
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1028, 468);
+            this.Controls.Add(this.tabMain);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.MinimumSize = new System.Drawing.Size(964, 482);
+            this.Name = "FrmFleet";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Quản lý đội xe";
+            this.tabMain.ResumeLayout(false);
+            this.tabVehicles.ResumeLayout(false);
+            this.layoutVehicles.ResumeLayout(false);
+            this.panelVehicleEditor.ResumeLayout(false);
+            this.panelVehicleEditor.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numCapacity)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numOdometer)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvVehicles)).EndInit();
+            this.tabAssignments.ResumeLayout(false);
+            this.layoutAssignments.ResumeLayout(false);
+            this.panelAssignmentEditor.ResumeLayout(false);
+            this.panelAssignmentEditor.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAssignments)).EndInit();
+            this.tabMaintenance.ResumeLayout(false);
+            this.layoutMaintenance.ResumeLayout(false);
+            this.panelMaintenanceEditor.ResumeLayout(false);
+            this.panelMaintenanceEditor.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numMaintenanceOdometer)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numMaintenanceCost)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvMaintenance)).EndInit();
+            this.ResumeLayout(false);
+
     }
 
     private Label lblVehicleSearch = null!;

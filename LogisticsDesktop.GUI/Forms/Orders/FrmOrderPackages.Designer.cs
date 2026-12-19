@@ -464,12 +464,12 @@ partial class FrmOrderPackages
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.White;
-        ClientSize = new Size(1018, 616);
+        ClientSize = new Size(1080, 680);
         Controls.Add(btnClose);
         Controls.Add(tabOrderContents);
         Controls.Add(lblOrder);
         Controls.Add(lblTitle);
-        MinimumSize = new Size(950, 650);
+        MinimumSize = new Size(1000, 640);
         Name = "FrmOrderPackages";
         StartPosition = FormStartPosition.CenterParent;
         Text = "Kiện hàng và hàng hóa";

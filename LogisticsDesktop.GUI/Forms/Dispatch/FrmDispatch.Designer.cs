@@ -209,12 +209,12 @@ partial class FrmDispatch
         splitPlan.Panel1.Controls.Add(panelCandidateSearch);
         splitPlan.Panel1.Controls.Add(lblCandidateTitle);
         splitPlan.Panel1.Controls.Add(btnAddStop);
-        splitPlan.Panel1MinSize = 480;
+        splitPlan.Panel1MinSize = 540;
         splitPlan.Panel2.Controls.Add(dgvPlannedStops);
         splitPlan.Panel2.Controls.Add(panelPlannedActions);
         splitPlan.Panel2.Controls.Add(panelRouteSetup);
         splitPlan.Panel2.Controls.Add(lblPlannedTitle);
-        splitPlan.Panel2MinSize = 480;
+        splitPlan.Panel2MinSize = 540;
         splitPlan.Size = new Size(1256, 756);
         splitPlan.SplitterDistance = 628;
         splitPlan.TabIndex = 0;
@@ -340,9 +340,9 @@ partial class FrmDispatch
         cboAssignments.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         cboAssignments.DropDownStyle = ComboBoxStyle.DropDownList;
         cboAssignments.FormattingEnabled = true;
-        cboAssignments.Location = new Point(126, 7);
+        cboAssignments.Location = new Point(165, 7);
         cboAssignments.Name = "cboAssignments";
-        cboAssignments.Size = new Size(504, 23);
+        cboAssignments.Size = new Size(465, 23);
         cboAssignments.TabIndex = 1;
         cboAssignments.SelectedIndexChanged += cboAssignments_SelectedIndexChanged;
         // 
@@ -359,7 +359,7 @@ partial class FrmDispatch
         // 
         dtpPlannedStart.CustomFormat = "dd/MM/yyyy HH:mm";
         dtpPlannedStart.Format = DateTimePickerFormat.Custom;
-        dtpPlannedStart.Location = new Point(126, 40);
+        dtpPlannedStart.Location = new Point(165, 40);
         dtpPlannedStart.Name = "dtpPlannedStart";
         dtpPlannedStart.Size = new Size(190, 23);
         dtpPlannedStart.TabIndex = 3;
@@ -376,11 +376,11 @@ partial class FrmDispatch
         // txtRouteNotes
         // 
         txtRouteNotes.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtRouteNotes.Location = new Point(126, 75);
+        txtRouteNotes.Location = new Point(165, 75);
         txtRouteNotes.Multiline = true;
         txtRouteNotes.Name = "txtRouteNotes";
         txtRouteNotes.ScrollBars = ScrollBars.Vertical;
-        txtRouteNotes.Size = new Size(504, 44);
+        txtRouteNotes.Size = new Size(465, 44);
         txtRouteNotes.TabIndex = 5;
         // 
         // btnCreateRoute
@@ -696,9 +696,9 @@ partial class FrmDispatch
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1280, 800);
+        ClientSize = new Size(1280, 720);
         Controls.Add(tabMain);
-        MinimumSize = new Size(1024, 700);
+        MinimumSize = new Size(1140, 700);
         Name = "FrmDispatch";
         StartPosition = FormStartPosition.CenterParent;
         Text = "Điều phối và theo dõi giao hàng";

@@ -52,638 +52,660 @@ partial class FrmOrder
 
     private void InitializeComponent()
     {
-        lblTitle = new Label();
-        grpThongTin = new GroupBox();
-        nudPhiVanChuyen = new NumericUpDown();
-        lblPhiVanChuyen = new Label();
-        lblMaVanDon = new Label();
-        txtMaVanDon = new TextBox();
-        lblKhachHang = new Label();
-        cboKhachHang = new ComboBox();
-        lblNguoiNhan = new Label();
-        txtNguoiNhan = new TextBox();
-        lblTaiXe = new Label();
-        cboTaiXe = new ComboBox();
-        lblSDT = new Label();
-        txtSDT = new TextBox();
-        lblTrangThai = new Label();
-        cboTrangThai = new ComboBox();
-        lblDiaChiGiao = new Label();
-        txtDiaChiGiao = new TextBox();
-        lblTrongLuong = new Label();
-        nudTrongLuong = new NumericUpDown();
-        btnThem = new Button();
-        btnSua = new Button();
-        btnXoa = new Button();
-        txtTimKiem = new TextBox();
-        btnTimKiem = new Button();
-        btnLamMoi = new Button();
-        btnXemLichSu = new Button();
-        btnManagePackages = new Button();
-        btnCalculateFee = new Button();
-        lblServiceType = new Label();
-        cboServiceType = new ComboBox();
-        lblGhiChuTrangThai = new Label();
-        txtGhiChuTrangThai = new TextBox();
-        dgvDonHang = new DataGridView();
-        pnlOrderPaging = new Panel();
-        btnPreviousOrderPage = new Button();
-        lblOrderPageInfo = new Label();
-        btnNextOrderPage = new Button();
-        colMaVanDon = new DataGridViewTextBoxColumn();
-        colKhachHang = new DataGridViewTextBoxColumn();
-        colNguoiNhan = new DataGridViewTextBoxColumn();
-        colSDT = new DataGridViewTextBoxColumn();
-        colDiaChi = new DataGridViewTextBoxColumn();
-        colKhoiLuong = new DataGridViewTextBoxColumn();
-        colPhiVanChuyen = new DataGridViewTextBoxColumn();
-        colServiceType = new DataGridViewTextBoxColumn();
-        colTrangThai = new DataGridViewTextBoxColumn();
-        colTaiXe = new DataGridViewTextBoxColumn();
-        grpThongTin.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)nudPhiVanChuyen).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)nudTrongLuong).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)dgvDonHang).BeginInit();
-        SuspendLayout();
-        // 
-        // lblTitle
-        // 
-        lblTitle.BackColor = Color.FromArgb(31, 58, 95);
-        lblTitle.Dock = DockStyle.Top;
-        lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-        lblTitle.ForeColor = Color.White;
-        lblTitle.Location = new Point(0, 0);
-        lblTitle.Margin = new Padding(6, 0, 6, 0);
-        lblTitle.Name = "lblTitle";
-        lblTitle.Padding = new Padding(37, 0, 0, 0);
-        lblTitle.Size = new Size(1120, 60);
-        lblTitle.TabIndex = 0;
-        lblTitle.Text = "QUẢN LÝ ĐƠN HÀNG";
-        lblTitle.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // grpThongTin
-        // 
-        grpThongTin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        grpThongTin.Controls.Add(nudPhiVanChuyen);
-        grpThongTin.Controls.Add(lblPhiVanChuyen);
-        grpThongTin.Controls.Add(lblMaVanDon);
-        grpThongTin.Controls.Add(txtMaVanDon);
-        grpThongTin.Controls.Add(lblKhachHang);
-        grpThongTin.Controls.Add(cboKhachHang);
-        grpThongTin.Controls.Add(lblTaiXe);
-        grpThongTin.Controls.Add(cboTaiXe);
-        grpThongTin.Controls.Add(lblNguoiNhan);
-        grpThongTin.Controls.Add(txtNguoiNhan);
-        grpThongTin.Controls.Add(lblSDT);
-        grpThongTin.Controls.Add(txtSDT);
-        grpThongTin.Controls.Add(lblTrangThai);
-        grpThongTin.Controls.Add(cboTrangThai);
-        grpThongTin.Controls.Add(lblDiaChiGiao);
-        grpThongTin.Controls.Add(txtDiaChiGiao);
-        grpThongTin.Controls.Add(lblTrongLuong);
-        grpThongTin.Controls.Add(nudTrongLuong);
-        grpThongTin.Controls.Add(btnThem);
-        grpThongTin.Controls.Add(btnSua);
-        grpThongTin.Controls.Add(btnXoa);
-        grpThongTin.Controls.Add(txtTimKiem);
-        grpThongTin.Controls.Add(btnTimKiem);
-        grpThongTin.Controls.Add(btnLamMoi);
-        grpThongTin.Controls.Add(btnXemLichSu);
-        grpThongTin.Controls.Add(lblGhiChuTrangThai);
-        grpThongTin.Controls.Add(txtGhiChuTrangThai);
-        grpThongTin.Controls.Add(btnManagePackages);
-        grpThongTin.Controls.Add(btnCalculateFee);
-        grpThongTin.Controls.Add(lblServiceType);
-        grpThongTin.Controls.Add(cboServiceType);
-        grpThongTin.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-        grpThongTin.Location = new Point(20, 80);
-        grpThongTin.Margin = new Padding(6);
-        grpThongTin.Name = "grpThongTin";
-        grpThongTin.Padding = new Padding(6);
-        grpThongTin.Size = new Size(1080, 400);
-        grpThongTin.TabIndex = 1;
-        grpThongTin.TabStop = false;
-        grpThongTin.Text = "Thông tin đơn hàng";
-        // 
-        // nudPhiVanChuyen
-        // 
-        nudPhiVanChuyen.Location = new Point(470, 192);
-        nudPhiVanChuyen.Maximum = new decimal(new int[] { 1000000000, 0, 0, 0 });
-        nudPhiVanChuyen.Name = "nudPhiVanChuyen";
-        nudPhiVanChuyen.Size = new Size(150, 28);
-        nudPhiVanChuyen.TabIndex = 22;
-        nudPhiVanChuyen.ThousandsSeparator = true;
-        // 
-        // lblPhiVanChuyen
-        // 
-        lblPhiVanChuyen.AutoSize = true;
-        lblPhiVanChuyen.Font = new Font("Segoe UI", 9F);
-        lblPhiVanChuyen.Location = new Point(310, 198);
-        lblPhiVanChuyen.Margin = new Padding(6, 0, 6, 0);
-        lblPhiVanChuyen.Name = "lblPhiVanChuyen";
-        lblPhiVanChuyen.Size = new Size(150, 24);
-        lblPhiVanChuyen.TabIndex = 20;
-        lblPhiVanChuyen.Text = "Phí vận chuyển (VNĐ):";
-        // 
-        // lblMaVanDon
-        // 
-        lblMaVanDon.AutoSize = true;
-        lblMaVanDon.Font = new Font("Segoe UI", 9F);
-        lblMaVanDon.Location = new Point(650, 198);
-        lblMaVanDon.Margin = new Padding(6, 0, 6, 0);
-        lblMaVanDon.Name = "lblMaVanDon";
-        lblMaVanDon.Size = new Size(160, 24);
-        lblMaVanDon.TabIndex = 19;
-        lblMaVanDon.Text = "Mã vận đơn (tự tạo):";
-        // 
-        // txtMaVanDon
-        // 
-        txtMaVanDon.BackColor = SystemColors.HighlightText;
-        txtMaVanDon.Location = new System.Drawing.Point(777, 195);
-        txtMaVanDon.Name = "txtMaVanDon";
-        txtMaVanDon.ReadOnly = true;
-        txtMaVanDon.Size = new System.Drawing.Size(282, 23);
-        txtMaVanDon.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtMaVanDon.TabIndex = 19;
-        txtMaVanDon.TabStop = false;
-        // 
-        // 
-        // lblKhachHang
-        // 
-        lblKhachHang.AutoSize = true;
-        lblKhachHang.Font = new Font("Segoe UI", 9F);
-        lblKhachHang.Location = new Point(24, 43);
-        lblKhachHang.Margin = new Padding(6, 0, 6, 0);
-        lblKhachHang.Name = "lblKhachHang";
-        lblKhachHang.Size = new Size(110, 24);
-        lblKhachHang.TabIndex = 0;
-        lblKhachHang.Text = "Khách hàng:";
-        // 
-        // cboKhachHang
-        // 
-        cboKhachHang.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboKhachHang.FormattingEnabled = true;
-        cboKhachHang.Location = new Point(140, 37);
-        cboKhachHang.Margin = new Padding(6);
-        cboKhachHang.Name = "cboKhachHang";
-        cboKhachHang.Size = new Size(360, 28);
-        cboKhachHang.TabIndex = 1;
-        //
-        // lblTaiXe
-        //
-        lblTaiXe.AutoSize = true;
-        lblTaiXe.Font = new Font("Segoe UI", 9F);
-        lblTaiXe.Location = new Point(540, 243);
-        lblTaiXe.Name = "lblTaiXe";
-        lblTaiXe.Size = new Size(58, 20);
-        lblTaiXe.TabIndex = 22;
-        lblTaiXe.Text = "Tài xế:";
-        //
-        // cboTaiXe
-        //
-        cboTaiXe.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboTaiXe.FormattingEnabled = true;
-        cboTaiXe.Location = new Point(650, 239);
-        cboTaiXe.Name = "cboTaiXe";
-        cboTaiXe.Size = new Size(409, 28);
-        cboTaiXe.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        //
-        // lblServiceType
-        //
-        lblServiceType.AutoSize = true;
-        lblServiceType.Font = new Font("Segoe UI", 9F);
-        lblServiceType.Location = new Point(24, 243);
-        lblServiceType.Name = "lblServiceType";
-        lblServiceType.Size = new Size(86, 20);
-        lblServiceType.TabIndex = 24;
-        lblServiceType.Text = "Dịch vụ:";
-        //
-        // cboServiceType
-        //
-        cboServiceType.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboServiceType.FormattingEnabled = true;
-        cboServiceType.Location = new Point(140, 238);
-        cboServiceType.Name = "cboServiceType";
-        cboServiceType.Size = new Size(180, 28);
-        cboServiceType.TabIndex = 25;
-        //
-        // btnCalculateFee
-        //
-        btnCalculateFee.Location = new Point(340, 234);
-        btnCalculateFee.Name = "btnCalculateFee";
-        btnCalculateFee.Size = new Size(150, 36);
-        btnCalculateFee.TabIndex = 26;
-        btnCalculateFee.Text = "Tính phí";
-        btnCalculateFee.UseVisualStyleBackColor = true;
-        btnCalculateFee.Click += btnCalculateFee_Click;
-        cboTaiXe.TabIndex = 23;
-        // 
-        // lblNguoiNhan
-        // 
-        lblNguoiNhan.AutoSize = true;
-        lblNguoiNhan.Font = new Font("Segoe UI", 9F);
-        lblNguoiNhan.Location = new Point(540, 43);
-        lblNguoiNhan.Margin = new Padding(6, 0, 6, 0);
-        lblNguoiNhan.Name = "lblNguoiNhan";
-        lblNguoiNhan.Size = new Size(100, 24);
-        lblNguoiNhan.TabIndex = 2;
-        lblNguoiNhan.Text = "Người nhận:";
-        // 
-        // txtNguoiNhan
-        // 
-        txtNguoiNhan.Location = new Point(650, 37);
-        txtNguoiNhan.Margin = new Padding(6);
-        txtNguoiNhan.MaxLength = 100;
-        txtNguoiNhan.Name = "txtNguoiNhan";
-        txtNguoiNhan.Size = new System.Drawing.Size(409, 23);
-        txtNguoiNhan.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtNguoiNhan.TabIndex = 3;
-        // 
-        // lblSDT
-        // 
-        lblSDT.AutoSize = true;
-        lblSDT.Font = new Font("Segoe UI", 9F);
-        lblSDT.Location = new Point(24, 85);
-        lblSDT.Margin = new Padding(6, 0, 6, 0);
-        lblSDT.Name = "lblSDT";
-        lblSDT.Size = new Size(70, 24);
-        lblSDT.TabIndex = 4;
-        lblSDT.Text = "SĐT:";
-        // 
-        // txtSDT
-        // 
-        txtSDT.Location = new Point(140, 79);
-        txtSDT.Margin = new Padding(6);
-        txtSDT.MaxLength = 20;
-        txtSDT.Name = "txtSDT";
-        txtSDT.Size = new Size(360, 28);
-        txtSDT.TabIndex = 5;
-        // 
-        // lblTrangThai
-        // 
-        lblTrangThai.AutoSize = true;
-        lblTrangThai.Font = new Font("Segoe UI", 9F);
-        lblTrangThai.Location = new Point(540, 85);
-        lblTrangThai.Margin = new Padding(6, 0, 6, 0);
-        lblTrangThai.Name = "lblTrangThai";
-        lblTrangThai.Size = new Size(100, 24);
-        lblTrangThai.TabIndex = 6;
-        lblTrangThai.Text = "Trạng thái:";
-        // 
-        // cboTrangThai
-        // 
-        cboTrangThai.DropDownStyle = ComboBoxStyle.DropDownList;
-        cboTrangThai.FormattingEnabled = true;
-        cboTrangThai.Location = new Point(650, 79);
-        cboTrangThai.Margin = new Padding(6);
-        cboTrangThai.Name = "cboTrangThai";
-        cboTrangThai.Size = new System.Drawing.Size(409, 23);
-        cboTrangThai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        cboTrangThai.TabIndex = 7;
-        // 
-        // lblDiaChiGiao
-        // 
-        lblDiaChiGiao.AutoSize = true;
-        lblDiaChiGiao.Font = new Font("Segoe UI", 9F);
-        lblDiaChiGiao.Location = new Point(24, 137);
-        lblDiaChiGiao.Margin = new Padding(6, 0, 6, 0);
-        lblDiaChiGiao.Name = "lblDiaChiGiao";
-        lblDiaChiGiao.Size = new Size(110, 24);
-        lblDiaChiGiao.TabIndex = 8;
-        lblDiaChiGiao.Text = "Địa chỉ giao hàng:";
-        // 
-        // txtDiaChiGiao
-        // 
-        txtDiaChiGiao.Location = new Point(140, 128);
-        txtDiaChiGiao.Margin = new Padding(6);
-        txtDiaChiGiao.MaxLength = 255;
-        txtDiaChiGiao.Multiline = true;
-        txtDiaChiGiao.Name = "txtDiaChiGiao";
-        txtDiaChiGiao.ScrollBars = ScrollBars.Vertical;
-        txtDiaChiGiao.Size = new System.Drawing.Size(919, 58);
-        txtDiaChiGiao.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtDiaChiGiao.TabIndex = 9;
-        // 
-        // lblTrongLuong
-        // 
-        lblTrongLuong.AutoSize = true;
-        lblTrongLuong.Font = new Font("Segoe UI", 9F);
-        lblTrongLuong.Location = new Point(24, 198);
-        lblTrongLuong.Margin = new Padding(6, 0, 6, 0);
-        lblTrongLuong.Name = "lblTrongLuong";
-        lblTrongLuong.Size = new Size(110, 24);
-        lblTrongLuong.TabIndex = 10;
-        lblTrongLuong.Text = "Trọng lượng (kg):";
-        // 
-        // nudTrongLuong
-        // 
-        nudTrongLuong.DecimalPlaces = 3;
-        nudTrongLuong.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-        nudTrongLuong.Location = new Point(140, 192);
-        nudTrongLuong.Margin = new Padding(6);
-        nudTrongLuong.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
-        nudTrongLuong.Name = "nudTrongLuong";
-        nudTrongLuong.Size = new Size(150, 28);
-        nudTrongLuong.TabIndex = 11;
-        // 
-        // btnThem
-        // 
-        btnThem.BackColor = Color.FromArgb(31, 120, 80);
-        btnThem.FlatStyle = FlatStyle.Flat;
-        btnThem.Font = new Font("Segoe UI", 9F);
-        btnThem.ForeColor = Color.White;
-        btnThem.Location = new Point(24, 282);
-        btnThem.Margin = new Padding(6);
-        btnThem.Name = "btnThem";
-        btnThem.Size = new Size(94, 36);
-        btnThem.TabIndex = 12;
-        btnThem.Text = "Thêm";
-        btnThem.UseVisualStyleBackColor = false;
-        btnThem.Click += btnThem_Click;
-        // 
-        // btnSua
-        // 
-        btnSua.BackColor = Color.FromArgb(218, 151, 45);
-        btnSua.FlatStyle = FlatStyle.Flat;
-        btnSua.Font = new Font("Segoe UI", 9F);
-        btnSua.ForeColor = Color.White;
-        btnSua.Location = new Point(128, 282);
-        btnSua.Margin = new Padding(6);
-        btnSua.Name = "btnSua";
-        btnSua.Size = new Size(94, 36);
-        btnSua.TabIndex = 13;
-        btnSua.Text = "Sửa";
-        btnSua.UseVisualStyleBackColor = false;
-        btnSua.Click += btnSua_Click;
-        // 
-        // btnXoa
-        // 
-        btnXoa.BackColor = Color.FromArgb(185, 55, 55);
-        btnXoa.FlatStyle = FlatStyle.Flat;
-        btnXoa.Font = new Font("Segoe UI", 9F);
-        btnXoa.ForeColor = Color.White;
-        btnXoa.Location = new Point(232, 282);
-        btnXoa.Margin = new Padding(6);
-        btnXoa.Name = "btnXoa";
-        btnXoa.Size = new Size(94, 36);
-        btnXoa.TabIndex = 14;
-        btnXoa.Text = "Xóa";
-        btnXoa.UseVisualStyleBackColor = false;
-        btnXoa.Click += btnXoa_Click;
-        // 
-        // txtTimKiem
-        // 
-        txtTimKiem.Font = new Font("Segoe UI", 9F);
-        txtTimKiem.Location = new System.Drawing.Point(470, 286);
-        txtTimKiem.Margin = new Padding(6);
-        txtTimKiem.MaxLength = 100;
-        txtTimKiem.Name = "txtTimKiem";
-        txtTimKiem.Size = new System.Drawing.Size(431, 23);
-        txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtTimKiem.TabIndex = 15;
-        // 
-        // btnTimKiem
-        // 
-        btnTimKiem.Font = new Font("Segoe UI", 9F);
-        btnTimKiem.Location = new System.Drawing.Point(934, 278);
-        btnTimKiem.Margin = new Padding(6);
-        btnTimKiem.Name = "btnTimKiem";
-        btnTimKiem.Size = new Size(125, 36);
-        btnTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnTimKiem.TabIndex = 16;
-        btnTimKiem.Text = "Tìm";
-        btnTimKiem.UseVisualStyleBackColor = true;
-        btnTimKiem.Click += btnTimKiem_Click;
-        // 
-        // btnLamMoi
-        // 
-        btnLamMoi.Font = new Font("Segoe UI", 9F);
-        btnLamMoi.Location = new System.Drawing.Point(340, 282);
-        btnLamMoi.Margin = new Padding(6);
-        btnLamMoi.Name = "btnLamMoi";
-        btnLamMoi.Size = new Size(94, 36);
-        btnLamMoi.TabIndex = 17;
-        btnLamMoi.Text = "Làm mới";
-        btnLamMoi.UseVisualStyleBackColor = true;
-        btnLamMoi.Click += btnLamMoi_Click;
-        //
-        // btnXemLichSu
-        //
-        btnXemLichSu.Font = new Font("Segoe UI", 9F);
-        btnXemLichSu.Location = new Point(24, 358);
-        btnXemLichSu.Margin = new Padding(6);
-        btnXemLichSu.Name = "btnXemLichSu";
-        btnXemLichSu.Size = new System.Drawing.Size(180, 32);
-        btnXemLichSu.TabIndex = 18;
-        btnXemLichSu.Text = "Lịch sử trạng thái";
-        btnXemLichSu.UseVisualStyleBackColor = true;
-        btnXemLichSu.Click += btnXemLichSu_Click;
-        //
-        // lblGhiChuTrangThai
-        //
-        lblGhiChuTrangThai.AutoSize = true;
-        lblGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
-        lblGhiChuTrangThai.Location = new System.Drawing.Point(232, 330);
-        lblGhiChuTrangThai.Name = "lblGhiChuTrangThai";
-        lblGhiChuTrangThai.Size = new Size(148, 15);
-        lblGhiChuTrangThai.TabIndex = 19;
-        lblGhiChuTrangThai.Text = "Ghi chú khi đổi trạng thái:";
-        //
-        // txtGhiChuTrangThai
-        //
-        txtGhiChuTrangThai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtGhiChuTrangThai.Font = new Font("Segoe UI", 9F);
-        txtGhiChuTrangThai.Location = new System.Drawing.Point(470, 324);
-        txtGhiChuTrangThai.MaxLength = 500;
-        txtGhiChuTrangThai.Name = "txtGhiChuTrangThai";
-        txtGhiChuTrangThai.Size = new System.Drawing.Size(589, 23);
-        txtGhiChuTrangThai.TabIndex = 20;
-        //
-        // btnManagePackages
-        //
-        btnManagePackages.Location = new Point(408, 358);
-        btnManagePackages.Name = "btnManagePackages";
-        btnManagePackages.Size = new Size(180, 32);
-        btnManagePackages.TabIndex = 27;
-        btnManagePackages.Text = "Kiện hàng / hàng hóa";
-        btnManagePackages.UseVisualStyleBackColor = true;
-        btnManagePackages.Click += btnManagePackages_Click;
-        //
-        // dgvDonHang
-        // 
-        dgvDonHang.AllowUserToAddRows = false;
-        dgvDonHang.AllowUserToDeleteRows = false;
-        dgvDonHang.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-        dgvDonHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgvDonHang.BackgroundColor = Color.White;
-        dgvDonHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvDonHang.Columns.AddRange(new DataGridViewColumn[] { colMaVanDon, colKhachHang, colTaiXe, colNguoiNhan, colSDT, colDiaChi, colKhoiLuong, colServiceType, colPhiVanChuyen, colTrangThai });
-        dgvDonHang.Location = new Point(20, 500);
-        dgvDonHang.Margin = new Padding(6);
-        dgvDonHang.MultiSelect = false;
-        dgvDonHang.Name = "dgvDonHang";
-        dgvDonHang.ReadOnly = true;
-        dgvDonHang.RowHeadersVisible = false;
-        dgvDonHang.RowHeadersWidth = 82;
-        dgvDonHang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvDonHang.Size = new Size(1080, 170);
-        dgvDonHang.TabIndex = 2;
-        dgvDonHang.CellClick += dgvDonHang_CellClick;
-        dgvDonHang.CellFormatting += dgvDonHang_CellFormatting;
-        //
-        // pnlOrderPaging
-        //
-        pnlOrderPaging.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-        pnlOrderPaging.Controls.Add(btnPreviousOrderPage);
-        pnlOrderPaging.Controls.Add(lblOrderPageInfo);
-        pnlOrderPaging.Controls.Add(btnNextOrderPage);
-        pnlOrderPaging.Location = new Point(20, 680);
-        pnlOrderPaging.Name = "pnlOrderPaging";
-        pnlOrderPaging.Size = new Size(1080, 30);
-        pnlOrderPaging.TabIndex = 3;
-        //
-        // btnPreviousOrderPage
-        //
-        btnPreviousOrderPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnPreviousOrderPage.Location = new Point(890, 0);
-        btnPreviousOrderPage.Name = "btnPreviousOrderPage";
-        btnPreviousOrderPage.Size = new Size(80, 28);
-        btnPreviousOrderPage.TabIndex = 0;
-        btnPreviousOrderPage.Text = "Trước";
-        btnPreviousOrderPage.UseVisualStyleBackColor = true;
-        btnPreviousOrderPage.Click += btnPreviousOrderPage_Click;
-        //
-        // lblOrderPageInfo
-        //
-        lblOrderPageInfo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        lblOrderPageInfo.Location = new Point(690, 0);
-        lblOrderPageInfo.Name = "lblOrderPageInfo";
-        lblOrderPageInfo.Size = new Size(190, 28);
-        lblOrderPageInfo.TabIndex = 1;
-        lblOrderPageInfo.Text = "Trang 1/1 · 0 đơn hàng";
-        lblOrderPageInfo.TextAlign = ContentAlignment.MiddleRight;
-        //
-        // btnNextOrderPage
-        //
-        btnNextOrderPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnNextOrderPage.Location = new Point(980, 0);
-        btnNextOrderPage.Name = "btnNextOrderPage";
-        btnNextOrderPage.Size = new Size(80, 28);
-        btnNextOrderPage.TabIndex = 2;
-        btnNextOrderPage.Text = "Sau";
-        btnNextOrderPage.UseVisualStyleBackColor = true;
-        btnNextOrderPage.Click += btnNextOrderPage_Click;
-        // 
-        // colMaVanDon
-        // 
-        colMaVanDon.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colMaVanDon.DataPropertyName = "OrderCode";
-        colMaVanDon.HeaderText = "Mã Vận Đơn";
-        colMaVanDon.MinimumWidth = 10;
-        colMaVanDon.Name = "colMaVanDon";
-        colMaVanDon.ReadOnly = true;
-        // 
-        // colKhachHang
-        // 
-        colKhachHang.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colKhachHang.DataPropertyName = "CustomerName";
-        colKhachHang.HeaderText = "Khách hàng";
-        colKhachHang.MinimumWidth = 10;
-        colKhachHang.Name = "colKhachHang";
-        colKhachHang.ReadOnly = true;
-        //
-        // colTaiXe
-        //
-        colTaiXe.DataPropertyName = "DriverName";
-        colTaiXe.HeaderText = "Tài xế";
-        colTaiXe.MinimumWidth = 10;
-        colTaiXe.Name = "colTaiXe";
-        colTaiXe.ReadOnly = true;
-        // 
-        // colNguoiNhan
-        // 
-        colNguoiNhan.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colNguoiNhan.DataPropertyName = "RecipientName";
-        colNguoiNhan.HeaderText = "Người nhận";
-        colNguoiNhan.MinimumWidth = 10;
-        colNguoiNhan.Name = "colNguoiNhan";
-        colNguoiNhan.ReadOnly = true;
-        // 
-        // colSDT
-        // 
-        colSDT.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colSDT.DataPropertyName = "RecipientPhone";
-        colSDT.HeaderText = "SĐT";
-        colSDT.MinimumWidth = 10;
-        colSDT.Name = "colSDT";
-        colSDT.ReadOnly = true;
-        // 
-        // colDiaChi
-        // 
-        colDiaChi.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colDiaChi.DataPropertyName = "DeliveryAddress";
-        colDiaChi.HeaderText = "Địa chỉ ";
-        colDiaChi.MinimumWidth = 10;
-        colDiaChi.Name = "colDiaChi";
-        colDiaChi.ReadOnly = true;
-        // 
-        // colKhoiLuong
-        // 
-        colKhoiLuong.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colKhoiLuong.DataPropertyName = "WeightKg";
-        colKhoiLuong.HeaderText = "Khối lượng (kg)";
-        colKhoiLuong.MinimumWidth = 10;
-        colKhoiLuong.Name = "colKhoiLuong";
-        colKhoiLuong.ReadOnly = true;
-        //
-        // colServiceType
-        //
-        colServiceType.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colServiceType.DataPropertyName = "ServiceType";
-        colServiceType.HeaderText = "Dịch vụ";
-        colServiceType.MinimumWidth = 10;
-        colServiceType.Name = "colServiceType";
-        colServiceType.ReadOnly = true;
-        // 
-        // colPhiVanChuyen
-        // 
-        colPhiVanChuyen.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colPhiVanChuyen.DataPropertyName = "ShippingFee";
-        colPhiVanChuyen.HeaderText = "Phí vận chuyển";
-        colPhiVanChuyen.MinimumWidth = 10;
-        colPhiVanChuyen.Name = "colPhiVanChuyen";
-        colPhiVanChuyen.ReadOnly = true;
-        // 
-        // colTrangThai
-        // 
-        colTrangThai.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        colTrangThai.DataPropertyName = "Status";
-        colTrangThai.HeaderText = "Trạng thái";
-        colTrangThai.MinimumWidth = 10;
-        colTrangThai.Name = "colTrangThai";
-        colTrangThai.ReadOnly = true;
-        //
-        // 
-        // FrmOrder
-        // 
-        AutoScaleDimensions = new SizeF(7F, 15F);
-        AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1120, 720);
-        Controls.Add(pnlOrderPaging);
-        Controls.Add(dgvDonHang);
-        Controls.Add(grpThongTin);
-        Controls.Add(lblTitle);
-        Margin = new Padding(6);
-        MinimumSize = new Size(980, 640);
-        Name = "FrmOrder";
-        StartPosition = FormStartPosition.CenterParent;
-        Text = "Quản lý đơn hàng";
-        grpThongTin.ResumeLayout(false);
-        grpThongTin.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)nudPhiVanChuyen).EndInit();
-        ((System.ComponentModel.ISupportInitialize)nudTrongLuong).EndInit();
-        ((System.ComponentModel.ISupportInitialize)dgvDonHang).EndInit();
-        ResumeLayout(false);
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.grpThongTin = new System.Windows.Forms.GroupBox();
+            this.nudPhiVanChuyen = new System.Windows.Forms.NumericUpDown();
+            this.lblPhiVanChuyen = new System.Windows.Forms.Label();
+            this.lblMaVanDon = new System.Windows.Forms.Label();
+            this.txtMaVanDon = new System.Windows.Forms.TextBox();
+            this.lblKhachHang = new System.Windows.Forms.Label();
+            this.cboKhachHang = new System.Windows.Forms.ComboBox();
+            this.lblTaiXe = new System.Windows.Forms.Label();
+            this.cboTaiXe = new System.Windows.Forms.ComboBox();
+            this.lblNguoiNhan = new System.Windows.Forms.Label();
+            this.txtNguoiNhan = new System.Windows.Forms.TextBox();
+            this.lblSDT = new System.Windows.Forms.Label();
+            this.txtSDT = new System.Windows.Forms.TextBox();
+            this.lblTrangThai = new System.Windows.Forms.Label();
+            this.cboTrangThai = new System.Windows.Forms.ComboBox();
+            this.lblDiaChiGiao = new System.Windows.Forms.Label();
+            this.txtDiaChiGiao = new System.Windows.Forms.TextBox();
+            this.lblTrongLuong = new System.Windows.Forms.Label();
+            this.nudTrongLuong = new System.Windows.Forms.NumericUpDown();
+            this.btnThem = new System.Windows.Forms.Button();
+            this.btnSua = new System.Windows.Forms.Button();
+            this.btnXoa = new System.Windows.Forms.Button();
+            this.txtTimKiem = new System.Windows.Forms.TextBox();
+            this.btnTimKiem = new System.Windows.Forms.Button();
+            this.btnLamMoi = new System.Windows.Forms.Button();
+            this.btnXemLichSu = new System.Windows.Forms.Button();
+            this.lblGhiChuTrangThai = new System.Windows.Forms.Label();
+            this.txtGhiChuTrangThai = new System.Windows.Forms.TextBox();
+            this.btnManagePackages = new System.Windows.Forms.Button();
+            this.btnCalculateFee = new System.Windows.Forms.Button();
+            this.lblServiceType = new System.Windows.Forms.Label();
+            this.cboServiceType = new System.Windows.Forms.ComboBox();
+            this.dgvDonHang = new System.Windows.Forms.DataGridView();
+            this.colMaVanDon = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colKhachHang = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTaiXe = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colNguoiNhan = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSDT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDiaChi = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colKhoiLuong = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colServiceType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPhiVanChuyen = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTrangThai = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.pnlOrderPaging = new System.Windows.Forms.Panel();
+            this.btnPreviousOrderPage = new System.Windows.Forms.Button();
+            this.lblOrderPageInfo = new System.Windows.Forms.Label();
+            this.btnNextOrderPage = new System.Windows.Forms.Button();
+            this.grpThongTin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPhiVanChuyen)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudTrongLuong)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDonHang)).BeginInit();
+            this.pnlOrderPaging.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(58)))), ((int)(((byte)(95)))));
+            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
+            this.lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Padding = new System.Windows.Forms.Padding(32, 0, 0, 0);
+            this.lblTitle.Size = new System.Drawing.Size(1055, 52);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Text = "QUẢN LÝ ĐƠN HÀNG";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // grpThongTin
+            // 
+            this.grpThongTin.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpThongTin.Controls.Add(this.nudPhiVanChuyen);
+            this.grpThongTin.Controls.Add(this.lblPhiVanChuyen);
+            this.grpThongTin.Controls.Add(this.lblMaVanDon);
+            this.grpThongTin.Controls.Add(this.txtMaVanDon);
+            this.grpThongTin.Controls.Add(this.lblKhachHang);
+            this.grpThongTin.Controls.Add(this.cboKhachHang);
+            this.grpThongTin.Controls.Add(this.lblTaiXe);
+            this.grpThongTin.Controls.Add(this.cboTaiXe);
+            this.grpThongTin.Controls.Add(this.lblNguoiNhan);
+            this.grpThongTin.Controls.Add(this.txtNguoiNhan);
+            this.grpThongTin.Controls.Add(this.lblSDT);
+            this.grpThongTin.Controls.Add(this.txtSDT);
+            this.grpThongTin.Controls.Add(this.lblTrangThai);
+            this.grpThongTin.Controls.Add(this.cboTrangThai);
+            this.grpThongTin.Controls.Add(this.lblDiaChiGiao);
+            this.grpThongTin.Controls.Add(this.txtDiaChiGiao);
+            this.grpThongTin.Controls.Add(this.lblTrongLuong);
+            this.grpThongTin.Controls.Add(this.nudTrongLuong);
+            this.grpThongTin.Controls.Add(this.btnThem);
+            this.grpThongTin.Controls.Add(this.btnSua);
+            this.grpThongTin.Controls.Add(this.btnXoa);
+            this.grpThongTin.Controls.Add(this.txtTimKiem);
+            this.grpThongTin.Controls.Add(this.btnTimKiem);
+            this.grpThongTin.Controls.Add(this.btnLamMoi);
+            this.grpThongTin.Controls.Add(this.btnXemLichSu);
+            this.grpThongTin.Controls.Add(this.lblGhiChuTrangThai);
+            this.grpThongTin.Controls.Add(this.txtGhiChuTrangThai);
+            this.grpThongTin.Controls.Add(this.btnManagePackages);
+            this.grpThongTin.Controls.Add(this.btnCalculateFee);
+            this.grpThongTin.Controls.Add(this.lblServiceType);
+            this.grpThongTin.Controls.Add(this.cboServiceType);
+            this.grpThongTin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.grpThongTin.Location = new System.Drawing.Point(17, 69);
+            this.grpThongTin.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.grpThongTin.Name = "grpThongTin";
+            this.grpThongTin.Padding = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.grpThongTin.Size = new System.Drawing.Size(884, 347);
+            this.grpThongTin.TabIndex = 1;
+            this.grpThongTin.TabStop = false;
+            this.grpThongTin.Text = "Thông tin đơn hàng";
+            // 
+            // nudPhiVanChuyen
+            // 
+            this.nudPhiVanChuyen.Location = new System.Drawing.Point(403, 166);
+            this.nudPhiVanChuyen.Maximum = new decimal(new int[] {
+            1000000000,
+            0,
+            0,
+            0});
+            this.nudPhiVanChuyen.Name = "nudPhiVanChuyen";
+            this.nudPhiVanChuyen.Size = new System.Drawing.Size(129, 23);
+            this.nudPhiVanChuyen.TabIndex = 22;
+            this.nudPhiVanChuyen.ThousandsSeparator = true;
+            // 
+            // lblPhiVanChuyen
+            // 
+            this.lblPhiVanChuyen.AutoSize = true;
+            this.lblPhiVanChuyen.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPhiVanChuyen.Location = new System.Drawing.Point(266, 172);
+            this.lblPhiVanChuyen.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblPhiVanChuyen.Name = "lblPhiVanChuyen";
+            this.lblPhiVanChuyen.Size = new System.Drawing.Size(126, 15);
+            this.lblPhiVanChuyen.TabIndex = 20;
+            this.lblPhiVanChuyen.Text = "Phí vận chuyển (VNĐ):";
+            // 
+            // lblMaVanDon
+            // 
+            this.lblMaVanDon.AutoSize = true;
+            this.lblMaVanDon.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblMaVanDon.Location = new System.Drawing.Point(557, 172);
+            this.lblMaVanDon.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblMaVanDon.Name = "lblMaVanDon";
+            this.lblMaVanDon.Size = new System.Drawing.Size(115, 15);
+            this.lblMaVanDon.TabIndex = 19;
+            this.lblMaVanDon.Text = "Mã vận đơn (tự tạo):";
+            // 
+            // txtMaVanDon
+            // 
+            this.txtMaVanDon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtMaVanDon.BackColor = System.Drawing.SystemColors.HighlightText;
+            this.txtMaVanDon.Location = new System.Drawing.Point(699, 169);
+            this.txtMaVanDon.Name = "txtMaVanDon";
+            this.txtMaVanDon.ReadOnly = true;
+            this.txtMaVanDon.Size = new System.Drawing.Size(168, 23);
+            this.txtMaVanDon.TabIndex = 19;
+            this.txtMaVanDon.TabStop = false;
+            // 
+            // lblKhachHang
+            // 
+            this.lblKhachHang.AutoSize = true;
+            this.lblKhachHang.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblKhachHang.Location = new System.Drawing.Point(21, 37);
+            this.lblKhachHang.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblKhachHang.Name = "lblKhachHang";
+            this.lblKhachHang.Size = new System.Drawing.Size(73, 15);
+            this.lblKhachHang.TabIndex = 0;
+            this.lblKhachHang.Text = "Khách hàng:";
+            // 
+            // cboKhachHang
+            // 
+            this.cboKhachHang.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboKhachHang.FormattingEnabled = true;
+            this.cboKhachHang.Location = new System.Drawing.Point(120, 32);
+            this.cboKhachHang.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboKhachHang.Name = "cboKhachHang";
+            this.cboKhachHang.Size = new System.Drawing.Size(309, 23);
+            this.cboKhachHang.TabIndex = 1;
+            // 
+            // lblTaiXe
+            // 
+            this.lblTaiXe.AutoSize = true;
+            this.lblTaiXe.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblTaiXe.Location = new System.Drawing.Point(463, 211);
+            this.lblTaiXe.Name = "lblTaiXe";
+            this.lblTaiXe.Size = new System.Drawing.Size(39, 15);
+            this.lblTaiXe.TabIndex = 22;
+            this.lblTaiXe.Text = "Tài xế:";
+            // 
+            // cboTaiXe
+            // 
+            this.cboTaiXe.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.cboTaiXe.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboTaiXe.FormattingEnabled = true;
+            this.cboTaiXe.Location = new System.Drawing.Point(557, 207);
+            this.cboTaiXe.Name = "cboTaiXe";
+            this.cboTaiXe.Size = new System.Drawing.Size(309, 23);
+            this.cboTaiXe.TabIndex = 23;
+            // 
+            // lblNguoiNhan
+            // 
+            this.lblNguoiNhan.AutoSize = true;
+            this.lblNguoiNhan.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNguoiNhan.Location = new System.Drawing.Point(463, 37);
+            this.lblNguoiNhan.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblNguoiNhan.Name = "lblNguoiNhan";
+            this.lblNguoiNhan.Size = new System.Drawing.Size(73, 15);
+            this.lblNguoiNhan.TabIndex = 2;
+            this.lblNguoiNhan.Text = "Người nhận:";
+            // 
+            // txtNguoiNhan
+            // 
+            this.txtNguoiNhan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtNguoiNhan.Location = new System.Drawing.Point(557, 32);
+            this.txtNguoiNhan.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtNguoiNhan.MaxLength = 100;
+            this.txtNguoiNhan.Name = "txtNguoiNhan";
+            this.txtNguoiNhan.Size = new System.Drawing.Size(309, 23);
+            this.txtNguoiNhan.TabIndex = 3;
+            // 
+            // lblSDT
+            // 
+            this.lblSDT.AutoSize = true;
+            this.lblSDT.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSDT.Location = new System.Drawing.Point(21, 74);
+            this.lblSDT.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblSDT.Name = "lblSDT";
+            this.lblSDT.Size = new System.Drawing.Size(31, 15);
+            this.lblSDT.TabIndex = 4;
+            this.lblSDT.Text = "SĐT:";
+            // 
+            // txtSDT
+            // 
+            this.txtSDT.Location = new System.Drawing.Point(120, 68);
+            this.txtSDT.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtSDT.MaxLength = 20;
+            this.txtSDT.Name = "txtSDT";
+            this.txtSDT.Size = new System.Drawing.Size(309, 23);
+            this.txtSDT.TabIndex = 5;
+            // 
+            // lblTrangThai
+            // 
+            this.lblTrangThai.AutoSize = true;
+            this.lblTrangThai.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblTrangThai.Location = new System.Drawing.Point(463, 74);
+            this.lblTrangThai.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblTrangThai.Name = "lblTrangThai";
+            this.lblTrangThai.Size = new System.Drawing.Size(63, 15);
+            this.lblTrangThai.TabIndex = 6;
+            this.lblTrangThai.Text = "Trạng thái:";
+            // 
+            // cboTrangThai
+            // 
+            this.cboTrangThai.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.cboTrangThai.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboTrangThai.FormattingEnabled = true;
+            this.cboTrangThai.Location = new System.Drawing.Point(557, 68);
+            this.cboTrangThai.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.cboTrangThai.Name = "cboTrangThai";
+            this.cboTrangThai.Size = new System.Drawing.Size(309, 23);
+            this.cboTrangThai.TabIndex = 7;
+            // 
+            // lblDiaChiGiao
+            // 
+            this.lblDiaChiGiao.AutoSize = true;
+            this.lblDiaChiGiao.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblDiaChiGiao.Location = new System.Drawing.Point(21, 119);
+            this.lblDiaChiGiao.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblDiaChiGiao.Name = "lblDiaChiGiao";
+            this.lblDiaChiGiao.Size = new System.Drawing.Size(102, 15);
+            this.lblDiaChiGiao.TabIndex = 8;
+            this.lblDiaChiGiao.Text = "Địa chỉ giao hàng:";
+            // 
+            // txtDiaChiGiao
+            // 
+            this.txtDiaChiGiao.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtDiaChiGiao.Location = new System.Drawing.Point(120, 111);
+            this.txtDiaChiGiao.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtDiaChiGiao.MaxLength = 255;
+            this.txtDiaChiGiao.Multiline = true;
+            this.txtDiaChiGiao.Name = "txtDiaChiGiao";
+            this.txtDiaChiGiao.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtDiaChiGiao.Size = new System.Drawing.Size(746, 51);
+            this.txtDiaChiGiao.TabIndex = 9;
+            // 
+            // lblTrongLuong
+            // 
+            this.lblTrongLuong.AutoSize = true;
+            this.lblTrongLuong.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblTrongLuong.Location = new System.Drawing.Point(21, 172);
+            this.lblTrongLuong.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
+            this.lblTrongLuong.Name = "lblTrongLuong";
+            this.lblTrongLuong.Size = new System.Drawing.Size(99, 15);
+            this.lblTrongLuong.TabIndex = 10;
+            this.lblTrongLuong.Text = "Trọng lượng (kg):";
+            // 
+            // nudTrongLuong
+            // 
+            this.nudTrongLuong.DecimalPlaces = 3;
+            this.nudTrongLuong.Increment = new decimal(new int[] {
+            5,
+            0,
+            0,
+            65536});
+            this.nudTrongLuong.Location = new System.Drawing.Point(120, 166);
+            this.nudTrongLuong.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.nudTrongLuong.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
+            this.nudTrongLuong.Name = "nudTrongLuong";
+            this.nudTrongLuong.Size = new System.Drawing.Size(129, 23);
+            this.nudTrongLuong.TabIndex = 11;
+            // 
+            // btnThem
+            // 
+            this.btnThem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(120)))), ((int)(((byte)(80)))));
+            this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnThem.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnThem.ForeColor = System.Drawing.Color.White;
+            this.btnThem.Location = new System.Drawing.Point(21, 244);
+            this.btnThem.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnThem.Name = "btnThem";
+            this.btnThem.Size = new System.Drawing.Size(81, 31);
+            this.btnThem.TabIndex = 12;
+            this.btnThem.Text = "Thêm";
+            this.btnThem.UseVisualStyleBackColor = false;
+            // 
+            // btnSua
+            // 
+            this.btnSua.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(218)))), ((int)(((byte)(151)))), ((int)(((byte)(45)))));
+            this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSua.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSua.ForeColor = System.Drawing.Color.White;
+            this.btnSua.Location = new System.Drawing.Point(110, 244);
+            this.btnSua.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new System.Drawing.Size(81, 31);
+            this.btnSua.TabIndex = 13;
+            this.btnSua.Text = "Sửa";
+            this.btnSua.UseVisualStyleBackColor = false;
+            // 
+            // btnXoa
+            // 
+            this.btnXoa.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(55)))), ((int)(((byte)(55)))));
+            this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXoa.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnXoa.ForeColor = System.Drawing.Color.White;
+            this.btnXoa.Location = new System.Drawing.Point(199, 244);
+            this.btnXoa.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(81, 31);
+            this.btnXoa.TabIndex = 14;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = false;
+            // 
+            // txtTimKiem
+            // 
+            this.txtTimKiem.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtTimKiem.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtTimKiem.Location = new System.Drawing.Point(403, 248);
+            this.txtTimKiem.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtTimKiem.MaxLength = 100;
+            this.txtTimKiem.Name = "txtTimKiem";
+            this.txtTimKiem.Size = new System.Drawing.Size(328, 23);
+            this.txtTimKiem.TabIndex = 15;
+            // 
+            // btnTimKiem
+            // 
+            this.btnTimKiem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnTimKiem.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnTimKiem.Location = new System.Drawing.Point(759, 241);
+            this.btnTimKiem.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnTimKiem.Name = "btnTimKiem";
+            this.btnTimKiem.Size = new System.Drawing.Size(107, 31);
+            this.btnTimKiem.TabIndex = 16;
+            this.btnTimKiem.Text = "Tìm";
+            this.btnTimKiem.UseVisualStyleBackColor = true;
+            // 
+            // btnLamMoi
+            // 
+            this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnLamMoi.Location = new System.Drawing.Point(291, 244);
+            this.btnLamMoi.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnLamMoi.Name = "btnLamMoi";
+            this.btnLamMoi.Size = new System.Drawing.Size(81, 31);
+            this.btnLamMoi.TabIndex = 17;
+            this.btnLamMoi.Text = "Làm mới";
+            this.btnLamMoi.UseVisualStyleBackColor = true;
+            // 
+            // btnXemLichSu
+            // 
+            this.btnXemLichSu.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnXemLichSu.Location = new System.Drawing.Point(21, 310);
+            this.btnXemLichSu.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.btnXemLichSu.Name = "btnXemLichSu";
+            this.btnXemLichSu.Size = new System.Drawing.Size(170, 27);
+            this.btnXemLichSu.TabIndex = 18;
+            this.btnXemLichSu.Text = "Lịch sử trạng thái";
+            this.btnXemLichSu.UseVisualStyleBackColor = true;
+            // 
+            // lblGhiChuTrangThai
+            // 
+            this.lblGhiChuTrangThai.AutoSize = true;
+            this.lblGhiChuTrangThai.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblGhiChuTrangThai.Location = new System.Drawing.Point(228, 284);
+            this.lblGhiChuTrangThai.Name = "lblGhiChuTrangThai";
+            this.lblGhiChuTrangThai.Size = new System.Drawing.Size(144, 15);
+            this.lblGhiChuTrangThai.TabIndex = 19;
+            this.lblGhiChuTrangThai.Text = "Ghi chú khi đổi trạng thái:";
+            // 
+            // txtGhiChuTrangThai
+            // 
+            this.txtGhiChuTrangThai.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtGhiChuTrangThai.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtGhiChuTrangThai.Location = new System.Drawing.Point(403, 281);
+            this.txtGhiChuTrangThai.MaxLength = 500;
+            this.txtGhiChuTrangThai.Name = "txtGhiChuTrangThai";
+            this.txtGhiChuTrangThai.Size = new System.Drawing.Size(463, 23);
+            this.txtGhiChuTrangThai.TabIndex = 20;
+            // 
+            // btnManagePackages
+            // 
+            this.btnManagePackages.Location = new System.Drawing.Point(199, 309);
+            this.btnManagePackages.Name = "btnManagePackages";
+            this.btnManagePackages.Size = new System.Drawing.Size(173, 28);
+            this.btnManagePackages.TabIndex = 27;
+            this.btnManagePackages.Text = "Kiện hàng / hàng hóa";
+            this.btnManagePackages.UseVisualStyleBackColor = true;
+            // 
+            // btnCalculateFee
+            // 
+            this.btnCalculateFee.Location = new System.Drawing.Point(291, 203);
+            this.btnCalculateFee.Name = "btnCalculateFee";
+            this.btnCalculateFee.Size = new System.Drawing.Size(129, 31);
+            this.btnCalculateFee.TabIndex = 26;
+            this.btnCalculateFee.Text = "Tính phí";
+            this.btnCalculateFee.UseVisualStyleBackColor = true;
+            // 
+            // lblServiceType
+            // 
+            this.lblServiceType.AutoSize = true;
+            this.lblServiceType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblServiceType.Location = new System.Drawing.Point(21, 211);
+            this.lblServiceType.Name = "lblServiceType";
+            this.lblServiceType.Size = new System.Drawing.Size(50, 15);
+            this.lblServiceType.TabIndex = 24;
+            this.lblServiceType.Text = "Dịch vụ:";
+            // 
+            // cboServiceType
+            // 
+            this.cboServiceType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboServiceType.FormattingEnabled = true;
+            this.cboServiceType.Location = new System.Drawing.Point(120, 206);
+            this.cboServiceType.Name = "cboServiceType";
+            this.cboServiceType.Size = new System.Drawing.Size(155, 23);
+            this.cboServiceType.TabIndex = 25;
+            // 
+            // dgvDonHang
+            // 
+            this.dgvDonHang.AllowUserToAddRows = false;
+            this.dgvDonHang.AllowUserToDeleteRows = false;
+            this.dgvDonHang.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvDonHang.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDonHang.BackgroundColor = System.Drawing.Color.White;
+            this.dgvDonHang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDonHang.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colMaVanDon,
+            this.colKhachHang,
+            this.colTaiXe,
+            this.colNguoiNhan,
+            this.colSDT,
+            this.colDiaChi,
+            this.colKhoiLuong,
+            this.colServiceType,
+            this.colPhiVanChuyen,
+            this.colTrangThai});
+            this.dgvDonHang.Location = new System.Drawing.Point(17, 433);
+            this.dgvDonHang.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.dgvDonHang.MultiSelect = false;
+            this.dgvDonHang.Name = "dgvDonHang";
+            this.dgvDonHang.ReadOnly = true;
+            this.dgvDonHang.RowHeadersVisible = false;
+            this.dgvDonHang.RowHeadersWidth = 82;
+            this.dgvDonHang.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDonHang.Size = new System.Drawing.Size(884, 147);
+            this.dgvDonHang.TabIndex = 2;
+            // 
+            // colMaVanDon
+            // 
+            this.colMaVanDon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colMaVanDon.DataPropertyName = "OrderCode";
+            this.colMaVanDon.HeaderText = "Mã Vận Đơn";
+            this.colMaVanDon.MinimumWidth = 90;
+            this.colMaVanDon.Name = "colMaVanDon";
+            this.colMaVanDon.ReadOnly = true;
+            // 
+            // colKhachHang
+            // 
+            this.colKhachHang.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colKhachHang.DataPropertyName = "CustomerName";
+            this.colKhachHang.HeaderText = "Khách hàng";
+            this.colKhachHang.MinimumWidth = 100;
+            this.colKhachHang.Name = "colKhachHang";
+            this.colKhachHang.ReadOnly = true;
+            // 
+            // colTaiXe
+            // 
+            this.colTaiXe.DataPropertyName = "DriverName";
+            this.colTaiXe.HeaderText = "Tài xế";
+            this.colTaiXe.MinimumWidth = 85;
+            this.colTaiXe.Name = "colTaiXe";
+            this.colTaiXe.ReadOnly = true;
+            // 
+            // colNguoiNhan
+            // 
+            this.colNguoiNhan.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colNguoiNhan.DataPropertyName = "RecipientName";
+            this.colNguoiNhan.HeaderText = "Người nhận";
+            this.colNguoiNhan.MinimumWidth = 95;
+            this.colNguoiNhan.Name = "colNguoiNhan";
+            this.colNguoiNhan.ReadOnly = true;
+            // 
+            // colSDT
+            // 
+            this.colSDT.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colSDT.DataPropertyName = "RecipientPhone";
+            this.colSDT.HeaderText = "SĐT";
+            this.colSDT.MinimumWidth = 85;
+            this.colSDT.Name = "colSDT";
+            this.colSDT.ReadOnly = true;
+            // 
+            // colDiaChi
+            // 
+            this.colDiaChi.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colDiaChi.DataPropertyName = "DeliveryAddress";
+            this.colDiaChi.HeaderText = "Địa chỉ ";
+            this.colDiaChi.MinimumWidth = 110;
+            this.colDiaChi.Name = "colDiaChi";
+            this.colDiaChi.ReadOnly = true;
+            // 
+            // colKhoiLuong
+            // 
+            this.colKhoiLuong.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colKhoiLuong.DataPropertyName = "WeightKg";
+            this.colKhoiLuong.HeaderText = "Khối lượng (kg)";
+            this.colKhoiLuong.MinimumWidth = 90;
+            this.colKhoiLuong.Name = "colKhoiLuong";
+            this.colKhoiLuong.ReadOnly = true;
+            // 
+            // colServiceType
+            // 
+            this.colServiceType.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colServiceType.DataPropertyName = "ServiceType";
+            this.colServiceType.HeaderText = "Dịch vụ";
+            this.colServiceType.MinimumWidth = 75;
+            this.colServiceType.Name = "colServiceType";
+            this.colServiceType.ReadOnly = true;
+            // 
+            // colPhiVanChuyen
+            // 
+            this.colPhiVanChuyen.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colPhiVanChuyen.DataPropertyName = "ShippingFee";
+            this.colPhiVanChuyen.HeaderText = "Phí vận chuyển";
+            this.colPhiVanChuyen.MinimumWidth = 100;
+            this.colPhiVanChuyen.Name = "colPhiVanChuyen";
+            this.colPhiVanChuyen.ReadOnly = true;
+            // 
+            // colTrangThai
+            // 
+            this.colTrangThai.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colTrangThai.DataPropertyName = "Status";
+            this.colTrangThai.HeaderText = "Trạng thái";
+            this.colTrangThai.MinimumWidth = 90;
+            this.colTrangThai.Name = "colTrangThai";
+            this.colTrangThai.ReadOnly = true;
+            // 
+            // pnlOrderPaging
+            // 
+            this.pnlOrderPaging.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlOrderPaging.Controls.Add(this.btnPreviousOrderPage);
+            this.pnlOrderPaging.Controls.Add(this.lblOrderPageInfo);
+            this.pnlOrderPaging.Controls.Add(this.btnNextOrderPage);
+            this.pnlOrderPaging.Location = new System.Drawing.Point(17, 589);
+            this.pnlOrderPaging.Name = "pnlOrderPaging";
+            this.pnlOrderPaging.Size = new System.Drawing.Size(884, 26);
+            this.pnlOrderPaging.TabIndex = 3;
+            // 
+            // btnPreviousOrderPage
+            // 
+            this.btnPreviousOrderPage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPreviousOrderPage.Location = new System.Drawing.Point(1475, 0);
+            this.btnPreviousOrderPage.Name = "btnPreviousOrderPage";
+            this.btnPreviousOrderPage.Size = new System.Drawing.Size(69, 24);
+            this.btnPreviousOrderPage.TabIndex = 0;
+            this.btnPreviousOrderPage.Text = "Trước";
+            this.btnPreviousOrderPage.UseVisualStyleBackColor = true;
+            // 
+            // lblOrderPageInfo
+            // 
+            this.lblOrderPageInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblOrderPageInfo.Location = new System.Drawing.Point(1304, 0);
+            this.lblOrderPageInfo.Name = "lblOrderPageInfo";
+            this.lblOrderPageInfo.Size = new System.Drawing.Size(163, 24);
+            this.lblOrderPageInfo.TabIndex = 1;
+            this.lblOrderPageInfo.Text = "Trang 1/1 · 0 đơn hàng";
+            this.lblOrderPageInfo.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // btnNextOrderPage
+            // 
+            this.btnNextOrderPage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnNextOrderPage.Location = new System.Drawing.Point(1552, 0);
+            this.btnNextOrderPage.Name = "btnNextOrderPage";
+            this.btnNextOrderPage.Size = new System.Drawing.Size(69, 24);
+            this.btnNextOrderPage.TabIndex = 2;
+            this.btnNextOrderPage.Text = "Sau";
+            this.btnNextOrderPage.UseVisualStyleBackColor = true;
+            // 
+            // FrmOrder
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1055, 624);
+            this.Controls.Add(this.pnlOrderPaging);
+            this.Controls.Add(this.dgvDonHang);
+            this.Controls.Add(this.grpThongTin);
+            this.Controls.Add(this.lblTitle);
+            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.MinimumSize = new System.Drawing.Size(962, 629);
+            this.Name = "FrmOrder";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Quản lý đơn hàng";
+            this.grpThongTin.ResumeLayout(false);
+            this.grpThongTin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPhiVanChuyen)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudTrongLuong)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDonHang)).EndInit();
+            this.pnlOrderPaging.ResumeLayout(false);
+            this.ResumeLayout(false);
+
     }
 
     private Label lblMaVanDon = null!;
