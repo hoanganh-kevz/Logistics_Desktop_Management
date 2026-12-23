@@ -20,7 +20,7 @@ Các màn hình quản lý dữ liệu có tìm kiếm, kiểm tra đầu vào v
 - **C# / .NET Framework 4.8, Windows Forms:** giao diện được tổ chức bằng các Form có `.cs`, `.Designer.cs` và `.resx`.
 - **SQL Server, ADO.NET:** truy vấn có tham số bằng `System.Data.SqlClient`; các thao tác liên quan nhiều bảng dùng transaction.
 - **RDLC và Microsoft ReportViewer:** xem và in báo cáo bằng package `Microsoft.ReportingServices.ReportViewerControl.Winforms`.
-- **GUI – BLL – DAL – DTO:** GUI xử lý tương tác; BLL kiểm tra quy tắc nghiệp vụ; DAL truy cập SQL Server; DTO truyền dữ liệu giữa các lớp.
+- **GUI - BLL - DAL - DTO:** GUI xử lý tương tác; BLL kiểm tra quy tắc nghiệp vụ; DAL truy cập SQL Server; DTO truyền dữ liệu giữa các lớp.
 
 ```mermaid
 flowchart LR
@@ -46,11 +46,11 @@ Mỗi thành viên phụ trách một mảng chính và một báo cáo RDLC ri�
 
 | Thành viên | Mảng phụ trách | Báo cáo RDLC được giao |
 | --- | --- | --- |
-| **Nguyễn Hoàng Anh** – nhóm trưởng | BLL, DTO: mô hình dữ liệu, interface service, kiểm tra đầu vào, quy tắc nghiệp vụ và tích hợp. | Đơn hàng theo trạng thái – `OrderStatusReport.rdlc` |
-| **Phạm Minh Trung** | SQL Server, DAL: thiết kế bảng, dữ liệu mẫu, kết nối ADO.NET, repository và truy vấn báo cáo. | Khối lượng công việc theo tài xế – `DriverWorkloadReport.rdlc` |
-| **Bảo Hân** | GUI: màn hình khách hàng và tài xế; nhập liệu, hiển thị và thao tác trên Form. | Đơn hàng theo khách hàng – `CustomerActivityReport.rdlc` |
-| **Minh Phương** | GUI: màn hình đơn hàng, kiện hàng và lịch sử trạng thái. | Lịch sử thay đổi trạng thái đơn – `OrderHistoryReport.rdlc` |
-| **Kim Ngân** | GUI: màn hình chính, điều hướng, màn hình báo cáo và bảng lương. | Bảng lương tài xế – `DriverPayrollReport.rdlc` |
+| **Nguyễn Hoàng Anh** - nhóm trưởng | BLL, DTO: mô hình dữ liệu, interface service, kiểm tra đầu vào, quy tắc nghiệp vụ và tích hợp. | Đơn hàng theo trạng thái - `OrderStatusReport.rdlc` |
+| **Phạm Minh Trung** | SQL Server, DAL: thiết kế bảng, dữ liệu mẫu, kết nối ADO.NET, repository và truy vấn báo cáo. | Khối lượng công việc theo tài xế - `DriverWorkloadReport.rdlc` |
+| **Bảo Hân** | GUI: màn hình khách hàng và tài xế; nhập liệu, hiển thị và thao tác trên Form. | Đơn hàng theo khách hàng - `CustomerActivityReport.rdlc` |
+| **Minh Phương** | GUI: màn hình đơn hàng, kiện hàng và lịch sử trạng thái. | Lịch sử thay đổi trạng thái đơn - `OrderHistoryReport.rdlc` |
+| **Kim Ngân** | GUI: màn hình chính, điều hướng, màn hình báo cáo và bảng lương. | Bảng lương tài xế - `DriverPayrollReport.rdlc` |
 
 **Báo cáo RDLC:** ứng dụng hiện có năm mẫu riêng, được nhúng vào project và mở từ các màn hình tương ứng: [`OrderStatusReport.rdlc`](LogisticsDesktop.GUI/Reports/OrderStatusReport.rdlc), [`DriverWorkloadReport.rdlc`](LogisticsDesktop.GUI/Reports/DriverWorkloadReport.rdlc), [`CustomerActivityReport.rdlc`](LogisticsDesktop.GUI/Reports/CustomerActivityReport.rdlc), [`OrderHistoryReport.rdlc`](LogisticsDesktop.GUI/Reports/OrderHistoryReport.rdlc) và [`DriverPayrollReport.rdlc`](LogisticsDesktop.GUI/Reports/DriverPayrollReport.rdlc). Bốn báo cáo vận hành nằm trong màn hình Báo cáo hoạt động; bảng lương có nút Xem/in RDLC riêng.
 
@@ -62,15 +62,14 @@ Yêu cầu: **Windows**, **Visual Studio 2022 17.8 trở lên** với workload .
 
 1. Clone repository và mở `LogisticsDesktop.sln` trong Visual Studio.
 2. Chạy `Database/CreateDatabase.sql` trên SQL Server để tạo `LogisticsDesktopDB`.
-3. Chạy các script dữ liệu mẫu theo thứ tự trong [Phụ lục A – Hướng dẫn cài đặt và chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md).
+3. Chạy các script dữ liệu mẫu theo thứ tự trong [Phụ lục A - Hướng dẫn cài đặt và chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md).
 4. Đặt `LogisticsDesktop.GUI` làm startup project, build và chạy. Lần đầu ứng dụng sẽ yêu cầu tạo tài khoản quản trị viên nếu database chưa có tài khoản.
 
 Mặc định ứng dụng kết nối `(localdb)\MSSQLLocalDB` bằng Windows Authentication. Nếu dùng SQL Server khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING` theo hướng dẫn trong phụ lục. Không lưu mật khẩu hoặc chuỗi kết nối riêng của máy vào Git.
 
 ## Phụ lục và tài liệu tham khảo trong báo cáo
 
-- [Báo cáo LaTeX – hướng dẫn biên dịch](docs/bao-cao/README.md) và [PDF](docs/bao-cao/BaoCaoLogistics.pdf)
-- [Phụ lục A – Cài đặt, dữ liệu mẫu và kịch bản chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md)
+- [Phụ lục A - Cài đặt, dữ liệu mẫu và kịch bản chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md)
 - [Script cơ sở dữ liệu](Database/CreateDatabase.sql) và [thư mục migration](Database/Migrations)
 - [Năm mẫu báo cáo RDLC](LogisticsDesktop.GUI/Reports) và [DataSet](LogisticsDesktop.GUI/Reports/LogisticsReportDataSet.xsd)
 
