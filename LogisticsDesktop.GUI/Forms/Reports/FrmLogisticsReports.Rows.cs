@@ -70,4 +70,14 @@ public partial class FrmLogisticsReports
         _ => Array.Empty<string>()
     };
 
+    /// <summary>Chọn file RDLC tương ứng với loại báo cáo đang mở.</summary>
+    private static string GetReportResourceName(ReportKind reportKind) => reportKind switch
+    {
+        ReportKind.CustomerActivity => "CustomerActivityReport.rdlc",
+        ReportKind.DriverWorkload => "DriverWorkloadReport.rdlc",
+        ReportKind.OrderStatus => "OrderStatusReport.rdlc",
+        ReportKind.OrderHistory => "OrderHistoryReport.rdlc",
+        _ => throw new InvalidOperationException("Không tìm thấy mẫu RDLC cho báo cáo đã chọn.")
+    };
+
 }

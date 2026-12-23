@@ -13,6 +13,7 @@
               <xs:element name="Column5" type="xs:string" minOccurs="0" />
               <xs:element name="Column6" type="xs:string" minOccurs="0" />
               <xs:element name="Column7" type="xs:string" minOccurs="0" />
+              <xs:element name="Column8" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

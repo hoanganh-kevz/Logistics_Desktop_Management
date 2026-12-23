@@ -52,7 +52,7 @@ Mỗi thành viên phụ trách một mảng chính và một báo cáo RDLC ri�
 | **Minh Phương** | GUI: màn hình đơn hàng, kiện hàng và lịch sử trạng thái. | Lịch sử thay đổi trạng thái đơn – `OrderHistoryReport.rdlc` |
 | **Kim Ngân** | GUI: màn hình chính, điều hướng, màn hình báo cáo và bảng lương. | Bảng lương tài xế – `DriverPayrollReport.rdlc` |
 
-**Tiến độ RDLC:** mã nguồn hiện có một mẫu [`LogisticsOperations.rdlc`](LogisticsDesktop.GUI/Reports/LogisticsOperations.rdlc) dùng chung cho bốn báo cáo hoạt động. Màn hình bảng lương hiện hiển thị bằng bảng dữ liệu. Năm file RDLC riêng trong bảng trên là phần việc cần hoàn thiện để đáp ứng yêu cầu mỗi thành viên làm một báo cáo; bảng phân công không có nghĩa các file đó đã được tạo.
+**Báo cáo RDLC:** ứng dụng hiện có năm mẫu riêng, được nhúng vào project và mở từ các màn hình tương ứng: [`OrderStatusReport.rdlc`](LogisticsDesktop.GUI/Reports/OrderStatusReport.rdlc), [`DriverWorkloadReport.rdlc`](LogisticsDesktop.GUI/Reports/DriverWorkloadReport.rdlc), [`CustomerActivityReport.rdlc`](LogisticsDesktop.GUI/Reports/CustomerActivityReport.rdlc), [`OrderHistoryReport.rdlc`](LogisticsDesktop.GUI/Reports/OrderHistoryReport.rdlc) và [`DriverPayrollReport.rdlc`](LogisticsDesktop.GUI/Reports/DriverPayrollReport.rdlc). Bốn báo cáo vận hành nằm trong màn hình Báo cáo hoạt động; bảng lương có nút Xem/in RDLC riêng.
 
 Chi tiết từng commit và phần việc có thể xem tại [lịch sử Git](https://github.com/hoanganh-kevz/Logistics_Desktop_Management/commits/main) và các issue/pull request của repository.
 
@@ -69,8 +69,9 @@ Mặc định ứng dụng kết nối `(localdb)\MSSQLLocalDB` bằng Windows A
 
 ## Phụ lục và tài liệu tham khảo trong báo cáo
 
+- [Báo cáo LaTeX – hướng dẫn biên dịch](docs/bao-cao/README.md) và [PDF](docs/bao-cao/BaoCaoLogistics.pdf)
 - [Phụ lục A – Cài đặt, dữ liệu mẫu và kịch bản chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md)
 - [Script cơ sở dữ liệu](Database/CreateDatabase.sql) và [thư mục migration](Database/Migrations)
-- [Mẫu báo cáo RDLC](LogisticsDesktop.GUI/Reports/LogisticsOperations.rdlc) và [DataSet](LogisticsDesktop.GUI/Reports/LogisticsReportDataSet.xsd)
+- [Năm mẫu báo cáo RDLC](LogisticsDesktop.GUI/Reports) và [DataSet](LogisticsDesktop.GUI/Reports/LogisticsReportDataSet.xsd)
 
-Có thể đặt các đường dẫn này trong phần phụ lục của báo cáo Word hoặc thêm link tới README của repository. Repository đang ở chế độ **Private**, nên người xem cần được cấp quyền GitHub để mở link.
+Repository đang ở chế độ **Private**, nên người xem cần được cấp quyền GitHub để mở link.

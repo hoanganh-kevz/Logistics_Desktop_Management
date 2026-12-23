@@ -184,8 +184,10 @@
       <LogicalName>LogisticsDesktop.GUI.Forms.FrmRdlcReportViewer.resources</LogicalName>
       <DependentUpon>FrmRdlcReportViewer.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\LogisticsOperations.rdlc">
-      <LogicalName>LogisticsDesktop.GUI.Reports.LogisticsOperations.rdlc</LogicalName>
-    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\CustomerActivityReport.rdlc" />
+    <EmbeddedResource Include="Reports\DriverWorkloadReport.rdlc" />
+    <EmbeddedResource Include="Reports\OrderStatusReport.rdlc" />
+    <EmbeddedResource Include="Reports\OrderHistoryReport.rdlc" />
+    <EmbeddedResource Include="Reports\DriverPayrollReport.rdlc" />
   </ItemGroup>
 </Project>

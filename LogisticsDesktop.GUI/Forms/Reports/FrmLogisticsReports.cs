@@ -66,6 +66,7 @@ public partial class FrmLogisticsReports : Form
         using var form = new FrmRdlcReportViewer(
             _currentPrintRows,
             option.Label,
+            GetReportResourceName(reportKind),
             GetReportHeaders(reportKind),
             dtpFrom.Value.Date,
             dtpThrough.Value.Date);

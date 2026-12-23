@@ -7,6 +7,7 @@ partial class FrmPayrollReport
     private Label lblMonth = null!;
     private DateTimePicker dtpMonth = null!;
     private Button btnLoad = null!;
+    private Button btnViewRdlc = null!;
     private DataGridView dgvPayroll = null!;
     private DataGridViewTextBoxColumn colDriverId = null!;
     private DataGridViewTextBoxColumn colFullName = null!;
@@ -23,6 +24,7 @@ partial class FrmPayrollReport
         lblMonth = new Label();
         dtpMonth = new DateTimePicker();
         btnLoad = new Button();
+        btnViewRdlc = new Button();
         dgvPayroll = new DataGridView();
         colDriverId = new DataGridViewTextBoxColumn();
         colFullName = new DataGridViewTextBoxColumn();
@@ -56,6 +58,15 @@ partial class FrmPayrollReport
         btnLoad.Text = "Xem bảng lương";
         btnLoad.UseVisualStyleBackColor = true;
         btnLoad.Click += btnLoad_Click;
+
+        btnViewRdlc.Name = "btnViewRdlc";
+        btnViewRdlc.Location = new Point(340, 40);
+        btnViewRdlc.Size = new Size(130, 32);
+        btnViewRdlc.TabIndex = 2;
+        btnViewRdlc.Text = "Xem/in RDLC";
+        btnViewRdlc.UseVisualStyleBackColor = true;
+        btnViewRdlc.Enabled = false;
+        btnViewRdlc.Click += btnViewRdlc_Click;
 
         colDriverId.Name = "colDriverId";
         colDriverId.HeaderText = "Mã tài xế";
@@ -126,6 +137,7 @@ partial class FrmPayrollReport
         Controls.Add(lblMonth);
         Controls.Add(dtpMonth);
         Controls.Add(btnLoad);
+        Controls.Add(btnViewRdlc);
         Controls.Add(dgvPayroll);
         Controls.Add(lblSummary);
         Name = "FrmPayrollReport";

@@ -10,6 +10,7 @@ public partial class FrmRdlcReportViewer : Form
 {
     private readonly IReadOnlyList<ReportPrintRow>? _rows;
     private readonly string? _reportTitle;
+    private readonly string? _reportResourceName;
     private readonly IReadOnlyList<string>? _headers;
     private readonly DateTime _fromDate;
     private readonly DateTime _throughDate;
@@ -28,6 +29,7 @@ public partial class FrmRdlcReportViewer : Form
     public FrmRdlcReportViewer(
         IReadOnlyList<ReportPrintRow> rows,
         string reportTitle,
+        string reportResourceName,
         IReadOnlyList<string> headers,
         DateTime fromDate,
         DateTime throughDate)
@@ -35,6 +37,7 @@ public partial class FrmRdlcReportViewer : Form
     {
         _rows = rows ?? throw new ArgumentNullException(nameof(rows));
         _reportTitle = reportTitle ?? throw new ArgumentNullException(nameof(reportTitle));
+        _reportResourceName = reportResourceName ?? throw new ArgumentNullException(nameof(reportResourceName));
         _headers = headers ?? throw new ArgumentNullException(nameof(headers));
         _fromDate = fromDate.Date;
         _throughDate = throughDate.Date;
@@ -50,7 +53,7 @@ public partial class FrmRdlcReportViewer : Form
             return;
         }
 
-        if (_rows is null || _headers is null || _reportTitle is null)
+        if (_rows is null || _headers is null || _reportTitle is null || _reportResourceName is null)
         {
             return;
         }
@@ -69,7 +72,7 @@ public partial class FrmRdlcReportViewer : Form
             _reportViewer = reportViewer;
 
             using var reportStream = Assembly.GetExecutingAssembly()
-                .GetManifestResourceStream("LogisticsDesktop.GUI.Reports.LogisticsOperations.rdlc")
+                .GetManifestResourceStream($"LogisticsDesktop.GUI.Reports.{_reportResourceName}")
                 ?? throw new InvalidOperationException("Không tìm thấy tài nguyên RDLC trong ứng dụng.");
 
             var localReport = reportViewer.LocalReport;
@@ -78,18 +81,7 @@ public partial class FrmRdlcReportViewer : Form
             _reportDataSet = CreateReportDataSet(_rows);
             localReport.DataSources.Add(new ReportDataSource(
                 "ReportRows", _reportDataSet.Tables["ReportRows"]));
-            localReport.SetParameters(new[]
-            {
-                new ReportParameter("Title", _reportTitle),
-                new ReportParameter("Period", $"Từ {_fromDate:dd/MM/yyyy} đến {_throughDate:dd/MM/yyyy}"),
-                new ReportParameter("Header1", GetHeader(0)),
-                new ReportParameter("Header2", GetHeader(1)),
-                new ReportParameter("Header3", GetHeader(2)),
-                new ReportParameter("Header4", GetHeader(3)),
-                new ReportParameter("Header5", GetHeader(4)),
-                new ReportParameter("Header6", GetHeader(5)),
-                new ReportParameter("Header7", GetHeader(6))
-            });
+            localReport.SetParameters(CreateReportParameters());
             reportViewer.RefreshReport();
             pnlDesignerPreview.Visible = false;
         }
@@ -105,7 +97,7 @@ public partial class FrmRdlcReportViewer : Form
     {
         var dataSet = new DataSet("LogisticsReportDataSet");
         var table = new DataTable("ReportRows");
-        for (var index = 1; index <= 7; index++)
+        for (var index = 1; index <= 8; index++)
         {
             table.Columns.Add($"Column{index}", typeof(string));
         }
@@ -119,13 +111,24 @@ public partial class FrmRdlcReportViewer : Form
                 reportRow.Column4,
                 reportRow.Column5,
                 reportRow.Column6,
-                reportRow.Column7);
+                reportRow.Column7,
+                reportRow.Column8);
         }
 
         dataSet.Tables.Add(table);
         return dataSet;
     }
 
-    private string GetHeader(int index) =>
-        _headers is not null && index < _headers.Count ? _headers[index] : string.Empty;
+    /// <summary>Tạo các tham số tiêu đề, thời gian và cột cho mẫu RDLC.</summary>
+    private ReportParameter[] CreateReportParameters()
+    {
+        var parameters = new List<ReportParameter>
+        {
+            new("Title", _reportTitle!),
+            new("Period", $"Từ {_fromDate:dd/MM/yyyy} đến {_throughDate:dd/MM/yyyy}")
+        };
+        parameters.AddRange(_headers!.Select((header, index) =>
+            new ReportParameter($"Header{index + 1}", header)));
+        return parameters.ToArray();
+    }
 }
