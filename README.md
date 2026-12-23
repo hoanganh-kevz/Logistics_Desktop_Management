@@ -46,11 +46,11 @@ Mỗi thành viên phụ trách một mảng chính và một báo cáo RDLC ri�
 
 | Thành viên | Mảng phụ trách | Báo cáo RDLC được giao |
 | --- | --- | --- |
-| **Nguyễn Hoàng Anh** - nhóm trưởng | BLL, DTO: mô hình dữ liệu, interface service, kiểm tra đầu vào, quy tắc nghiệp vụ và tích hợp. | Đơn hàng theo trạng thái – `OrderStatusReport.rdlc` |
+| **Nguyễn Hoàng Anh** - nhóm trưởng | BLL, DTO: mô hình dữ liệu, interface service, kiểm tra đầu vào, quy tắc nghiệp vụ và tích hợp. | Đơn hàng theo trạng thái - `OrderStatusReport.rdlc` |
 | **Phạm Minh Trung** | SQL Server, DAL: thiết kế bảng, dữ liệu mẫu, kết nối ADO.NET, repository và truy vấn báo cáo. | Khối lượng công việc theo tài xế - `DriverWorkloadReport.rdlc` |
-| **Bảo Hân** | GUI: màn hình khách hàng và tài xế; nhập liệu, hiển thị và thao tác trên Form. | Đơn hàng theo khách hàng – `CustomerActivityReport.rdlc` |
+| **Bảo Hân** | GUI: màn hình khách hàng và tài xế; nhập liệu, hiển thị và thao tác trên Form. | Đơn hàng theo khách hàng - `CustomerActivityReport.rdlc` |
 | **Minh Phương** | GUI: màn hình đơn hàng, kiện hàng và lịch sử trạng thái. | Lịch sử thay đổi trạng thái đơn - `OrderHistoryReport.rdlc` |
-| **Kim Ngân** | GUI: màn hình chính, điều hướng, màn hình báo cáo và bảng lương. | Bảng lương tài xế – `DriverPayrollReport.rdlc` |
+| **Kim Ngân** | GUI: màn hình chính, điều hướng, màn hình báo cáo và bảng lương. | Bảng lương tài xế - `DriverPayrollReport.rdlc` |
 
 **Tiến độ RDLC:** mã nguồn hiện có một mẫu [`LogisticsOperations.rdlc`](LogisticsDesktop.GUI/Reports/LogisticsOperations.rdlc) dùng chung cho bốn báo cáo hoạt động. Màn hình bảng lương hiện hiển thị bằng bảng dữ liệu. Năm file RDLC riêng trong bảng trên là phần việc cần hoàn thiện để đáp ứng yêu cầu mỗi thành viên làm một báo cáo; bảng phân công không có nghĩa các file đó đã được tạo.
 
