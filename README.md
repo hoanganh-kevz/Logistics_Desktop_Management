@@ -61,16 +61,24 @@ Chi tiết từng commit và phần việc có thể xem tại [lịch sử Git]
 Yêu cầu: **Windows**, **Visual Studio 2022 17.8 trở lên** với workload .NET desktop, **.NET Framework 4.8 Developer Pack** và **SQL Server hoặc SQL Server LocalDB**. Cả bốn project ứng dụng đều target `net48`. SDK 8 trong `global.json` chỉ cung cấp compiler/build tools; nó không phải runtime target của ứng dụng.
 
 1. Clone repository và mở `LogisticsDesktop.sln` trong Visual Studio.
-2. Chạy `Database/CreateDatabase.sql` trên SQL Server để tạo `LogisticsDesktopDB`.
-3. Chạy các script dữ liệu mẫu theo thứ tự trong [Phụ lục A - Hướng dẫn cài đặt và chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md).
-4. Đặt `LogisticsDesktop.GUI` làm startup project, build và chạy. Lần đầu ứng dụng sẽ yêu cầu tạo tài khoản quản trị viên nếu database chưa có tài khoản.
+2. Chạy [`Database/CreateDatabase.sql`](Database/CreateDatabase.sql) trên SQL Server để tạo `LogisticsDesktopDB` (16 bảng).
+3. Chạy các script dữ liệu mẫu theo thứ tự:
+   - [`Database/SeedData.sql`](Database/SeedData.sql) *(bắt buộc trước các bước sau: 3 khách hàng, 2 tài xế, 3 đơn hàng mẫu)*
+   - [`Database/SeedDemoScale.sql`](Database/SeedDemoScale.sql) *(tùy chọn: mở rộng lên ~50 khách hàng, 50 tài xế, 100 đơn hàng)*
+   - [`Database/SeedInventory.sql`](Database/SeedInventory.sql) *(2 kho, 8 mã hàng, tồn kho và phiếu nhập/xuất)*
+   - [`Database/SeedFleet.sql`](Database/SeedFleet.sql) *(10 phương tiện, phân công tài xế và lịch bảo trì)*
+   - [`Database/SeedDispatch.sql`](Database/SeedDispatch.sql) *(tuyến giao hàng mẫu `DEMO-ROUTE-001`; chạy sau `SeedData.sql` và `SeedFleet.sql`)*
+4. Đặt `LogisticsDesktop.GUI` làm startup project, build và chạy.
+   - Các script SQL không chèn sẵn tài khoản vào `dbo.UserAccounts`. Ở lần chạy đầu tiên khi bảng tài khoản còn trống, màn hình đăng nhập sẽ tự chuyển sang chế độ **Thiết lập tài khoản quản trị đầu tiên** (`Tạo quản trị viên`).
+   - Quy tắc hợp lệ khi tạo tài khoản: tên đăng nhập **4–50 ký tự** (`chữ`, `số`, `.`, `_`, `-`), mật khẩu **10–128 ký tự** có ít nhất **1 chữ cái và 1 chữ số**.
+   - Sau khi đăng nhập bằng tài khoản Quản trị viên vừa tạo, có thể vào mục **Quản lý tài khoản** để tạo thêm các vai trò `Điều phối viên`, `Tài xế` (gắn hồ sơ tài xế) hoặc `Nhân viên kho`.
 
-Mặc định ứng dụng kết nối `(localdb)\MSSQLLocalDB` bằng Windows Authentication. Nếu dùng SQL Server khác, đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING` theo hướng dẫn trong phụ lục. Không lưu mật khẩu hoặc chuỗi kết nối riêng của máy vào Git.
+Mặc định ứng dụng kết nối `(localdb)\MSSQLLocalDB` bằng Windows Authentication. Nếu dùng SQL Server khác (ví dụ `Server=.`), đặt biến môi trường `LOGISTICS_SQLSERVER_CONNECTION_STRING` (ví dụ: `Server=.;Database=LogisticsDesktopDB;Integrated Security=True;Encrypt=False;TrustServerCertificate=True;`). Không lưu mật khẩu hoặc chuỗi kết nối riêng của máy vào Git.
 
-## Phụ lục và tài liệu tham khảo trong báo cáo
+## Tài liệu và tài nguyên trong repository
 
-- [Phụ lục A - Cài đặt, dữ liệu mẫu và kịch bản chạy thử](docs/PhuLuc-A-HuongDan-Chay-Thu.md)
-- [Script cơ sở dữ liệu](Database/CreateDatabase.sql) và [thư mục migration](Database/Migrations)
+- [Script tạo cơ sở dữ liệu](Database/CreateDatabase.sql) và [thư mục migration](Database/Migrations)
+- [Bộ script dữ liệu mẫu](Database) (`SeedData.sql`, `SeedDemoScale.sql`, `SeedInventory.sql`, `SeedFleet.sql`, `SeedDispatch.sql`)
 - [Năm mẫu báo cáo RDLC](LogisticsDesktop.GUI/Reports) và [DataSet](LogisticsDesktop.GUI/Reports/LogisticsReportDataSet.xsd)
 
 Repository đang ở chế độ **Private**, nên người xem cần được cấp quyền GitHub để mở link.
