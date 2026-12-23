@@ -299,6 +299,7 @@ partial class FrmFleet
             this.btnVehicleSearch.Size = new System.Drawing.Size(140, 25);
             this.btnVehicleSearch.TabIndex = 1;
             this.btnVehicleSearch.Text = "Tìm kiếm";
+            this.btnVehicleSearch.Click += new System.EventHandler(this.btnVehicleSearch_Click);
             // 
             // btnVehicleRefresh
             // 
@@ -308,6 +309,7 @@ partial class FrmFleet
             this.btnVehicleRefresh.Size = new System.Drawing.Size(101, 28);
             this.btnVehicleRefresh.TabIndex = 2;
             this.btnVehicleRefresh.Text = "Làm mới";
+            this.btnVehicleRefresh.Click += new System.EventHandler(this.btnVehicleRefresh_Click);
             // 
             // txtVehicleId
             // 
@@ -405,7 +407,6 @@ partial class FrmFleet
             this.txtVehicleNotes.Name = "txtVehicleNotes";
             this.txtVehicleNotes.Size = new System.Drawing.Size(418, 25);
             this.txtVehicleNotes.TabIndex = 11;
-            this.txtVehicleNotes.TextChanged += new System.EventHandler(this.txtVehicleNotes_TextChanged);
             // 
             // btnVehicleAdd
             // 
@@ -415,6 +416,7 @@ partial class FrmFleet
             this.btnVehicleAdd.Size = new System.Drawing.Size(140, 25);
             this.btnVehicleAdd.TabIndex = 12;
             this.btnVehicleAdd.Text = "Thêm phương tiện";
+            this.btnVehicleAdd.Click += new System.EventHandler(this.btnVehicleAdd_Click);
             // 
             // btnVehicleUpdate
             // 
@@ -424,6 +426,7 @@ partial class FrmFleet
             this.btnVehicleUpdate.Size = new System.Drawing.Size(101, 25);
             this.btnVehicleUpdate.TabIndex = 13;
             this.btnVehicleUpdate.Text = "Cập nhật";
+            this.btnVehicleUpdate.Click += new System.EventHandler(this.btnVehicleUpdate_Click);
             // 
             // btnVehicleClear
             // 
@@ -433,6 +436,7 @@ partial class FrmFleet
             this.btnVehicleClear.Size = new System.Drawing.Size(105, 25);
             this.btnVehicleClear.TabIndex = 14;
             this.btnVehicleClear.Text = "Xóa nhập";
+            this.btnVehicleClear.Click += new System.EventHandler(this.btnVehicleClear_Click);
             // 
             // lblVehicleSearch
             // 
@@ -488,7 +492,6 @@ partial class FrmFleet
             this.lblMakeModel.Size = new System.Drawing.Size(142, 21);
             this.lblMakeModel.TabIndex = 20;
             this.lblMakeModel.Text = "Hãng / mẫu xe";
-            this.lblMakeModel.Click += new System.EventHandler(this.lblMakeModel_Click);
             // 
             // lblCapacity
             // 
@@ -516,7 +519,6 @@ partial class FrmFleet
             this.lblVehicleStatus.Size = new System.Drawing.Size(124, 21);
             this.lblVehicleStatus.TabIndex = 23;
             this.lblVehicleStatus.Text = "Trạng thái";
-            this.lblVehicleStatus.Click += new System.EventHandler(this.lblVehicleStatus_Click);
             // 
             // lblVehicleNotes
             // 
@@ -550,6 +552,7 @@ partial class FrmFleet
             this.dgvVehicles.Name = "dgvVehicles";
             this.dgvVehicles.Size = new System.Drawing.Size(962, 291);
             this.dgvVehicles.TabIndex = 1;
+            this.dgvVehicles.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvVehicles_CellClick);
             // 
             // colVehicleId
             // 
@@ -698,7 +701,6 @@ partial class FrmFleet
             this.txtAssignmentNote.Name = "txtAssignmentNote";
             this.txtAssignmentNote.Size = new System.Drawing.Size(248, 25);
             this.txtAssignmentNote.TabIndex = 5;
-            this.txtAssignmentNote.TextChanged += new System.EventHandler(this.txtAssignmentNote_TextChanged);
             // 
             // btnAssignDriver
             // 
@@ -708,7 +710,7 @@ partial class FrmFleet
             this.btnAssignDriver.Size = new System.Drawing.Size(93, 27);
             this.btnAssignDriver.TabIndex = 6;
             this.btnAssignDriver.Text = "Phân công xe";
-            this.btnAssignDriver.Click += new System.EventHandler(this.btnAssignDriver_Click_1);
+            this.btnAssignDriver.Click += new System.EventHandler(this.btnAssignDriver_Click);
             // 
             // btnReleaseAssignment
             // 
@@ -719,7 +721,7 @@ partial class FrmFleet
             this.btnReleaseAssignment.Size = new System.Drawing.Size(135, 27);
             this.btnReleaseAssignment.TabIndex = 7;
             this.btnReleaseAssignment.Text = "Thu hồi phân công";
-            this.btnReleaseAssignment.Click += new System.EventHandler(this.btnReleaseAssignment_Click_1);
+            this.btnReleaseAssignment.Click += new System.EventHandler(this.btnReleaseAssignment_Click);
             // 
             // chkShowAssignmentHistory
             // 
@@ -730,6 +732,7 @@ partial class FrmFleet
             this.chkShowAssignmentHistory.Size = new System.Drawing.Size(114, 23);
             this.chkShowAssignmentHistory.TabIndex = 8;
             this.chkShowAssignmentHistory.Text = "Xem cả lịch sử";
+            this.chkShowAssignmentHistory.CheckedChanged += new System.EventHandler(this.chkShowAssignmentHistory_CheckedChanged);
             // 
             // dgvAssignments
             // 
@@ -752,6 +755,7 @@ partial class FrmFleet
             this.dgvAssignments.Name = "dgvAssignments";
             this.dgvAssignments.Size = new System.Drawing.Size(999, 330);
             this.dgvAssignments.TabIndex = 1;
+            this.dgvAssignments.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAssignments_CellClick);
             // 
             // colAssignmentVehicle
             // 
@@ -867,6 +871,7 @@ partial class FrmFleet
             this.cboMaintenanceVehicle.Name = "cboMaintenanceVehicle";
             this.cboMaintenanceVehicle.Size = new System.Drawing.Size(185, 25);
             this.cboMaintenanceVehicle.TabIndex = 1;
+            this.cboMaintenanceVehicle.SelectedIndexChanged += new System.EventHandler(this.cboMaintenanceVehicle_SelectedIndexChanged);
             // 
             // lblMaintenanceType
             // 
@@ -876,7 +881,6 @@ partial class FrmFleet
             this.lblMaintenanceType.Size = new System.Drawing.Size(118, 19);
             this.lblMaintenanceType.TabIndex = 2;
             this.lblMaintenanceType.Text = "Loại bảo trì";
-            this.lblMaintenanceType.Click += new System.EventHandler(this.lblMaintenanceType_Click);
             // 
             // cboMaintenanceType
             // 
@@ -1031,6 +1035,7 @@ partial class FrmFleet
             this.btnMaintenanceAdd.Size = new System.Drawing.Size(144, 26);
             this.btnMaintenanceAdd.TabIndex = 18;
             this.btnMaintenanceAdd.Text = "Ghi phiếu bảo trì";
+            this.btnMaintenanceAdd.Click += new System.EventHandler(this.btnMaintenanceAdd_Click);
             // 
             // btnMaintenanceComplete
             // 
@@ -1051,6 +1056,7 @@ partial class FrmFleet
             this.btnMaintenanceRefresh.Size = new System.Drawing.Size(128, 25);
             this.btnMaintenanceRefresh.TabIndex = 20;
             this.btnMaintenanceRefresh.Text = "Làm mới lịch sử";
+            this.btnMaintenanceRefresh.Click += new System.EventHandler(this.btnMaintenanceRefresh_Click);
             // 
             // dgvMaintenance
             // 
@@ -1076,6 +1082,7 @@ partial class FrmFleet
             this.dgvMaintenance.Name = "dgvMaintenance";
             this.dgvMaintenance.Size = new System.Drawing.Size(962, 282);
             this.dgvMaintenance.TabIndex = 1;
+            this.dgvMaintenance.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvMaintenance_CellClick);
             // 
             // colMaintenanceVehicle
             // 
@@ -1146,6 +1153,7 @@ partial class FrmFleet
             this.Name = "FrmFleet";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Quản lý đội xe";
+            this.Load += new System.EventHandler(this.FrmFleet_Load);
             this.tabMain.ResumeLayout(false);
             this.tabVehicles.ResumeLayout(false);
             this.layoutVehicles.ResumeLayout(false);

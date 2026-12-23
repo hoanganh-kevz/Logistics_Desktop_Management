@@ -292,6 +292,7 @@ partial class FrmInventory
             this.cboBalanceWarehouse.Name = "cboBalanceWarehouse";
             this.cboBalanceWarehouse.Size = new System.Drawing.Size(196, 25);
             this.cboBalanceWarehouse.TabIndex = 0;
+            this.cboBalanceWarehouse.SelectedIndexChanged += new System.EventHandler(this.cboBalanceWarehouse_SelectedIndexChanged);
             // 
             // txtBalanceSearch
             // 
@@ -309,6 +310,7 @@ partial class FrmInventory
             this.btnBalanceSearch.Size = new System.Drawing.Size(75, 26);
             this.btnBalanceSearch.TabIndex = 2;
             this.btnBalanceSearch.Text = "Tìm kiếm";
+            this.btnBalanceSearch.Click += new System.EventHandler(this.btnBalanceSearch_Click);
             // 
             // btnBalanceRefresh
             // 
@@ -318,6 +320,7 @@ partial class FrmInventory
             this.btnBalanceRefresh.Size = new System.Drawing.Size(71, 26);
             this.btnBalanceRefresh.TabIndex = 3;
             this.btnBalanceRefresh.Text = "Làm mới";
+            this.btnBalanceRefresh.Click += new System.EventHandler(this.btnBalanceRefresh_Click);
             // 
             // lblBalanceWarehouse
             // 
@@ -356,6 +359,7 @@ partial class FrmInventory
             this.dgvBalances.Name = "dgvBalances";
             this.dgvBalances.Size = new System.Drawing.Size(816, 355);
             this.dgvBalances.TabIndex = 1;
+            this.dgvBalances.RowPrePaint += new System.Windows.Forms.DataGridViewRowPrePaintEventHandler(this.dgvBalances_RowPrePaint);
             // 
             // colBalanceSku
             // 
@@ -536,6 +540,7 @@ partial class FrmInventory
             this.btnWarehouseAdd.Size = new System.Drawing.Size(82, 26);
             this.btnWarehouseAdd.TabIndex = 9;
             this.btnWarehouseAdd.Text = "Thêm kho";
+            this.btnWarehouseAdd.Click += new System.EventHandler(this.btnWarehouseAdd_Click);
             // 
             // btnWarehouseUpdate
             // 
@@ -545,7 +550,7 @@ partial class FrmInventory
             this.btnWarehouseUpdate.Size = new System.Drawing.Size(101, 26);
             this.btnWarehouseUpdate.TabIndex = 10;
             this.btnWarehouseUpdate.Text = "Cập nhật kho";
-            this.btnWarehouseUpdate.Click += new System.EventHandler(this.btnWarehouseUpdate_Click_1);
+            this.btnWarehouseUpdate.Click += new System.EventHandler(this.btnWarehouseUpdate_Click);
             // 
             // btnWarehouseClear
             // 
@@ -555,6 +560,7 @@ partial class FrmInventory
             this.btnWarehouseClear.Size = new System.Drawing.Size(82, 26);
             this.btnWarehouseClear.TabIndex = 11;
             this.btnWarehouseClear.Text = "Xóa nhập";
+            this.btnWarehouseClear.Click += new System.EventHandler(this.btnWarehouseClear_Click);
             // 
             // dgvWarehouses
             // 
@@ -572,6 +578,7 @@ partial class FrmInventory
             this.dgvWarehouses.Name = "dgvWarehouses";
             this.dgvWarehouses.Size = new System.Drawing.Size(816, 305);
             this.dgvWarehouses.TabIndex = 1;
+            this.dgvWarehouses.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvWarehouses_CellClick);
             // 
             // colWarehouseId
             // 
@@ -677,7 +684,6 @@ partial class FrmInventory
             this.lblSku.Size = new System.Drawing.Size(128, 21);
             this.lblSku.TabIndex = 2;
             this.lblSku.Text = "SKU";
-            this.lblSku.Click += new System.EventHandler(this.lblSku_Click);
             // 
             // txtSku
             // 
@@ -781,6 +787,7 @@ partial class FrmInventory
             this.btnItemAdd.Size = new System.Drawing.Size(116, 26);
             this.btnItemAdd.TabIndex = 13;
             this.btnItemAdd.Text = "Thêm mặt hàng";
+            this.btnItemAdd.Click += new System.EventHandler(this.btnItemAdd_Click);
             // 
             // btnItemUpdate
             // 
@@ -790,6 +797,7 @@ partial class FrmInventory
             this.btnItemUpdate.Size = new System.Drawing.Size(139, 26);
             this.btnItemUpdate.TabIndex = 14;
             this.btnItemUpdate.Text = "Cập nhật mặt hàng";
+            this.btnItemUpdate.Click += new System.EventHandler(this.btnItemUpdate_Click);
             // 
             // btnItemClear
             // 
@@ -799,6 +807,7 @@ partial class FrmInventory
             this.btnItemClear.Size = new System.Drawing.Size(90, 26);
             this.btnItemClear.TabIndex = 15;
             this.btnItemClear.Text = "Xóa nhập";
+            this.btnItemClear.Click += new System.EventHandler(this.btnItemClear_Click);
             // 
             // dgvItems
             // 
@@ -818,6 +827,7 @@ partial class FrmInventory
             this.dgvItems.Name = "dgvItems";
             this.dgvItems.Size = new System.Drawing.Size(838, 294);
             this.dgvItems.TabIndex = 1;
+            this.dgvItems.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvItems_CellClick);
             // 
             // colItemId
             // 
@@ -924,6 +934,7 @@ partial class FrmInventory
             this.cboMovementWarehouse.Name = "cboMovementWarehouse";
             this.cboMovementWarehouse.Size = new System.Drawing.Size(196, 25);
             this.cboMovementWarehouse.TabIndex = 1;
+            this.cboMovementWarehouse.SelectedIndexChanged += new System.EventHandler(this.cboMovementWarehouse_SelectedIndexChanged);
             // 
             // lblMovementItem
             // 
@@ -960,6 +971,7 @@ partial class FrmInventory
             this.cboMovementType.Name = "cboMovementType";
             this.cboMovementType.Size = new System.Drawing.Size(136, 25);
             this.cboMovementType.TabIndex = 5;
+            this.cboMovementType.SelectedIndexChanged += new System.EventHandler(this.cboMovementType_SelectedIndexChanged);
             // 
             // lblMovementQuantity
             // 
@@ -1025,7 +1037,6 @@ partial class FrmInventory
             this.lblMovementNote.Size = new System.Drawing.Size(58, 20);
             this.lblMovementNote.TabIndex = 10;
             this.lblMovementNote.Text = "Ghi chú";
-            this.lblMovementNote.Click += new System.EventHandler(this.lblMovementNote_Click);
             // 
             // txtMovementNote
             // 
@@ -1043,6 +1054,7 @@ partial class FrmInventory
             this.btnMovementRecord.Size = new System.Drawing.Size(157, 25);
             this.btnMovementRecord.TabIndex = 12;
             this.btnMovementRecord.Text = "Ghi phiếu nhập / xuất";
+            this.btnMovementRecord.Click += new System.EventHandler(this.btnMovementRecord_Click);
             // 
             // btnMovementRefresh
             // 
@@ -1052,6 +1064,7 @@ partial class FrmInventory
             this.btnMovementRefresh.Size = new System.Drawing.Size(124, 25);
             this.btnMovementRefresh.TabIndex = 13;
             this.btnMovementRefresh.Text = "Làm mới lịch sử";
+            this.btnMovementRefresh.Click += new System.EventHandler(this.btnMovementRefresh_Click);
             // 
             // dgvMovements
             // 
@@ -1131,6 +1144,7 @@ partial class FrmInventory
             this.Padding = new System.Windows.Forms.Padding(9, 8, 9, 8);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Quản lý kho và tồn kho";
+            this.Load += new System.EventHandler(this.FrmInventory_Load);
             this.tabMain.ResumeLayout(false);
             this.tabBalances.ResumeLayout(false);
             this.layoutBalances.ResumeLayout(false);

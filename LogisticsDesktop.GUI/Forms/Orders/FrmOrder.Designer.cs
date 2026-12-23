@@ -388,6 +388,7 @@ partial class FrmOrder
             this.btnThem.TabIndex = 12;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
             // btnSua
             // 
@@ -402,6 +403,7 @@ partial class FrmOrder
             this.btnSua.TabIndex = 13;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnXoa
             // 
@@ -416,6 +418,7 @@ partial class FrmOrder
             this.btnXoa.TabIndex = 14;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // txtTimKiem
             // 
@@ -440,6 +443,7 @@ partial class FrmOrder
             this.btnTimKiem.TabIndex = 16;
             this.btnTimKiem.Text = "Tìm";
             this.btnTimKiem.UseVisualStyleBackColor = true;
+            this.btnTimKiem.Click += new System.EventHandler(this.btnTimKiem_Click);
             // 
             // btnLamMoi
             // 
@@ -451,6 +455,7 @@ partial class FrmOrder
             this.btnLamMoi.TabIndex = 17;
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = true;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // btnXemLichSu
             // 
@@ -462,6 +467,7 @@ partial class FrmOrder
             this.btnXemLichSu.TabIndex = 18;
             this.btnXemLichSu.Text = "Lịch sử trạng thái";
             this.btnXemLichSu.UseVisualStyleBackColor = true;
+            this.btnXemLichSu.Click += new System.EventHandler(this.btnXemLichSu_Click);
             // 
             // lblGhiChuTrangThai
             // 
@@ -492,6 +498,7 @@ partial class FrmOrder
             this.btnManagePackages.TabIndex = 27;
             this.btnManagePackages.Text = "Kiện hàng / hàng hóa";
             this.btnManagePackages.UseVisualStyleBackColor = true;
+            this.btnManagePackages.Click += new System.EventHandler(this.btnManagePackages_Click);
             // 
             // btnCalculateFee
             // 
@@ -501,6 +508,7 @@ partial class FrmOrder
             this.btnCalculateFee.TabIndex = 26;
             this.btnCalculateFee.Text = "Tính phí";
             this.btnCalculateFee.UseVisualStyleBackColor = true;
+            this.btnCalculateFee.Click += new System.EventHandler(this.btnCalculateFee_Click);
             // 
             // lblServiceType
             // 
@@ -552,6 +560,8 @@ partial class FrmOrder
             this.dgvDonHang.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvDonHang.Size = new System.Drawing.Size(884, 147);
             this.dgvDonHang.TabIndex = 2;
+            this.dgvDonHang.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDonHang_CellClick);
+            this.dgvDonHang.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvDonHang_CellFormatting);
             // 
             // colMaVanDon
             // 
@@ -663,6 +673,7 @@ partial class FrmOrder
             this.btnPreviousOrderPage.TabIndex = 0;
             this.btnPreviousOrderPage.Text = "Trước";
             this.btnPreviousOrderPage.UseVisualStyleBackColor = true;
+            this.btnPreviousOrderPage.Click += new System.EventHandler(this.btnPreviousOrderPage_Click);
             // 
             // lblOrderPageInfo
             // 
@@ -683,6 +694,7 @@ partial class FrmOrder
             this.btnNextOrderPage.TabIndex = 2;
             this.btnNextOrderPage.Text = "Sau";
             this.btnNextOrderPage.UseVisualStyleBackColor = true;
+            this.btnNextOrderPage.Click += new System.EventHandler(this.btnNextOrderPage_Click);
             // 
             // FrmOrder
             // 
