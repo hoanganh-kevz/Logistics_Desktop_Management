@@ -77,7 +77,7 @@ BEGIN
         DisplayName NVARCHAR(100) NOT NULL,
         PasswordHash VARBINARY(32) NOT NULL,
         PasswordSalt VARBINARY(16) NOT NULL,
-        PasswordIterations INT NOT NULL CONSTRAINT DF_UserAccounts_PasswordIterations DEFAULT (310000),
+        PasswordIterations INT NOT NULL CONSTRAINT DF_UserAccounts_PasswordIterations DEFAULT (600000),
         Role NVARCHAR(30) NOT NULL,
         DriverID INT NULL,
         IsActive BIT NOT NULL CONSTRAINT DF_UserAccounts_IsActive DEFAULT (1),

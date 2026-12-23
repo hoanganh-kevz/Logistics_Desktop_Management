@@ -9,7 +9,7 @@ namespace LogisticsDesktop.BLL.Services;
 
 public sealed partial class UserAccountService : IUserAccountService
 {
-    private const int PasswordIterations = 310_000;
+    private const int PasswordIterations = 600_000;
     private const int SaltSize = 16;
     private const int HashSize = 32;
     private const int FailedAttemptLimit = 5;
